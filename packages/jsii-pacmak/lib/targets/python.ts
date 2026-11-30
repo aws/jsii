@@ -51,6 +51,14 @@ const requirementsFile = path.resolve(
 const DOCSTRING_QUOTES = "'''";
 const RAW_DOCSTRING_QUOTES = `r${DOCSTRING_QUOTES}`;
 
+/**
+ * Python ends a docstring at the first `'''`, so escape any in the text. The docstring is not a
+ * raw string, so `\'` reads back as `'`.
+ */
+function escapeDocstringQuotes(text: string): string {
+  return text.replace(/'''/g, "''\\'");
+}
+
 export default class Python extends Target {
   protected readonly generator: PythonGenerator;
 
@@ -2752,7 +2760,7 @@ class PythonGenerator extends Generator {
     }
     docs ??= {};
 
-    const lines = new Array<string>();
+    let lines = new Array<string>();
 
     if (docs.summary) {
       lines.push(md2rst(renderSummary(docs)));
@@ -2852,6 +2860,8 @@ class PythonGenerator extends Generator {
     if (lines.length === 0) {
       return;
     }
+
+    lines = lines.map(escapeDocstringQuotes);
 
     if (lines.length === 1) {
       code.line(`${DOCSTRING_QUOTES}${lines[0]}${DOCSTRING_QUOTES}`);
