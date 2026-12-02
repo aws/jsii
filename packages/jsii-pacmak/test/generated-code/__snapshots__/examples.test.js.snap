@@ -2464,7 +2464,7 @@ from ._jsii import *
 
 
 class UnicodeEscape(metaclass=jsii.JSIIMeta, jsii_type="testpkg.UnicodeEscape"):
-    '''Matches "\\\\u" in C:\\\\users.'''
+    '''Matches "\\\\u<Unicode>" in C:\\\\users.'''
 
     def __init__(self) -> None:
         jsii.create(self.__class__, self, [])
@@ -2473,7 +2473,7 @@ class UnicodeEscape(metaclass=jsii.JSIIMeta, jsii_type="testpkg.UnicodeEscape"):
     @builtins.classmethod
     def match(cls, *, pattern: builtins.str) -> builtins.str:
         '''
-        :param pattern: (deprecated) A regular expression, for example "\\\\u0041" or "\\\\u". Paths look like C:\\\\users\\\\me.
+        :param pattern: (deprecated) A regular expression, for example "\\\\u0041" or "\\\\u<Unicode>". Paths look like C:\\\\users\\\\me.
 
         :return: a "\\\\u0041"
         '''
@@ -2491,7 +2491,7 @@ class UnicodeEscapeProps:
     def __init__(self, *, pattern: builtins.str) -> None:
         '''Props with backslashes in their docs.
 
-        :param pattern: (deprecated) A regular expression, for example "\\\\u0041" or "\\\\u". Paths look like C:\\\\users\\\\me.
+        :param pattern: (deprecated) A regular expression, for example "\\\\u0041" or "\\\\u<Unicode>". Paths look like C:\\\\users\\\\me.
         '''
         if __debug__:
             type_hints = cached_type_hints(_typecheckingstub__8e1faf54676eea62e3cf1e149b31bbfde4d3dd89e5b598ae806d40a14b85bb3a)
@@ -2502,7 +2502,7 @@ class UnicodeEscapeProps:
 
     @builtins.property
     def pattern(self) -> builtins.str:
-        '''(deprecated) A regular expression, for example "\\\\u0041" or "\\\\u".
+        '''(deprecated) A regular expression, for example "\\\\u0041" or "\\\\u<Unicode>".
 
         Paths look like C:\\\\users\\\\me.
 
