@@ -6,12 +6,12 @@ queue_rules:
   - name: default-squash
     queue_conditions:
       - label!=pr/no-squash
-      - status-success=Unit Tests
-      - status-success=Integration test (jsii-pacmak)
+      - check-success=Unit Tests
+      - check-success=Integration test (jsii-pacmak)
     merge_conditions:
       - label!=pr/no-squash
-      - status-success=Unit Tests
-      - status-success=Integration test (jsii-pacmak)
+      - check-success=Unit Tests
+      - check-success=Integration test (jsii-pacmak)
     commit_message_format:
       title: pr-title
       body: pr-body
@@ -21,12 +21,12 @@ queue_rules:
   - name: default-merge
     queue_conditions:
       - label=pr/no-squash
-      - status-success=Unit Tests
-      - status-success=Integration test (jsii-pacmak)
+      - check-success=Unit Tests
+      - check-success=Integration test (jsii-pacmak)
     merge_conditions:
       - label=pr/no-squash
-      - status-success=Unit Tests
-      - status-success=Integration test (jsii-pacmak)
+      - check-success=Unit Tests
+      - check-success=Integration test (jsii-pacmak)
     commit_message_format:
       title: pr-title
       body: pr-body
@@ -59,9 +59,9 @@ pull_request_rules:
       - '#approved-reviews-by>=1'
       - '#review-requested=0'
       - '#changes-requested-reviews-by=0'
-      - status-success=Validate PR Title
-      - status-success=Unit Tests
-      - status-success=Integration test (jsii-pacmak)
+      - check-success=Validate PR Title
+      - check-success=Unit Tests
+      - check-success=Integration test (jsii-pacmak)
 
   - name: Synchronize that PR to upstream and merge it (squash)
     actions:
@@ -84,9 +84,9 @@ pull_request_rules:
       - '#approved-reviews-by>=1'
       - '#review-requested=0'
       - '#changes-requested-reviews-by=0'
-      - status-success=Validate PR Title
-      - status-success=Unit Tests
-      - status-success=Integration test (jsii-pacmak)
+      - check-success=Validate PR Title
+      - check-success=Unit Tests
+      - check-success=Integration test (jsii-pacmak)
 
   - name: Synchronize that PR to upstream and merge it (no-squash)
     actions:
@@ -109,9 +109,9 @@ pull_request_rules:
       - '#approved-reviews-by>=1'
       - '#review-requested=0'
       - '#changes-requested-reviews-by=0'
-      - status-success=Validate PR Title
-      - status-success=Unit Tests
-      - status-success=Integration test (jsii-pacmak)
+      - check-success=Validate PR Title
+      - check-success=Unit Tests
+      - check-success=Integration test (jsii-pacmak)
 
   - name: Remove Label
     actions:
@@ -139,7 +139,7 @@ pull_request_rules:
 
           [Conventional Commits]: https://www.conventionalcommits.org
     conditions:
-      - status-failure=Validate PR Title
+      - check-failure=Validate PR Title
 priority_rules:
   - name: priority for queue `default-squash`
     conditions:
