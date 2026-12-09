@@ -6909,3 +6909,1783 @@ exports[`redeclared-interface-member.ts: <outDir>/python/src/example_test_demo/p
 
 
 `;
+
+exports[`unimplemented-optional-interface-property.ts: <outDir>/ 1`] = `
+<root>
+ ┣━ 📁 dotnet
+ ┃  ┗━ 📁 Example.Test.Demo
+ ┃     ┣━ 📄 AssemblyInfo.cs
+ ┃     ┣━ 📁 Example
+ ┃     ┃  ┗━ 📁 Test
+ ┃     ┃     ┗━ 📁 Demo
+ ┃     ┃        ┣━ 📄 Consumer.cs
+ ┃     ┃        ┣━ 📄 DerivedMetric.cs
+ ┃     ┃        ┣━ 📄 IMetric.cs
+ ┃     ┃        ┣━ 📁 Internal
+ ┃     ┃        ┃  ┗━ 📁 DependencyResolution
+ ┃     ┃        ┃     ┗━ 📄 Anchor.cs
+ ┃     ┃        ┣━ 📄 IUnitMetric.cs
+ ┃     ┃        ┣━ 📄 LabeledMetric.cs
+ ┃     ┃        ┗━ 📄 Metric.cs
+ ┃     ┗━ 📄 Example.Test.Demo.csproj
+ ┣━ 📁 go
+ ┃  ┗━ 📁 testpkg
+ ┃     ┣━ 📄 Consumer__checks.go
+ ┃     ┣━ 📄 Consumer__no_checks.go
+ ┃     ┣━ 📄 Consumer.go
+ ┃     ┣━ 📄 DerivedMetric.go
+ ┃     ┣━ 📄 go.mod
+ ┃     ┣━ 📄 IMetric.go
+ ┃     ┣━ 📄 IUnitMetric.go
+ ┃     ┣━ 📁 jsii
+ ┃     ┃  ┗━ 📄 jsii.go
+ ┃     ┣━ 📄 LabeledMetric.go
+ ┃     ┣━ 📄 main.go
+ ┃     ┗━ 📄 Metric.go
+ ┣━ 📁 java
+ ┃  ┣━ 📄 pom.xml
+ ┃  ┗━ 📁 src
+ ┃     ┗━ 📁 main
+ ┃        ┣━ 📁 java
+ ┃        ┃  ┗━ 📁 example
+ ┃        ┃     ┗━ 📁 test
+ ┃        ┃        ┗━ 📁 demo
+ ┃        ┃           ┣━ 📄 $Module.java
+ ┃        ┃           ┣━ 📄 Consumer.java
+ ┃        ┃           ┣━ 📄 DerivedMetric.java
+ ┃        ┃           ┣━ 📄 IMetric.java
+ ┃        ┃           ┣━ 📄 IUnitMetric.java
+ ┃        ┃           ┣━ 📄 LabeledMetric.java
+ ┃        ┃           ┗━ 📄 Metric.java
+ ┃        ┗━ 📁 resources
+ ┃           ┗━ 📁 example
+ ┃              ┗━ 📁 test
+ ┃                 ┗━ 📁 demo
+ ┃                    ┗━ 📄 $Module.txt
+ ┗━ 📁 python
+    ┣━ 📄 pyproject.toml
+    ┣━ 📄 setup.py
+    ┗━ 📁 src
+       ┗━ 📁 example_test_demo
+          ┣━ 📄 __init__.py
+          ┣━ 📁 _jsii
+          ┃  ┗━ 📄 __init__.py
+          ┗━ 📄 py.typed
+`;
+
+exports[`unimplemented-optional-interface-property.ts: <outDir>/dotnet/Example.Test.Demo/AssemblyInfo.cs 1`] = `
+using Amazon.JSII.Runtime.Deputy;
+
+[assembly: JsiiAssembly("testpkg", "0.0.1", "testpkg-0.0.1.tgz")]
+
+`;
+
+exports[`unimplemented-optional-interface-property.ts: <outDir>/dotnet/Example.Test.Demo/Example.Test.Demo.csproj 1`] = `
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <!-- Package Identification -->
+    <Description>testpkg</Description>
+    <PackageId>Example.Test.Demo</PackageId>
+    <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
+    <PackageVersion>0.0.1</PackageVersion>
+    <!-- Additional Metadata -->
+    <Authors>John Doe</Authors>
+    <Language>en-US</Language>
+    <ProjectUrl>https://github.com/aws/jsii.git</ProjectUrl>
+    <RepositoryUrl>https://github.com/aws/jsii.git</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <!-- Build Configuration -->
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
+    <IncludeSymbols>true</IncludeSymbols>
+    <IncludeSource>true</IncludeSource>
+    <Nullable>enable</Nullable>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+    <TargetFramework>net6.0</TargetFramework>
+    <RollForward>Major</RollForward>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="testpkg-0.0.1.tgz" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Amazon.JSII.Runtime" Version="[0.0.0,)" />
+  </ItemGroup>
+  <PropertyGroup>
+    <!-- Silence [Obsolete] warnings -->
+    <NoWarn>0612,0618</NoWarn>
+    <!-- Treat warnings symptomatic of code generation bugs as errors -->
+    <WarningsAsErrors>$(WarningsAsErrors),0108,0109</WarningsAsErrors>
+  </PropertyGroup>
+</Project>
+
+
+`;
+
+exports[`unimplemented-optional-interface-property.ts: <outDir>/dotnet/Example.Test.Demo/Example/Test/Demo/Consumer.cs 1`] = `
+using Amazon.JSII.Runtime.Deputy;
+
+#pragma warning disable CS0672,CS0809,CS1591
+
+namespace Example.Test.Demo
+{
+    [JsiiClass(nativeType: typeof(Example.Test.Demo.Consumer), fullyQualifiedName: "testpkg.Consumer")]
+    public class Consumer : DeputyBase
+    {
+        /// <summary>Used by jsii to construct an instance of this class from a Javascript-owned object reference</summary>
+        /// <param name="reference">The Javascript-owned object reference</param>
+        [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+        protected Consumer(ByRefValue reference): base(reference)
+        {
+        }
+
+        /// <summary>Used by jsii to construct an instance of this class from DeputyProps</summary>
+        /// <param name="props">The deputy props</param>
+        [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+        protected Consumer(DeputyProps props): base(props)
+        {
+        }
+
+        [JsiiMethod(name: "names", returnsJson: "{\\"type\\":{\\"primitive\\":\\"string\\"}}", parametersJson: "[{\\"name\\":\\"metrics\\",\\"type\\":{\\"collection\\":{\\"elementtype\\":{\\"fqn\\":\\"testpkg.IMetric\\"},\\"kind\\":\\"array\\"}}}]")]
+        public static string Names(Example.Test.Demo.IMetric[] metrics)
+        {
+            return InvokeStaticMethod<string>(typeof(Example.Test.Demo.Consumer), new System.Type[]{typeof(Example.Test.Demo.IMetric[])}, new object[]{metrics})!;
+        }
+    }
+}
+
+`;
+
+exports[`unimplemented-optional-interface-property.ts: <outDir>/dotnet/Example.Test.Demo/Example/Test/Demo/DerivedMetric.cs 1`] = `
+using Amazon.JSII.Runtime.Deputy;
+
+#pragma warning disable CS0672,CS0809,CS1591
+
+namespace Example.Test.Demo
+{
+    /// <summary>Inherits the properties from its base class.</summary>
+    [JsiiClass(nativeType: typeof(Example.Test.Demo.DerivedMetric), fullyQualifiedName: "testpkg.DerivedMetric")]
+    public class DerivedMetric : Example.Test.Demo.Metric
+    {
+        public DerivedMetric(): base(_MakeDeputyProps())
+        {
+        }
+
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
+        private static DeputyProps _MakeDeputyProps()
+        {
+            return new DeputyProps(System.Array.Empty<object?>());
+        }
+
+        /// <summary>Used by jsii to construct an instance of this class from a Javascript-owned object reference</summary>
+        /// <param name="reference">The Javascript-owned object reference</param>
+        [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+        protected DerivedMetric(ByRefValue reference): base(reference)
+        {
+        }
+
+        /// <summary>Used by jsii to construct an instance of this class from DeputyProps</summary>
+        /// <param name="props">The deputy props</param>
+        [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+        protected DerivedMetric(DeputyProps props): base(props)
+        {
+        }
+    }
+}
+
+`;
+
+exports[`unimplemented-optional-interface-property.ts: <outDir>/dotnet/Example.Test.Demo/Example/Test/Demo/IMetric.cs 1`] = `
+using Amazon.JSII.Runtime.Deputy;
+
+#pragma warning disable CS0672,CS0809,CS1591
+
+namespace Example.Test.Demo
+{
+    /// <summary>A behavioral interface with optional properties.</summary>
+    [JsiiInterface(nativeType: typeof(IMetric), fullyQualifiedName: "testpkg.IMetric")]
+    public interface IMetric
+    {
+        /// <summary>The name.</summary>
+        [JsiiProperty(name: "name", typeJson: "{\\"primitive\\":\\"string\\"}")]
+        string Name
+        {
+            get;
+        }
+
+        /// <summary>Warnings, if any.</summary>
+        [JsiiProperty(name: "warnings", typeJson: "{\\"collection\\":{\\"elementtype\\":{\\"primitive\\":\\"string\\"},\\"kind\\":\\"array\\"}}", isOptional: true)]
+        [Amazon.JSII.Runtime.Deputy.JsiiOptional]
+        string[]? Warnings
+        {
+            get
+            {
+                return null;
+            }
+        }
+
+        /// <summary>A mutable optional property.</summary>
+        [JsiiProperty(name: "label", typeJson: "{\\"primitive\\":\\"string\\"}", isOptional: true)]
+        [Amazon.JSII.Runtime.Deputy.JsiiOptional]
+        string? Label
+        {
+            get
+            {
+                return null;
+            }
+            set
+            {
+                throw new System.NotSupportedException("'set' for 'Label' is not implemented");
+            }
+        }
+
+        /// <summary>A behavioral interface with optional properties.</summary>
+        [JsiiTypeProxy(nativeType: typeof(IMetric), fullyQualifiedName: "testpkg.IMetric")]
+        internal sealed class _Proxy : DeputyBase, Example.Test.Demo.IMetric
+        {
+            private _Proxy(ByRefValue reference): base(reference)
+            {
+            }
+
+            /// <summary>The name.</summary>
+            [JsiiProperty(name: "name", typeJson: "{\\"primitive\\":\\"string\\"}")]
+            public string Name
+            {
+                get => GetInstanceProperty<string>()!;
+            }
+
+            /// <summary>Warnings, if any.</summary>
+            [JsiiOptional]
+            [JsiiProperty(name: "warnings", typeJson: "{\\"collection\\":{\\"elementtype\\":{\\"primitive\\":\\"string\\"},\\"kind\\":\\"array\\"}}", isOptional: true)]
+            public string[]? Warnings
+            {
+                get => GetInstanceProperty<string[]?>();
+            }
+
+            /// <summary>A mutable optional property.</summary>
+            [JsiiOptional]
+            [JsiiProperty(name: "label", typeJson: "{\\"primitive\\":\\"string\\"}", isOptional: true)]
+            public string? Label
+            {
+                get => GetInstanceProperty<string?>();
+                set => SetInstanceProperty(value);
+            }
+        }
+    }
+}
+
+`;
+
+exports[`unimplemented-optional-interface-property.ts: <outDir>/dotnet/Example.Test.Demo/Example/Test/Demo/IUnitMetric.cs 1`] = `
+using Amazon.JSII.Runtime.Deputy;
+
+#pragma warning disable CS0672,CS0809,CS1591
+
+namespace Example.Test.Demo
+{
+    /// <summary>Adds another optional property.</summary>
+    [JsiiInterface(nativeType: typeof(IUnitMetric), fullyQualifiedName: "testpkg.IUnitMetric")]
+    public interface IUnitMetric : Example.Test.Demo.IMetric
+    {
+        /// <summary>The unit, if any.</summary>
+        [JsiiProperty(name: "unit", typeJson: "{\\"primitive\\":\\"string\\"}", isOptional: true)]
+        [Amazon.JSII.Runtime.Deputy.JsiiOptional]
+        string? Unit
+        {
+            get
+            {
+                return null;
+            }
+        }
+
+        /// <summary>Adds another optional property.</summary>
+        [JsiiTypeProxy(nativeType: typeof(IUnitMetric), fullyQualifiedName: "testpkg.IUnitMetric")]
+        new internal sealed class _Proxy : DeputyBase, Example.Test.Demo.IUnitMetric
+        {
+            private _Proxy(ByRefValue reference): base(reference)
+            {
+            }
+
+            /// <summary>The unit, if any.</summary>
+            [JsiiOptional]
+            [JsiiProperty(name: "unit", typeJson: "{\\"primitive\\":\\"string\\"}", isOptional: true)]
+            public string? Unit
+            {
+                get => GetInstanceProperty<string?>();
+            }
+
+            /// <summary>The name.</summary>
+            [JsiiProperty(name: "name", typeJson: "{\\"primitive\\":\\"string\\"}")]
+            public string Name
+            {
+                get => GetInstanceProperty<string>()!;
+            }
+
+            /// <summary>Warnings, if any.</summary>
+            [JsiiOptional]
+            [JsiiProperty(name: "warnings", typeJson: "{\\"collection\\":{\\"elementtype\\":{\\"primitive\\":\\"string\\"},\\"kind\\":\\"array\\"}}", isOptional: true)]
+            public string[]? Warnings
+            {
+                get => GetInstanceProperty<string[]?>();
+            }
+
+            /// <summary>A mutable optional property.</summary>
+            [JsiiOptional]
+            [JsiiProperty(name: "label", typeJson: "{\\"primitive\\":\\"string\\"}", isOptional: true)]
+            public string? Label
+            {
+                get => GetInstanceProperty<string?>();
+                set => SetInstanceProperty(value);
+            }
+        }
+    }
+}
+
+`;
+
+exports[`unimplemented-optional-interface-property.ts: <outDir>/dotnet/Example.Test.Demo/Example/Test/Demo/Internal/DependencyResolution/Anchor.cs 1`] = `
+#pragma warning disable CS0672,CS0809,CS1591
+
+namespace Example.Test.Demo.Internal.DependencyResolution
+{
+    public sealed class Anchor
+    {
+        public Anchor()
+        {
+        }
+    }
+}
+
+`;
+
+exports[`unimplemented-optional-interface-property.ts: <outDir>/dotnet/Example.Test.Demo/Example/Test/Demo/LabeledMetric.cs 1`] = `
+using Amazon.JSII.Runtime.Deputy;
+
+#pragma warning disable CS0672,CS0809,CS1591
+
+namespace Example.Test.Demo
+{
+    /// <summary>Declares one of the optional properties itself.</summary>
+    [JsiiClass(nativeType: typeof(Example.Test.Demo.LabeledMetric), fullyQualifiedName: "testpkg.LabeledMetric")]
+    public class LabeledMetric : DeputyBase, Example.Test.Demo.IMetric
+    {
+        public LabeledMetric(): base(_MakeDeputyProps())
+        {
+        }
+
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
+        private static DeputyProps _MakeDeputyProps()
+        {
+            return new DeputyProps(System.Array.Empty<object?>());
+        }
+
+        /// <summary>Used by jsii to construct an instance of this class from a Javascript-owned object reference</summary>
+        /// <param name="reference">The Javascript-owned object reference</param>
+        [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+        protected LabeledMetric(ByRefValue reference): base(reference)
+        {
+        }
+
+        /// <summary>Used by jsii to construct an instance of this class from DeputyProps</summary>
+        /// <param name="props">The deputy props</param>
+        [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+        protected LabeledMetric(DeputyProps props): base(props)
+        {
+        }
+
+        /// <summary>The name.</summary>
+        [JsiiProperty(name: "name", typeJson: "{\\"primitive\\":\\"string\\"}")]
+        public virtual string Name
+        {
+            get => GetInstanceProperty<string>()!;
+        }
+
+        /// <summary>A mutable optional property.</summary>
+        [JsiiOptional]
+        [JsiiProperty(name: "label", typeJson: "{\\"primitive\\":\\"string\\"}", isOptional: true)]
+        public virtual string? Label
+        {
+            get => GetInstanceProperty<string?>();
+            set => SetInstanceProperty(value);
+        }
+    }
+}
+
+`;
+
+exports[`unimplemented-optional-interface-property.ts: <outDir>/dotnet/Example.Test.Demo/Example/Test/Demo/Metric.cs 1`] = `
+using Amazon.JSII.Runtime.Deputy;
+
+#pragma warning disable CS0672,CS0809,CS1591
+
+namespace Example.Test.Demo
+{
+    /// <summary>Declares none of the optional properties.</summary>
+    [JsiiClass(nativeType: typeof(Example.Test.Demo.Metric), fullyQualifiedName: "testpkg.Metric")]
+    public class Metric : DeputyBase, Example.Test.Demo.IUnitMetric
+    {
+        public Metric(): base(_MakeDeputyProps())
+        {
+        }
+
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
+        private static DeputyProps _MakeDeputyProps()
+        {
+            return new DeputyProps(System.Array.Empty<object?>());
+        }
+
+        /// <summary>Used by jsii to construct an instance of this class from a Javascript-owned object reference</summary>
+        /// <param name="reference">The Javascript-owned object reference</param>
+        [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+        protected Metric(ByRefValue reference): base(reference)
+        {
+        }
+
+        /// <summary>Used by jsii to construct an instance of this class from DeputyProps</summary>
+        /// <param name="props">The deputy props</param>
+        [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+        protected Metric(DeputyProps props): base(props)
+        {
+        }
+
+        /// <summary>The name.</summary>
+        [JsiiProperty(name: "name", typeJson: "{\\"primitive\\":\\"string\\"}")]
+        public virtual string Name
+        {
+            get => GetInstanceProperty<string>()!;
+        }
+    }
+}
+
+`;
+
+exports[`unimplemented-optional-interface-property.ts: <outDir>/go/testpkg/Consumer.go 1`] = `
+package testpkg
+
+import (
+	_init_ "example.test/demo/testpkg/jsii"
+	_jsii_ "github.com/aws/jsii-runtime-go/runtime"
+)
+
+type Consumer interface {
+}
+
+// The jsii proxy struct for Consumer
+type jsiiProxy_Consumer struct {
+	_ byte // padding
+}
+
+func Consumer_Names(metrics *[]IMetric) *string {
+	_init_.Initialize()
+
+	if err := validateConsumer_NamesParameters(metrics); err != nil {
+		panic(err)
+	}
+	var returns *string
+
+	_jsii_.StaticInvoke(
+		"testpkg.Consumer",
+		"names",
+		[]interface{}{metrics},
+		&returns,
+	)
+
+	return returns
+}
+
+
+`;
+
+exports[`unimplemented-optional-interface-property.ts: <outDir>/go/testpkg/Consumer__checks.go 1`] = `
+//go:build !no_runtime_type_checking
+
+package testpkg
+
+import (
+	"fmt"
+)
+
+func validateConsumer_NamesParameters(metrics *[]IMetric) error {
+	if metrics == nil {
+		return fmt.Errorf("parameter metrics is required, but nil was provided")
+	}
+
+	return nil
+}
+
+
+`;
+
+exports[`unimplemented-optional-interface-property.ts: <outDir>/go/testpkg/Consumer__no_checks.go 1`] = `
+//go:build no_runtime_type_checking
+
+package testpkg
+
+// Building without runtime type checking enabled, so all the below just return nil
+
+func validateConsumer_NamesParameters(metrics *[]IMetric) error {
+	return nil
+}
+
+
+`;
+
+exports[`unimplemented-optional-interface-property.ts: <outDir>/go/testpkg/DerivedMetric.go 1`] = `
+package testpkg
+
+import (
+	_init_ "example.test/demo/testpkg/jsii"
+	_jsii_ "github.com/aws/jsii-runtime-go/runtime"
+)
+
+// Inherits the properties from its base class.
+type DerivedMetric interface {
+	Metric
+	// The name.
+	Name() *string
+}
+
+// The jsii proxy struct for DerivedMetric
+type jsiiProxy_DerivedMetric struct {
+	jsiiProxy_Metric
+}
+
+func (j *jsiiProxy_DerivedMetric) Name() *string {
+	var returns *string
+	_jsii_.Get(
+		j,
+		"name",
+		&returns,
+	)
+	return returns
+}
+
+
+func NewDerivedMetric() DerivedMetric {
+	_init_.Initialize()
+
+	j := jsiiProxy_DerivedMetric{}
+
+	_jsii_.Create(
+		"testpkg.DerivedMetric",
+		nil, // no parameters
+		&j,
+	)
+
+	return &j
+}
+
+func NewDerivedMetric_Override(d DerivedMetric) {
+	_init_.Initialize()
+
+	_jsii_.Create(
+		"testpkg.DerivedMetric",
+		nil, // no parameters
+		d,
+	)
+}
+
+
+`;
+
+exports[`unimplemented-optional-interface-property.ts: <outDir>/go/testpkg/IMetric.go 1`] = `
+package testpkg
+
+import (
+	_jsii_ "github.com/aws/jsii-runtime-go/runtime"
+)
+
+// A behavioral interface with optional properties.
+type IMetric interface {
+	// A mutable optional property.
+	Label() *string
+	SetLabel(l *string)
+	// The name.
+	Name() *string
+	// Warnings, if any.
+	Warnings() *[]*string
+}
+
+// The jsii proxy for IMetric
+type jsiiProxy_IMetric struct {
+	_ byte // padding
+}
+
+func (j *jsiiProxy_IMetric) Label() *string {
+	var returns *string
+	_jsii_.Get(
+		j,
+		"label",
+		&returns,
+	)
+	return returns
+}
+
+func (j *jsiiProxy_IMetric)SetLabel(val *string) {
+	_jsii_.Set(
+		j,
+		"label",
+		val,
+	)
+}
+
+func (j *jsiiProxy_IMetric) Name() *string {
+	var returns *string
+	_jsii_.Get(
+		j,
+		"name",
+		&returns,
+	)
+	return returns
+}
+
+func (j *jsiiProxy_IMetric) Warnings() *[]*string {
+	var returns *[]*string
+	_jsii_.Get(
+		j,
+		"warnings",
+		&returns,
+	)
+	return returns
+}
+
+
+`;
+
+exports[`unimplemented-optional-interface-property.ts: <outDir>/go/testpkg/IUnitMetric.go 1`] = `
+package testpkg
+
+import (
+	_jsii_ "github.com/aws/jsii-runtime-go/runtime"
+)
+
+// Adds another optional property.
+type IUnitMetric interface {
+	IMetric
+	// The unit, if any.
+	Unit() *string
+}
+
+// The jsii proxy for IUnitMetric
+type jsiiProxy_IUnitMetric struct {
+	jsiiProxy_IMetric
+}
+
+func (j *jsiiProxy_IUnitMetric) Unit() *string {
+	var returns *string
+	_jsii_.Get(
+		j,
+		"unit",
+		&returns,
+	)
+	return returns
+}
+
+
+`;
+
+exports[`unimplemented-optional-interface-property.ts: <outDir>/go/testpkg/LabeledMetric.go 1`] = `
+package testpkg
+
+import (
+	_init_ "example.test/demo/testpkg/jsii"
+	_jsii_ "github.com/aws/jsii-runtime-go/runtime"
+)
+
+// Declares one of the optional properties itself.
+type LabeledMetric interface {
+	IMetric
+	// A mutable optional property.
+	Label() *string
+	SetLabel(val *string)
+	// The name.
+	Name() *string
+}
+
+// The jsii proxy struct for LabeledMetric
+type jsiiProxy_LabeledMetric struct {
+	jsiiProxy_IMetric
+}
+
+func (j *jsiiProxy_LabeledMetric) Label() *string {
+	var returns *string
+	_jsii_.Get(
+		j,
+		"label",
+		&returns,
+	)
+	return returns
+}
+
+func (j *jsiiProxy_LabeledMetric) Name() *string {
+	var returns *string
+	_jsii_.Get(
+		j,
+		"name",
+		&returns,
+	)
+	return returns
+}
+
+
+func NewLabeledMetric() LabeledMetric {
+	_init_.Initialize()
+
+	j := jsiiProxy_LabeledMetric{}
+
+	_jsii_.Create(
+		"testpkg.LabeledMetric",
+		nil, // no parameters
+		&j,
+	)
+
+	return &j
+}
+
+func NewLabeledMetric_Override(l LabeledMetric) {
+	_init_.Initialize()
+
+	_jsii_.Create(
+		"testpkg.LabeledMetric",
+		nil, // no parameters
+		l,
+	)
+}
+
+func (j *jsiiProxy_LabeledMetric)SetLabel(val *string) {
+	_jsii_.Set(
+		j,
+		"label",
+		val,
+	)
+}
+
+
+`;
+
+exports[`unimplemented-optional-interface-property.ts: <outDir>/go/testpkg/Metric.go 1`] = `
+package testpkg
+
+import (
+	_init_ "example.test/demo/testpkg/jsii"
+	_jsii_ "github.com/aws/jsii-runtime-go/runtime"
+)
+
+// Declares none of the optional properties.
+type Metric interface {
+	IUnitMetric
+	// The name.
+	Name() *string
+}
+
+// The jsii proxy struct for Metric
+type jsiiProxy_Metric struct {
+	jsiiProxy_IUnitMetric
+}
+
+func (j *jsiiProxy_Metric) Name() *string {
+	var returns *string
+	_jsii_.Get(
+		j,
+		"name",
+		&returns,
+	)
+	return returns
+}
+
+
+func NewMetric() Metric {
+	_init_.Initialize()
+
+	j := jsiiProxy_Metric{}
+
+	_jsii_.Create(
+		"testpkg.Metric",
+		nil, // no parameters
+		&j,
+	)
+
+	return &j
+}
+
+func NewMetric_Override(m Metric) {
+	_init_.Initialize()
+
+	_jsii_.Create(
+		"testpkg.Metric",
+		nil, // no parameters
+		m,
+	)
+}
+
+
+`;
+
+exports[`unimplemented-optional-interface-property.ts: <outDir>/go/testpkg/go.mod 1`] = `
+module example.test/demo/testpkg
+
+go 1.26
+
+require (
+	github.com/aws/jsii-runtime-go v0.0.0
+)
+
+`;
+
+exports[`unimplemented-optional-interface-property.ts: <outDir>/go/testpkg/jsii/jsii.go 1`] = `
+// Package jsii contains the functionaility needed for jsii packages to
+// initialize their dependencies and themselves. Users should never need to use this package
+// directly. If you find you need to - please report a bug at
+// https://github.com/aws/jsii/issues/new/choose
+package jsii
+
+import (
+	_      "embed"
+
+	_jsii_ "github.com/aws/jsii-runtime-go/runtime"
+)
+
+//go:embed testpkg-0.0.1.tgz
+var tarball []byte
+
+// Initialize loads the necessary packages in the @jsii/kernel to support the enclosing module.
+// The implementation is idempotent (and hence safe to be called over and over).
+func Initialize() {
+	// Load this library into the kernel
+	_jsii_.Load("testpkg", "0.0.1", tarball)
+}
+
+`;
+
+exports[`unimplemented-optional-interface-property.ts: <outDir>/go/testpkg/main.go 1`] = `
+// testpkg
+package testpkg
+
+import (
+	"reflect"
+
+	_jsii_ "github.com/aws/jsii-runtime-go/runtime"
+)
+
+func init() {
+	_jsii_.RegisterClass(
+		"testpkg.Consumer",
+		reflect.TypeOf((*Consumer)(nil)).Elem(),
+		nil, // no members
+		func() interface{} {
+			return &jsiiProxy_Consumer{}
+		},
+	)
+	_jsii_.RegisterClass(
+		"testpkg.DerivedMetric",
+		reflect.TypeOf((*DerivedMetric)(nil)).Elem(),
+		[]_jsii_.Member{
+			_jsii_.MemberProperty{JsiiProperty: "name", GoGetter: "Name"},
+		},
+		func() interface{} {
+			j := jsiiProxy_DerivedMetric{}
+			_jsii_.InitJsiiProxy(&j.jsiiProxy_Metric)
+			return &j
+		},
+	)
+	_jsii_.RegisterInterface(
+		"testpkg.IMetric",
+		reflect.TypeOf((*IMetric)(nil)).Elem(),
+		[]_jsii_.Member{
+			_jsii_.MemberProperty{JsiiProperty: "label", GoGetter: "Label"},
+			_jsii_.MemberProperty{JsiiProperty: "name", GoGetter: "Name"},
+			_jsii_.MemberProperty{JsiiProperty: "warnings", GoGetter: "Warnings"},
+		},
+		func() interface{} {
+			return &jsiiProxy_IMetric{}
+		},
+	)
+	_jsii_.RegisterInterface(
+		"testpkg.IUnitMetric",
+		reflect.TypeOf((*IUnitMetric)(nil)).Elem(),
+		[]_jsii_.Member{
+			_jsii_.MemberProperty{JsiiProperty: "label", GoGetter: "Label"},
+			_jsii_.MemberProperty{JsiiProperty: "name", GoGetter: "Name"},
+			_jsii_.MemberProperty{JsiiProperty: "unit", GoGetter: "Unit"},
+			_jsii_.MemberProperty{JsiiProperty: "warnings", GoGetter: "Warnings"},
+		},
+		func() interface{} {
+			j := jsiiProxy_IUnitMetric{}
+			_jsii_.InitJsiiProxy(&j.jsiiProxy_IMetric)
+			return &j
+		},
+	)
+	_jsii_.RegisterClass(
+		"testpkg.LabeledMetric",
+		reflect.TypeOf((*LabeledMetric)(nil)).Elem(),
+		[]_jsii_.Member{
+			_jsii_.MemberProperty{JsiiProperty: "label", GoGetter: "Label"},
+			_jsii_.MemberProperty{JsiiProperty: "name", GoGetter: "Name"},
+		},
+		func() interface{} {
+			j := jsiiProxy_LabeledMetric{}
+			_jsii_.InitJsiiProxy(&j.jsiiProxy_IMetric)
+			return &j
+		},
+	)
+	_jsii_.RegisterClass(
+		"testpkg.Metric",
+		reflect.TypeOf((*Metric)(nil)).Elem(),
+		[]_jsii_.Member{
+			_jsii_.MemberProperty{JsiiProperty: "name", GoGetter: "Name"},
+		},
+		func() interface{} {
+			j := jsiiProxy_Metric{}
+			_jsii_.InitJsiiProxy(&j.jsiiProxy_IUnitMetric)
+			return &j
+		},
+	)
+}
+
+`;
+
+exports[`unimplemented-optional-interface-property.ts: <outDir>/java/pom.xml 1`] = `
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <name>\${project.groupId}:\${project.artifactId}</name>
+  <description>testpkg</description>
+  <url>https://github.com/aws/jsii.git</url>
+  <licenses>
+    <license>
+      <name>Apache License 2.0</name>
+      <url>https://www.apache.org/licenses/LICENSE-2.0</url>
+      <distribution>repo</distribution>
+      <comments>An OSI-approved license</comments>
+    </license>
+  </licenses>
+  <developers>
+    <developer>
+      <name>John Doe</name>
+      <roles>
+        <role>author</role>
+      </roles>
+    </developer>
+  </developers>
+  <scm>
+    <connection>scm:git:https://github.com/aws/jsii.git</connection>
+    <url>https://github.com/aws/jsii.git</url>
+  </scm>
+  <groupId>example.test</groupId>
+  <artifactId>demo</artifactId>
+  <version>0.0.1</version>
+  <packaging>jar</packaging>
+  <properties>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+  </properties>
+  <dependencies>
+    <dependency>
+      <groupId>software.amazon.jsii</groupId>
+      <artifactId>jsii-runtime</artifactId>
+      <version>[0.0.0-SNAPSHOT]</version>
+    </dependency>
+    <dependency>
+      <groupId>org.jetbrains</groupId>
+      <artifactId>annotations</artifactId>
+      <version>[16.0.3,20.0.0)</version>
+      <scope>provided</scope>
+    </dependency>
+    <dependency>
+      <!-- Provides @javax.annotation.Generated for JDKs >= 9 -->
+      <groupId>javax.annotation</groupId>
+      <artifactId>javax.annotation-api</artifactId>
+      <version>[1.3.2,1.4.0)</version>
+      <scope>provided</scope>
+    </dependency>
+  </dependencies>
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <version>3.11.0</version>
+        <configuration>
+          <source>1.8</source>
+          <target>1.8</target>
+          <fork>true</fork>
+          <maxmem>4096m</maxmem>
+        </configuration>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-jar-plugin</artifactId>
+        <version>3.3.0</version>
+        <configuration>
+          <archive>
+            <index>true</index>
+            <manifest>
+              <addDefaultImplementationEntries>true</addDefaultImplementationEntries>
+              <addDefaultSpecificationEntries>true</addDefaultSpecificationEntries>
+            </manifest>
+          </archive>
+        </configuration>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-source-plugin</artifactId>
+        <version>3.3.0</version>
+        <executions>
+          <execution>
+            <id>attach-sources</id>
+            <goals>
+              <goal>jar</goal>
+            </goals>
+          </execution>
+        </executions>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-javadoc-plugin</artifactId>
+        <version>3.5.0</version>
+        <executions>
+          <execution>
+            <id>attach-javadocs</id>
+            <goals>
+              <goal>jar</goal>
+            </goals>
+          </execution>
+        </executions>
+        <configuration>
+          <failOnError>false</failOnError>
+          <show>protected</show>
+          <sourceFileExcludes>
+            <exclude>**/$Module.java</exclude>
+          </sourceFileExcludes>
+          <additionalJOption>-J-XX:+TieredCompilation</additionalJOption>
+          <additionalJOption>-J-XX:TieredStopAtLevel=1</additionalJOption>
+          <doclint>none</doclint>
+          <quiet>true</quiet>
+        </configuration>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-enforcer-plugin</artifactId>
+        <version>3.3.0</version>
+        <executions>
+          <execution>
+            <id>enforce-maven</id>
+            <goals>
+              <goal>enforce</goal>
+            </goals>
+            <configuration>
+              <rules>
+                <requireMavenVersion>
+                  <version>3.6</version>
+                </requireMavenVersion>
+              </rules>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+      <plugin>
+        <groupId>org.codehaus.mojo</groupId>
+        <artifactId>versions-maven-plugin</artifactId>
+        <version>2.16.0</version>
+        <configuration>
+          <generateBackupPoms>false</generateBackupPoms>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
+</project>
+
+`;
+
+exports[`unimplemented-optional-interface-property.ts: <outDir>/java/src/main/java/example/test/demo/$Module.java 1`] = `
+package example.test.demo;
+
+import java.io.BufferedReader;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.io.IOException;
+import java.io.Reader;
+import java.io.UncheckedIOException;
+
+import java.nio.charset.StandardCharsets;
+
+import java.util.HashMap;
+import java.util.Map;
+
+import software.amazon.jsii.JsiiModule;
+
+@software.amazon.jsii.Internal
+public final class $Module extends JsiiModule {
+    private static final Map<String, String> MODULE_TYPES = load();
+
+    private static Map<String, String> load() {
+        final Map<String, String> result = new HashMap<>();
+        final ClassLoader cl = $Module.class.getClassLoader();
+        try (final InputStream is = cl.getResourceAsStream("example/test/demo/$Module.txt");
+             final Reader rd = new InputStreamReader(is, StandardCharsets.UTF_8);
+             final BufferedReader br = new BufferedReader(rd)) {
+            br.lines()
+              .filter(line -> !line.trim().isEmpty())
+              .forEach(line ->  {
+                final String[] parts = line.split("=", 2);
+                final String fqn = parts[0];
+                final String className = parts[1];
+                result.put(fqn, className);
+            });
+        }
+        catch (final IOException exception) {
+            throw new UncheckedIOException(exception);
+        }
+        return result;
+    }
+
+    private final Map<String, Class<?>> cache = new HashMap<>();
+
+    public $Module() {
+        super("testpkg", "0.0.1", $Module.class, "testpkg@0.0.1.jsii.tgz");
+    }
+
+    @Override
+    protected Class<?> resolveClass(final String fqn) throws ClassNotFoundException {
+        if (!MODULE_TYPES.containsKey(fqn)) {
+            throw new ClassNotFoundException("Unknown JSII type: " + fqn);
+        }
+        String className = MODULE_TYPES.get(fqn);
+        if (!this.cache.containsKey(className)) {
+            this.cache.put(className, this.findClass(className));
+        }
+        return this.cache.get(className);
+    }
+
+    private Class<?> findClass(final String binaryName) {
+        try {
+            return Class.forName(binaryName);
+        }
+        catch (final ClassNotFoundException exception) {
+            throw new RuntimeException(exception);
+        }
+    }
+}
+
+`;
+
+exports[`unimplemented-optional-interface-property.ts: <outDir>/java/src/main/java/example/test/demo/Consumer.java 1`] = `
+package example.test.demo;
+
+@javax.annotation.Generated(value = "jsii-pacmak")
+@software.amazon.jsii.Jsii(module = example.test.demo.$Module.class, fqn = "testpkg.Consumer")
+public class Consumer extends software.amazon.jsii.JsiiObject {
+
+    protected Consumer(final software.amazon.jsii.JsiiObjectRef objRef) {
+        super(objRef);
+    }
+
+    protected Consumer(final software.amazon.jsii.JsiiObject.InitializationMode initializationMode) {
+        super(initializationMode);
+    }
+
+    public static @org.jetbrains.annotations.NotNull java.lang.String names(final @org.jetbrains.annotations.NotNull java.util.List<? extends example.test.demo.IMetric> metrics) {
+        return software.amazon.jsii.JsiiObject.jsiiStaticCall(example.test.demo.Consumer.class, "names", software.amazon.jsii.NativeType.forClass(java.lang.String.class), new Object[] { java.util.Objects.requireNonNull(metrics, "metrics is required") });
+    }
+}
+
+`;
+
+exports[`unimplemented-optional-interface-property.ts: <outDir>/java/src/main/java/example/test/demo/DerivedMetric.java 1`] = `
+package example.test.demo;
+
+/**
+ * Inherits the properties from its base class.
+ */
+@javax.annotation.Generated(value = "jsii-pacmak")
+@software.amazon.jsii.Jsii(module = example.test.demo.$Module.class, fqn = "testpkg.DerivedMetric")
+public class DerivedMetric extends example.test.demo.Metric {
+
+    protected DerivedMetric(final software.amazon.jsii.JsiiObjectRef objRef) {
+        super(objRef);
+    }
+
+    protected DerivedMetric(final software.amazon.jsii.JsiiObject.InitializationMode initializationMode) {
+        super(initializationMode);
+    }
+
+    public DerivedMetric() {
+        super(software.amazon.jsii.JsiiObject.InitializationMode.JSII);
+        software.amazon.jsii.JsiiEngine.getInstance().createNewObject(this);
+    }
+}
+
+`;
+
+exports[`unimplemented-optional-interface-property.ts: <outDir>/java/src/main/java/example/test/demo/IMetric.java 1`] = `
+package example.test.demo;
+
+/**
+ * A behavioral interface with optional properties.
+ */
+@javax.annotation.Generated(value = "jsii-pacmak")
+@software.amazon.jsii.Jsii(module = example.test.demo.$Module.class, fqn = "testpkg.IMetric")
+@software.amazon.jsii.Jsii.Proxy(IMetric.Jsii$Proxy.class)
+public interface IMetric extends software.amazon.jsii.JsiiSerializable {
+
+    /**
+     * The name.
+     */
+    @org.jetbrains.annotations.NotNull java.lang.String getName();
+
+    /**
+     * Warnings, if any.
+     */
+    default @org.jetbrains.annotations.Nullable java.util.List<java.lang.String> getWarnings() {
+        return null;
+    }
+
+    /**
+     * A mutable optional property.
+     */
+    default @org.jetbrains.annotations.Nullable java.lang.String getLabel() {
+        return null;
+    }
+
+    /**
+     * A mutable optional property.
+     */
+    @software.amazon.jsii.Optional
+    default void setLabel(final @org.jetbrains.annotations.Nullable java.lang.String value) {
+        throw new UnsupportedOperationException("'void " + getClass().getCanonicalName() + "#setLabel(@org.jetbrains.annotations.Nullable java.lang.String)' is not implemented!");
+    }
+
+    /**
+     * A proxy class which represents a concrete javascript instance of this type.
+     */
+    @software.amazon.jsii.Internal
+    final class Jsii$Proxy extends software.amazon.jsii.JsiiObject implements example.test.demo.IMetric.Jsii$Default {
+        protected Jsii$Proxy(final software.amazon.jsii.JsiiObjectRef objRef) {
+            super(objRef);
+        }
+    }
+
+    /**
+     * Internal default implementation for {@link IMetric}.
+     */
+    @software.amazon.jsii.Internal
+    interface Jsii$Default extends IMetric {
+
+        /**
+         * The name.
+         */
+        @Override
+        default @org.jetbrains.annotations.NotNull java.lang.String getName() {
+            return software.amazon.jsii.Kernel.get(this, "name", software.amazon.jsii.NativeType.forClass(java.lang.String.class));
+        }
+
+        /**
+         * Warnings, if any.
+         */
+        @Override
+        default @org.jetbrains.annotations.Nullable java.util.List<java.lang.String> getWarnings() {
+            return java.util.Optional.ofNullable((java.util.List<java.lang.String>)(software.amazon.jsii.Kernel.get(this, "warnings", software.amazon.jsii.NativeType.listOf(software.amazon.jsii.NativeType.forClass(java.lang.String.class))))).map(java.util.Collections::unmodifiableList).orElse(null);
+        }
+
+        /**
+         * A mutable optional property.
+         */
+        @Override
+        default @org.jetbrains.annotations.Nullable java.lang.String getLabel() {
+            return software.amazon.jsii.Kernel.get(this, "label", software.amazon.jsii.NativeType.forClass(java.lang.String.class));
+        }
+
+        /**
+         * A mutable optional property.
+         */
+        @Override
+        default void setLabel(final @org.jetbrains.annotations.Nullable java.lang.String value) {
+            software.amazon.jsii.Kernel.set(this, "label", value);
+        }
+    }
+}
+
+`;
+
+exports[`unimplemented-optional-interface-property.ts: <outDir>/java/src/main/java/example/test/demo/IUnitMetric.java 1`] = `
+package example.test.demo;
+
+/**
+ * Adds another optional property.
+ */
+@javax.annotation.Generated(value = "jsii-pacmak")
+@software.amazon.jsii.Jsii(module = example.test.demo.$Module.class, fqn = "testpkg.IUnitMetric")
+@software.amazon.jsii.Jsii.Proxy(IUnitMetric.Jsii$Proxy.class)
+public interface IUnitMetric extends software.amazon.jsii.JsiiSerializable, example.test.demo.IMetric {
+
+    /**
+     * The unit, if any.
+     */
+    default @org.jetbrains.annotations.Nullable java.lang.String getUnit() {
+        return null;
+    }
+
+    /**
+     * A proxy class which represents a concrete javascript instance of this type.
+     */
+    @software.amazon.jsii.Internal
+    final class Jsii$Proxy extends software.amazon.jsii.JsiiObject implements example.test.demo.IUnitMetric.Jsii$Default {
+        protected Jsii$Proxy(final software.amazon.jsii.JsiiObjectRef objRef) {
+            super(objRef);
+        }
+    }
+
+    /**
+     * Internal default implementation for {@link IUnitMetric}.
+     */
+    @software.amazon.jsii.Internal
+    interface Jsii$Default extends IUnitMetric, example.test.demo.IMetric.Jsii$Default {
+
+        /**
+         * The unit, if any.
+         */
+        @Override
+        default @org.jetbrains.annotations.Nullable java.lang.String getUnit() {
+            return software.amazon.jsii.Kernel.get(this, "unit", software.amazon.jsii.NativeType.forClass(java.lang.String.class));
+        }
+    }
+}
+
+`;
+
+exports[`unimplemented-optional-interface-property.ts: <outDir>/java/src/main/java/example/test/demo/LabeledMetric.java 1`] = `
+package example.test.demo;
+
+/**
+ * Declares one of the optional properties itself.
+ */
+@javax.annotation.Generated(value = "jsii-pacmak")
+@software.amazon.jsii.Jsii(module = example.test.demo.$Module.class, fqn = "testpkg.LabeledMetric")
+public class LabeledMetric extends software.amazon.jsii.JsiiObject implements example.test.demo.IMetric {
+
+    protected LabeledMetric(final software.amazon.jsii.JsiiObjectRef objRef) {
+        super(objRef);
+    }
+
+    protected LabeledMetric(final software.amazon.jsii.JsiiObject.InitializationMode initializationMode) {
+        super(initializationMode);
+    }
+
+    public LabeledMetric() {
+        super(software.amazon.jsii.JsiiObject.InitializationMode.JSII);
+        software.amazon.jsii.JsiiEngine.getInstance().createNewObject(this);
+    }
+
+    /**
+     * The name.
+     */
+    @Override
+    public @org.jetbrains.annotations.NotNull java.lang.String getName() {
+        return software.amazon.jsii.Kernel.get(this, "name", software.amazon.jsii.NativeType.forClass(java.lang.String.class));
+    }
+
+    /**
+     * A mutable optional property.
+     */
+    @Override
+    public @org.jetbrains.annotations.Nullable java.lang.String getLabel() {
+        return software.amazon.jsii.Kernel.get(this, "label", software.amazon.jsii.NativeType.forClass(java.lang.String.class));
+    }
+
+    /**
+     * A mutable optional property.
+     */
+    @Override
+    public void setLabel(final @org.jetbrains.annotations.Nullable java.lang.String value) {
+        software.amazon.jsii.Kernel.set(this, "label", value);
+    }
+}
+
+`;
+
+exports[`unimplemented-optional-interface-property.ts: <outDir>/java/src/main/java/example/test/demo/Metric.java 1`] = `
+package example.test.demo;
+
+/**
+ * Declares none of the optional properties.
+ */
+@javax.annotation.Generated(value = "jsii-pacmak")
+@software.amazon.jsii.Jsii(module = example.test.demo.$Module.class, fqn = "testpkg.Metric")
+public class Metric extends software.amazon.jsii.JsiiObject implements example.test.demo.IUnitMetric {
+
+    protected Metric(final software.amazon.jsii.JsiiObjectRef objRef) {
+        super(objRef);
+    }
+
+    protected Metric(final software.amazon.jsii.JsiiObject.InitializationMode initializationMode) {
+        super(initializationMode);
+    }
+
+    public Metric() {
+        super(software.amazon.jsii.JsiiObject.InitializationMode.JSII);
+        software.amazon.jsii.JsiiEngine.getInstance().createNewObject(this);
+    }
+
+    /**
+     * The name.
+     */
+    @Override
+    public @org.jetbrains.annotations.NotNull java.lang.String getName() {
+        return software.amazon.jsii.Kernel.get(this, "name", software.amazon.jsii.NativeType.forClass(java.lang.String.class));
+    }
+}
+
+`;
+
+exports[`unimplemented-optional-interface-property.ts: <outDir>/java/src/main/resources/example/test/demo/$Module.txt 1`] = `
+testpkg.Consumer=example.test.demo.Consumer
+testpkg.DerivedMetric=example.test.demo.DerivedMetric
+testpkg.IMetric=example.test.demo.IMetric
+testpkg.IUnitMetric=example.test.demo.IUnitMetric
+testpkg.LabeledMetric=example.test.demo.LabeledMetric
+testpkg.Metric=example.test.demo.Metric
+
+`;
+
+exports[`unimplemented-optional-interface-property.ts: <outDir>/python/pyproject.toml 1`] = `
+[build-system]
+requires = ["setuptools~=75.3.2", "build~=1.6.1"]
+build-backend = "setuptools.build_meta"
+
+[tool.pyright]
+defineConstant = { DEBUG = true }
+pythonVersion = "3.10"
+pythonPlatform = "All"
+reportSelfClsParameterName = false
+
+`;
+
+exports[`unimplemented-optional-interface-property.ts: <outDir>/python/setup.py 1`] = `
+import json
+import setuptools
+
+kwargs = json.loads(
+    """
+{
+    "name": "example-test.demo",
+    "version": "0.0.1",
+    "description": "testpkg",
+    "license": "Apache-2.0",
+    "url": "https://github.com/aws/jsii.git",
+    "long_description_content_type": "text/markdown",
+    "author": "John Doe",
+    "bdist_wheel": {
+        "universal": true
+    },
+    "project_urls": {
+        "Source": "https://github.com/aws/jsii.git"
+    },
+    "package_dir": {
+        "": "src"
+    },
+    "packages": [
+        "example_test_demo",
+        "example_test_demo._jsii"
+    ],
+    "package_data": {
+        "example_test_demo._jsii": [
+            "testpkg@0.0.1.jsii.tgz"
+        ],
+        "example_test_demo": [
+            "py.typed"
+        ]
+    },
+    "python_requires": ">=3.10",
+    "install_requires": [
+        "jsii<0.0.1",
+        "publication>=0.0.3"
+    ],
+    "classifiers": [
+        "Intended Audience :: Developers",
+        "Operating System :: OS Independent",
+        "Programming Language :: JavaScript",
+        "Programming Language :: Python :: 3 :: Only",
+        "Programming Language :: Python :: 3.10",
+        "Programming Language :: Python :: 3.11",
+        "Programming Language :: Python :: 3.12",
+        "Programming Language :: Python :: 3.13",
+        "Programming Language :: Python :: 3.14",
+        "Typing :: Typed",
+        "License :: OSI Approved"
+    ],
+    "scripts": []
+}
+"""
+)
+
+with open("README.md", encoding="utf8") as fp:
+    kwargs["long_description"] = fp.read()
+
+
+setuptools.setup(**kwargs)
+
+`;
+
+exports[`unimplemented-optional-interface-property.ts: <outDir>/python/src/example_test_demo/__init__.py 1`] = `
+from pkgutil import extend_path
+__path__ = extend_path(__path__, __name__)
+
+import abc
+import builtins
+import datetime
+import enum
+import typing
+
+import jsii
+import publication
+import typing_extensions
+
+from jsii._type_checking import cached_type_hints, check_type
+
+
+from ._jsii import *
+
+
+class Consumer(metaclass=jsii.JSIIMeta, jsii_type="testpkg.Consumer"):
+    @jsii.member(jsii_name="names")
+    @builtins.classmethod
+    def names(cls, metrics: typing.Sequence["IMetric"]) -> builtins.str:
+        '''
+        :param metrics: -
+        '''
+        if __debug__:
+            type_hints = cached_type_hints(_typecheckingstub__ae6b5c57f602481658560f7882bdb0ae0e0645ab0ef4e1ecc18daf5d3be64364)
+            check_type(argname="argument metrics", value=metrics, expected_type=type_hints["metrics"])
+        return typing.cast(builtins.str, jsii.sinvoke(cls, "names", [metrics]))
+
+
+@jsii.interface(jsii_type="testpkg.IMetric")
+class IMetric(typing_extensions.Protocol):
+    '''A behavioral interface with optional properties.'''
+
+    @builtins.property
+    @jsii.member(jsii_name="name")
+    def name(self) -> builtins.str:
+        '''The name.'''
+        ...
+
+    @builtins.property
+    @jsii.member(jsii_name="warnings")
+    def warnings(self) -> typing.Optional[typing.List[builtins.str]]:
+        '''Warnings, if any.'''
+        ...
+
+    @builtins.property
+    @jsii.member(jsii_name="label")
+    def label(self) -> typing.Optional[builtins.str]:
+        '''A mutable optional property.'''
+        ...
+
+    @label.setter
+    def label(self, value: typing.Optional[builtins.str]) -> None:
+        ...
+
+
+class _IMetricProxy:
+    '''A behavioral interface with optional properties.'''
+
+    __jsii_type__: typing.ClassVar[str] = "testpkg.IMetric"
+
+    @builtins.property
+    @jsii.member(jsii_name="name")
+    def name(self) -> builtins.str:
+        '''The name.'''
+        return typing.cast(builtins.str, jsii.get(self, "name"))
+
+    @builtins.property
+    @jsii.member(jsii_name="warnings")
+    def warnings(self) -> typing.Optional[typing.List[builtins.str]]:
+        '''Warnings, if any.'''
+        return typing.cast(typing.Optional[typing.List[builtins.str]], jsii.get(self, "warnings"))
+
+    @builtins.property
+    @jsii.member(jsii_name="label")
+    def label(self) -> typing.Optional[builtins.str]:
+        '''A mutable optional property.'''
+        return typing.cast(typing.Optional[builtins.str], jsii.get(self, "label"))
+
+    @label.setter
+    def label(self, value: typing.Optional[builtins.str]) -> None:
+        if __debug__:
+            type_hints = cached_type_hints(_typecheckingstub__0a2c4b8e12ca719b4b3b0a777a81dbdc7880d4fbeae48bf42bedc73b97791ca0)
+            check_type(argname="argument value", value=value, expected_type=type_hints["value"])
+        jsii.set(self, "label", value)
+
+# Adding a "__jsii_proxy_class__(): typing.Type" function to the interface
+typing.cast(typing.Any, IMetric).__jsii_proxy_class__ = lambda : _IMetricProxy
+
+
+@jsii.interface(jsii_type="testpkg.IUnitMetric")
+class IUnitMetric(IMetric, typing_extensions.Protocol):
+    '''Adds another optional property.'''
+
+    @builtins.property
+    @jsii.member(jsii_name="unit")
+    def unit(self) -> typing.Optional[builtins.str]:
+        '''The unit, if any.'''
+        ...
+
+
+class _IUnitMetricProxy(
+    jsii.proxy_for(IMetric), # type: ignore[misc]
+):
+    '''Adds another optional property.'''
+
+    __jsii_type__: typing.ClassVar[str] = "testpkg.IUnitMetric"
+
+    @builtins.property
+    @jsii.member(jsii_name="unit")
+    def unit(self) -> typing.Optional[builtins.str]:
+        '''The unit, if any.'''
+        return typing.cast(typing.Optional[builtins.str], jsii.get(self, "unit"))
+
+# Adding a "__jsii_proxy_class__(): typing.Type" function to the interface
+typing.cast(typing.Any, IUnitMetric).__jsii_proxy_class__ = lambda : _IUnitMetricProxy
+
+
+@jsii.implements(IMetric)
+class LabeledMetric(metaclass=jsii.JSIIMeta, jsii_type="testpkg.LabeledMetric"):
+    '''Declares one of the optional properties itself.'''
+
+    def __init__(self) -> None:
+        jsii.create(self.__class__, self, [])
+
+    @builtins.property
+    @jsii.member(jsii_name="warnings")
+    def warnings(self) -> typing.Optional[typing.List[builtins.str]]:
+        '''Warnings, if any.'''
+        return None
+
+    @builtins.property
+    @jsii.member(jsii_name="name")
+    def name(self) -> builtins.str:
+        '''The name.'''
+        return typing.cast(builtins.str, jsii.get(self, "name"))
+
+    @builtins.property
+    @jsii.member(jsii_name="label")
+    def label(self) -> typing.Optional[builtins.str]:
+        '''A mutable optional property.'''
+        return typing.cast(typing.Optional[builtins.str], jsii.get(self, "label"))
+
+    @label.setter
+    def label(self, value: typing.Optional[builtins.str]) -> None:
+        if __debug__:
+            type_hints = cached_type_hints(_typecheckingstub__cddbff234aaa372e449e0eecff90f945fb9f5164288cc0aa6247fe163100312a)
+            check_type(argname="argument value", value=value, expected_type=type_hints["value"])
+        jsii.set(self, "label", value)
+
+
+@jsii.implements(IUnitMetric)
+class Metric(metaclass=jsii.JSIIMeta, jsii_type="testpkg.Metric"):
+    '''Declares none of the optional properties.'''
+
+    def __init__(self) -> None:
+        jsii.create(self.__class__, self, [])
+
+    @builtins.property
+    @jsii.member(jsii_name="label")
+    def label(self) -> typing.Optional[builtins.str]:
+        '''A mutable optional property.'''
+        return None
+
+    @label.setter
+    def label(self, value: typing.Optional[builtins.str]) -> None:
+        raise NotImplementedError("'testpkg.Metric#label' is not implemented")
+
+    @builtins.property
+    @jsii.member(jsii_name="unit")
+    def unit(self) -> typing.Optional[builtins.str]:
+        '''The unit, if any.'''
+        return None
+
+    @builtins.property
+    @jsii.member(jsii_name="warnings")
+    def warnings(self) -> typing.Optional[typing.List[builtins.str]]:
+        '''Warnings, if any.'''
+        return None
+
+    @builtins.property
+    @jsii.member(jsii_name="name")
+    def name(self) -> builtins.str:
+        '''The name.'''
+        return typing.cast(builtins.str, jsii.get(self, "name"))
+
+
+class DerivedMetric(Metric, metaclass=jsii.JSIIMeta, jsii_type="testpkg.DerivedMetric"):
+    '''Inherits the properties from its base class.'''
+
+    def __init__(self) -> None:
+        jsii.create(self.__class__, self, [])
+
+
+__all__ = [
+    "Consumer",
+    "DerivedMetric",
+    "IMetric",
+    "IUnitMetric",
+    "LabeledMetric",
+    "Metric",
+]
+
+publication.publish()
+
+def _typecheckingstub__ae6b5c57f602481658560f7882bdb0ae0e0645ab0ef4e1ecc18daf5d3be64364(
+    metrics: typing.Sequence[IMetric],
+) -> None:
+    """Type checking stubs"""
+    pass
+
+def _typecheckingstub__0a2c4b8e12ca719b4b3b0a777a81dbdc7880d4fbeae48bf42bedc73b97791ca0(
+    value: typing.Optional[builtins.str],
+) -> None:
+    """Type checking stubs"""
+    pass
+
+def _typecheckingstub__cddbff234aaa372e449e0eecff90f945fb9f5164288cc0aa6247fe163100312a(
+    value: typing.Optional[builtins.str],
+) -> None:
+    """Type checking stubs"""
+    pass
+
+for cls in [IMetric, IUnitMetric]:
+    typing.cast(typing.Any, cls).__protocol_attrs__ = typing.cast(typing.Any, cls).__protocol_attrs__ - set(['__jsii_proxy_class__', '__jsii_type__'])
+
+`;
+
+exports[`unimplemented-optional-interface-property.ts: <outDir>/python/src/example_test_demo/_jsii/__init__.py 1`] = `
+from pkgutil import extend_path
+__path__ = extend_path(__path__, __name__)
+
+import abc
+import builtins
+import datetime
+import enum
+import typing
+
+import jsii
+import publication
+import typing_extensions
+
+from jsii._type_checking import cached_type_hints, check_type
+
+
+__jsii_assembly__ = jsii.JSIIAssembly.load(
+    "testpkg", "0.0.1", __name__[0:-6], "testpkg@0.0.1.jsii.tgz"
+)
+
+__all__ = [
+    "__jsii_assembly__",
+]
+
+publication.publish()
+
+`;
+
+exports[`unimplemented-optional-interface-property.ts: <outDir>/python/src/example_test_demo/py.typed 1`] = `
+
+
+`;
