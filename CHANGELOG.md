@@ -2,6 +2,25 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [1.144.0](https://github.com/aws/jsii/compare/v1.143.0...v1.144.0) (2026-12-15)
+
+
+### Features
+
+* **deps-dev:** update mkdocs-material requirement from ~=9.7.7 to ~=9.8.1 in /gh-pages ([#5318](https://github.com/aws/jsii/issues/5318)) ([80e82b8](https://github.com/aws/jsii/commit/80e82b827bc759007e665c1818c9a8b212c69707))
+* **deps-dev:** update mkdocs-material requirement from ~=9.8.1 to ~=9.8.2 in /gh-pages ([#5327](https://github.com/aws/jsii/issues/5327)) ([23626f5](https://github.com/aws/jsii/commit/23626f580ee543aaeed04b22a36989f9d1312aa6))
+* **deps-dev:** update packaging requirement from >=26.3 to >=26.4 in /packages/jsii-pacmak/lib/targets/python ([#5336](https://github.com/aws/jsii/issues/5336)) ([1e32253](https://github.com/aws/jsii/commit/1e32253291244d82627df52aac8a9e2f132e9c6c))
+* **deps:** bump the go-deps group across 2 directories with 1 update ([#5326](https://github.com/aws/jsii/issues/5326)) ([13a8680](https://github.com/aws/jsii/commit/13a8680ddee48d6541ec3e510bb931be42fe1588))
+* **deps:** bump the go-deps group across 2 directories with 1 update ([#5347](https://github.com/aws/jsii/issues/5347)) ([c88f80e](https://github.com/aws/jsii/commit/c88f80eaeae424ebb363b9fecd44cada741dc04f))
+
+
+### Bug Fixes
+
+* **gh-pages:** docs site build fails with mkdocs-material 9.8 ([#5331](https://github.com/aws/jsii/issues/5331)) ([c9fac3f](https://github.com/aws/jsii/commit/c9fac3f254feb71fea68db75202691b818b86cd9))
+* **go:** qualify types from submodules that share a package name ([#5324](https://github.com/aws/jsii/issues/5324)) ([3397d0e](https://github.com/aws/jsii/commit/3397d0ef907db8d047f5b1a73b0dbd970fe5bb7a)), closes [#4985](https://github.com/aws/jsii/issues/4985)
+* **jsii-pacmak:** escape \u in generated Javadoc ([#5321](https://github.com/aws/jsii/issues/5321)) ([5976a37](https://github.com/aws/jsii/commit/5976a37b47d09b40e070f0a9c5546a7c90c8b0ff)), closes [#3302](https://github.com/aws/jsii/issues/3302)
+* **jsii-pacmak:** fail .NET builds on package downgrades (NU1605) ([#5330](https://github.com/aws/jsii/issues/5330)) ([eb431a2](https://github.com/aws/jsii/commit/eb431a270304b642f8366c4553b14ec514151351)), closes [#5328](https://github.com/aws/jsii/issues/5328)
+
 ## [1.143.0](https://github.com/aws/jsii/compare/v1.142.0...v1.143.0) (2026-11-16)
 
 
