@@ -454,7 +454,6 @@ jobs:
       fail-fast: false
       matrix:
         rosetta:
-          - latest
           - 5.9.x
           - 6.0.x
     steps:
@@ -509,9 +508,9 @@ jobs:
         # We run with --no-parallel to avoid running out of memory...
         run: |-
           ./node_modules/.bin/jsii-pacmak --no-parallel ./node_modules/aws-cdk-lib
-      # Upload artifact only on main and for latest rosetta
+      # Upload artifact only on main and for the newest rosetta
       - name: "Upload Artifact: integtest_aws-cdk-lib"
-        if: github.ref == 'ref/head/main' && matrix.rosetta == 'latest'
+        if: github.ref == 'ref/head/main' && matrix.rosetta == '6.0.x'
         uses: actions/upload-artifact@v7
         with:
           name: integtest_aws-cdk-lib
