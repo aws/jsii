@@ -495,7 +495,7 @@ jobs:
           NODE_OPTIONS: --max-old-space-size=6144
         # We run with --no-parallel to avoid running out of memory...
         run: |-
-          ./node_modules/.bin/jsii-pacmak --no-parallel --target=${{ matrix.target }} ./node_modules/aws-cdk-lib
+          ./node_modules/.bin/jsii-pacmak --no-parallel ./node_modules/aws-cdk-lib --target=${{ matrix.target }}
       # Upload artifact only on main and for latest rosetta
       - name: "Upload Artifact: integtest_aws-cdk-lib"
         if: github.ref == 'ref/head/main' && matrix.rosetta == 'latest'
