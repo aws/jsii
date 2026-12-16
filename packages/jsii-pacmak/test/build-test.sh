@@ -84,12 +84,12 @@ clean_dists
 echo "Testing ALL-AT-ONCE build."
 ${pacmak} ${OPTS} -v --no-parallel $packagedirs
 
-# Test custom pack command
+# Test custom pack command (the pack command runs for every target, so one is enough)
 clean_dists
 echo "Testing custom pack command."
-${pacmak} ${OPTS} -v --pack-command='npm pack' ${PWD}/../../@scope/jsii-calc-base-of-base
+${pacmak} ${OPTS} -v --target=js --pack-command='npm pack' ${PWD}/../../@scope/jsii-calc-base-of-base
 
-# Test custom mvn settings command
+# Test custom mvn settings command (these only affect the java target)
 clean_dists
 echo "Testing custom mvn parameters."
-${pacmak} ${OPTS} -v --mvn-builder=singlethreaded --mvn-threads=4 $packagedirs
+${pacmak} ${OPTS} -v --target=java --mvn-builder=singlethreaded --mvn-threads=4 $packagedirs
