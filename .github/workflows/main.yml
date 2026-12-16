@@ -220,13 +220,6 @@ jobs:
             node: "22"
             python: "3.10"
           # Test alternate Nodes
-          - title: "Node 22"
-            java: "8"
-            dotnet: "6.0.x"
-            go: "1.26"
-            node: "22" # EOL 2027-04-30
-            os: ubuntu-latest
-            python: "3.10"
           - title: "Node 24"
             java: "8"
             dotnet: "6.0.x"
@@ -251,7 +244,7 @@ jobs:
             python: "3.10"
           - title: ".NET 8.0"
             java: "8"
-            dotnet: "7.0.x"
+            dotnet: "8.0.x"
             go: "1.26"
             node: "22"
             os: ubuntu-latest
@@ -270,14 +263,6 @@ jobs:
             node: "22"
             os: ubuntu-latest
             python: "3.10"
-          # Test alternate Gos
-          - title: "Go 1.26"
-            java: "8"
-            dotnet: "6.0.x"
-            go: "1.26"
-            node: "22"
-            os: ubuntu-latest
-            python: "3.10"
           # Test alternate Javas
           - title: "Java 11"
             java: "11"
@@ -287,13 +272,6 @@ jobs:
             os: ubuntu-latest
             python: "3.10"
           # Test alternate Pythons
-          - title: "Python 3.10"
-            python: "3.10"
-            dotnet: "6.0.x"
-            go: "1.26"
-            java: "8"
-            node: "22"
-            os: ubuntu-latest
           - title: "Python 3.11"
             python: "3.11"
             dotnet: "6.0.x"
