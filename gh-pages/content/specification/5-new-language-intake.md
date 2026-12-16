@@ -85,7 +85,7 @@ pre-requisite to declaring _general availability_ of the new language.
 The necessary documentation needs to be provided to support customers who want to onboard the new language. This also
 includes updating [`jsii-config`] with support for the new languages' configuration block.
 
-[`jsii-config`]: https://github.com/aws/jsii/tree/main/packages/jsii-config
+[`jsii-config`]: https://github.com/aws/jsii-assembly-tools/tree/main/packages/jsii-config
 
 ## Developer Preview
 

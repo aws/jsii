@@ -15,8 +15,8 @@ qualified type names to a type specification.
 
 All `boolean` attributes in the document specification are optional, and are left out (`undefined`) when `false`.
 
-[jsii-spec]: https://github.com/aws/jsii/tree/main/packages/@jsii/spec
-[assembly.ts]: https://github.com/aws/jsii/blob/main/packages/@jsii/spec/src/assembly.ts
+[jsii-spec]: https://github.com/aws/jsii-assembly-tools/tree/main/packages/@jsii/spec
+[assembly.ts]: https://github.com/aws/jsii-assembly-tools/blob/main/packages/@jsii/spec/src/assembly.ts
 
 ### Common Attributes
 

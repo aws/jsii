@@ -8,9 +8,4 @@
   "include": [
     "src/**/*.ts"
   ],
-  "references": [
-    {
-      "path": "../spec"
-    },
-  ],
 }
