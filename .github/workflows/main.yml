@@ -439,6 +439,11 @@ jobs:
           - latest
           - 5.9.x
           - 6.0.x
+        target:
+          - dotnet
+          - go
+          - java
+          - python
     steps:
       # Check out the code
       - name: Download Artifact
@@ -485,18 +490,18 @@ jobs:
                       jsii-rosetta@${{ matrix.rosetta }}
       - name: Display jsii-rosetta version
         run: npx jsii-rosetta --version
-      - name: Run jsii-pacmak on aws-cdk-lib
+      - name: Run jsii-pacmak on aws-cdk-lib (${{ matrix.target }})
         env:
           NODE_OPTIONS: --max-old-space-size=6144
         # We run with --no-parallel to avoid running out of memory...
         run: |-
-          ./node_modules/.bin/jsii-pacmak --no-parallel ./node_modules/aws-cdk-lib
+          ./node_modules/.bin/jsii-pacmak --no-parallel --target=${{ matrix.target }} ./node_modules/aws-cdk-lib
       # Upload artifact only on main and for latest rosetta
       - name: "Upload Artifact: integtest_aws-cdk-lib"
         if: github.ref == 'ref/head/main' && matrix.rosetta == 'latest'
         uses: actions/upload-artifact@v7
         with:
-          name: integtest_aws-cdk-lib
+          name: integtest_aws-cdk-lib_${{ matrix.target }}
           path: ./node_modules/aws-cdk-lib/dist/
   pacmak-integration-test-ok:
     name: Integration test (jsii-pacmak)
