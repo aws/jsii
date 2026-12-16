@@ -205,6 +205,7 @@ jobs:
         include:
           # Test using Windows
           - title: "Windows"
+            latest-typeguard-only: true
             os: windows-latest
             dotnet: "6.0.x"
             go: "1.26"
@@ -213,6 +214,7 @@ jobs:
             python: "3.10"
           # Test using macOS
           - title: "macOS"
+            latest-typeguard-only: true
             os: macos-latest
             dotnet: "6.0.x"
             go: "1.26"
@@ -221,6 +223,7 @@ jobs:
             python: "3.10"
           # Test alternate Nodes
           - title: "Node 22"
+            latest-typeguard-only: true
             java: "8"
             dotnet: "6.0.x"
             go: "1.26"
@@ -228,6 +231,7 @@ jobs:
             os: ubuntu-latest
             python: "3.10"
           - title: "Node 24"
+            latest-typeguard-only: true
             java: "8"
             dotnet: "6.0.x"
             go: "1.26"
@@ -235,6 +239,7 @@ jobs:
             os: ubuntu-latest
             python: "3.10"
           - title: "Node 26"
+            latest-typeguard-only: true
             java: "8"
             dotnet: "6.0.x"
             go: "1.26"
@@ -402,6 +407,9 @@ jobs:
         run: |-
           yarn install --immutable
       - name: Test
+        env:
+          # OS and Node version jobs only test against the latest typeguard release
+          JSII_TEST_LATEST_TYPEGUARD_ONLY: ${{ matrix.latest-typeguard-only && '1' || '' }}
         run: |-
           yarn test
       # Ensure working directory is clean (tests should not change checked in source code)
