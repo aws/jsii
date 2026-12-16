@@ -236,6 +236,7 @@ jobs:
             python: "3.10"
           # Test alternate .NETs
           - title: ".NET 7.0"
+            scope: "--scope=@jsii/dotnet-runtime --scope=@jsii/dotnet-runtime-test --scope=jsii-pacmak"
             java: "8"
             dotnet: "7.0.x"
             go: "1.26"
@@ -243,6 +244,7 @@ jobs:
             os: ubuntu-latest
             python: "3.10"
           - title: ".NET 8.0"
+            scope: "--scope=@jsii/dotnet-runtime --scope=@jsii/dotnet-runtime-test --scope=jsii-pacmak"
             java: "8"
             dotnet: "8.0.x"
             go: "1.26"
@@ -250,6 +252,7 @@ jobs:
             os: ubuntu-latest
             python: "3.10"
           - title: ".NET 9.0"
+            scope: "--scope=@jsii/dotnet-runtime --scope=@jsii/dotnet-runtime-test --scope=jsii-pacmak"
             java: "8"
             dotnet: "9.0.x"
             go: "1.26"
@@ -257,6 +260,7 @@ jobs:
             os: ubuntu-latest
             python: "3.10"
           - title: ".NET 10.0"
+            scope: "--scope=@jsii/dotnet-runtime --scope=@jsii/dotnet-runtime-test --scope=jsii-pacmak"
             java: "8"
             dotnet: "10.0.x"
             go: "1.26"
@@ -265,6 +269,7 @@ jobs:
             python: "3.10"
           # Test alternate Javas
           - title: "Java 11"
+            scope: "--scope=@jsii/java-runtime-test --scope=jsii-pacmak"
             java: "11"
             dotnet: "6.0.x"
             go: "1.26"
@@ -273,6 +278,7 @@ jobs:
             python: "3.10"
           # Test alternate Pythons
           - title: "Python 3.11"
+            scope: "--scope=@jsii/python-runtime --scope=jsii-pacmak"
             python: "3.11"
             dotnet: "6.0.x"
             go: "1.26"
@@ -280,6 +286,7 @@ jobs:
             node: "22"
             os: ubuntu-latest
           - title: "Python 3.12"
+            scope: "--scope=@jsii/python-runtime --scope=jsii-pacmak"
             python: "3.12"
             dotnet: "6.0.x"
             go: "1.26"
@@ -287,6 +294,7 @@ jobs:
             node: "22"
             os: ubuntu-latest
           - title: "Python 3.13"
+            scope: "--scope=@jsii/python-runtime --scope=jsii-pacmak"
             python: "3.13"
             dotnet: "6.0.x"
             go: "1.26"
@@ -294,6 +302,7 @@ jobs:
             node: "22"
             os: ubuntu-latest
           - title: "Python 3.14"
+            scope: "--scope=@jsii/python-runtime --scope=jsii-pacmak"
             python: "3.14"
             dotnet: "6.0.x"
             go: "1.26"
@@ -301,6 +310,7 @@ jobs:
             node: "22"
             os: ubuntu-latest
           - title: "Python 3.15"
+            scope: "--scope=@jsii/python-runtime --scope=jsii-pacmak"
             python: "3.15"
             dotnet: "6.0.x"
             go: "1.26"
@@ -379,9 +389,15 @@ jobs:
       - name: Install Dependencies
         run: |-
           yarn install --immutable
+      # Jobs that vary a single language runtime only run the tests for that language
       - name: Test
+        if: matrix.scope == ''
         run: |-
           yarn test
+      - name: Test (${{ matrix.scope }})
+        if: matrix.scope != ''
+        run: |-
+          yarn lerna run test --concurrency=1 --stream ${{ matrix.scope }}
       # Ensure working directory is clean (tests should not change checked in source code)
       - name: "Assert clean working directory"
         if: runner.os != 'Windows' # Windows will see artificial permission changes, so we ignore it
@@ -414,7 +430,6 @@ jobs:
       fail-fast: false
       matrix:
         rosetta:
-          - latest
           - 5.9.x
           - 6.0.x
     steps:
@@ -469,9 +484,9 @@ jobs:
         # We run with --no-parallel to avoid running out of memory...
         run: |-
           ./node_modules/.bin/jsii-pacmak --no-parallel ./node_modules/aws-cdk-lib
-      # Upload artifact only on main and for latest rosetta
+      # Upload artifact only on main and for the newest rosetta
       - name: "Upload Artifact: integtest_aws-cdk-lib"
-        if: github.ref == 'ref/head/main' && matrix.rosetta == 'latest'
+        if: github.ref == 'ref/head/main' && matrix.rosetta == '6.0.x'
         uses: actions/upload-artifact@v7
         with:
           name: integtest_aws-cdk-lib
