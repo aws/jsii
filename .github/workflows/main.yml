@@ -497,7 +497,7 @@ jobs:
           ./node_modules/.bin/jsii-pacmak --no-parallel ./node_modules/aws-cdk-lib --target=${{ matrix.target }}
       # Upload artifact only on main and for the newest rosetta
       - name: "Upload Artifact: integtest_aws-cdk-lib"
-        if: github.ref == 'ref/head/main' && matrix.rosetta == '6.0.x'
+        if: github.ref == 'refs/heads/main' && matrix.rosetta == '6.0.x'
         uses: actions/upload-artifact@v7
         with:
           name: integtest_aws-cdk-lib_${{ matrix.target }}
