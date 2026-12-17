@@ -9,6 +9,8 @@ on:
 env:
   DOTNET_NOLOGO: true
   NODE_OPTIONS: --max-old-space-size=4096
+  # Print every task's output in a collapsed log group, not only the output of failed tasks
+  NX_DEFAULT_OUTPUT_STYLE: static
 # This workflows currently has the following jobs:
 # - build                   : Builds the source tree as-is
 #   - test                  : Runs all unit tests against the build result
