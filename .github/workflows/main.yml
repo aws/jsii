@@ -207,8 +207,6 @@ jobs:
       - name: Test
         timeout-minutes: 25
         continue-on-error: true
-        env:
-          NX_VERBOSE_LOGGING: "true"
         run: |-
           yarn test
       - name: Print process snapshot
