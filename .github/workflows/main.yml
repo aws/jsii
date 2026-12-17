@@ -490,12 +490,14 @@ jobs:
       - name: Run jsii-pacmak on aws-cdk-lib (${{ matrix.target }})
         env:
           NODE_OPTIONS: --max-old-space-size=6144
+          # Javadoc takes over 80% of the java build and isn't what this test checks
+          MAVEN_ARGS: -ntp -Dmaven.javadoc.skip=true
         # We run with --no-parallel to avoid running out of memory...
         run: |-
           ./node_modules/.bin/jsii-pacmak --no-parallel ./node_modules/aws-cdk-lib --target=${{ matrix.target }}
       # Upload artifact only on main and for the newest rosetta
       - name: "Upload Artifact: integtest_aws-cdk-lib"
-        if: github.ref == 'ref/head/main' && matrix.rosetta == '6.0.x'
+        if: github.ref == 'refs/heads/main' && matrix.rosetta == '6.0.x'
         uses: actions/upload-artifact@v7
         with:
           name: integtest_aws-cdk-lib_${{ matrix.target }}
