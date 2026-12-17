@@ -1,13 +1,13 @@
 {
   "bumpFiles": [
     {
-      "filename": "lerna.json",
+      "filename": "version.json",
       "type": "json"
     }
   ],
   "packageFiles": [
     {
-      "filename": "lerna.json",
+      "filename": "version.json",
       "type": "json"
     }
   ],

@@ -21,7 +21,7 @@ AI agent contributor guide for the aws/jsii repository.
   - jsii compiler → https://github.com/aws/jsii-compiler
   - jsii-rosetta (transliteration) → https://github.com/aws/jsii-rosetta
   - `@jsii/spec`, `@jsii/check-node`, `jsii-reflect`, `jsii-diff`, `jsii-config`, `oo-ascii-tree` → https://github.com/aws/jsii-assembly-tools (consumed from npm)
-- **Monorepo tooling:** Yarn 4 workspaces (`packageManager: yarn@4.13.0`) + Lerna for build orchestration
+- **Monorepo tooling:** Yarn 4 workspaces (`packageManager: yarn@4.13.0`) + Nx for build orchestration (`nx.json`)
 - **Design tenets:**
   - APIs must feel idiomatic in all target languages
   - Applications behave identically regardless of language (correctness over performance)
@@ -53,8 +53,8 @@ AI agent contributor guide for the aws/jsii repository.
 
 **Notes:**
 
-- Builds use `--concurrency=1` due to inter-package dependencies.
-- Monorepo uses Yarn 4 workspaces + Lerna orchestration.
+- Builds use `--parallel=1` due to inter-package dependencies.
+- Monorepo uses Yarn 4 workspaces + Nx orchestration. The package version lives in `version.json`.
 - For individual packages, use `cd packages/X && yarn <script>` (e.g., `cd packages/@jsii/kernel && yarn test`).
 
 ## Codebase Layout
@@ -261,7 +261,7 @@ The `@jsii/runtime` spawns two node processes: a wrapper process manages IPC wit
 7. **MUST NOT** assume thread safety in runtime libraries — they are single-threaded by design
 8. **MUST NOT** modify `@jsii/runtime` bundled code directly — it is webpack-bundled; edit the source and rebuild
 9. **MUST NOT** break the `$jsii.*` serialization wire format without coordinating changes across all host runtimes simultaneously
-10. **MUST NOT** add circular dependencies between submodules — Lerna rejects cycles (`rejectCycles: true`)
+10. **MUST NOT** add circular dependencies between submodules — Nx rejects dependency cycles between `build` tasks
 
 ## Key References
 

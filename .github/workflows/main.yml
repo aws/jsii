@@ -236,7 +236,7 @@ jobs:
             python: "3.10"
           # Test alternate .NETs
           - title: ".NET 7.0"
-            scope: "--scope=@jsii/dotnet-runtime --scope=@jsii/dotnet-runtime-test --scope=jsii-pacmak"
+            scope: "@jsii/dotnet-runtime,@jsii/dotnet-runtime-test,jsii-pacmak"
             java: "8"
             dotnet: "7.0.x"
             go: "1.26"
@@ -244,7 +244,7 @@ jobs:
             os: ubuntu-latest
             python: "3.10"
           - title: ".NET 8.0"
-            scope: "--scope=@jsii/dotnet-runtime --scope=@jsii/dotnet-runtime-test --scope=jsii-pacmak"
+            scope: "@jsii/dotnet-runtime,@jsii/dotnet-runtime-test,jsii-pacmak"
             java: "8"
             dotnet: "8.0.x"
             go: "1.26"
@@ -252,7 +252,7 @@ jobs:
             os: ubuntu-latest
             python: "3.10"
           - title: ".NET 9.0"
-            scope: "--scope=@jsii/dotnet-runtime --scope=@jsii/dotnet-runtime-test --scope=jsii-pacmak"
+            scope: "@jsii/dotnet-runtime,@jsii/dotnet-runtime-test,jsii-pacmak"
             java: "8"
             dotnet: "9.0.x"
             go: "1.26"
@@ -260,7 +260,7 @@ jobs:
             os: ubuntu-latest
             python: "3.10"
           - title: ".NET 10.0"
-            scope: "--scope=@jsii/dotnet-runtime --scope=@jsii/dotnet-runtime-test --scope=jsii-pacmak"
+            scope: "@jsii/dotnet-runtime,@jsii/dotnet-runtime-test,jsii-pacmak"
             java: "8"
             dotnet: "10.0.x"
             go: "1.26"
@@ -269,7 +269,7 @@ jobs:
             python: "3.10"
           # Test alternate Javas
           - title: "Java 11"
-            scope: "--scope=@jsii/java-runtime-test --scope=jsii-pacmak"
+            scope: "@jsii/java-runtime-test,jsii-pacmak"
             java: "11"
             dotnet: "6.0.x"
             go: "1.26"
@@ -278,7 +278,7 @@ jobs:
             python: "3.10"
           # Test alternate Pythons
           - title: "Python 3.11"
-            scope: "--scope=@jsii/python-runtime --scope=jsii-pacmak"
+            scope: "@jsii/python-runtime,jsii-pacmak"
             python: "3.11"
             dotnet: "6.0.x"
             go: "1.26"
@@ -286,7 +286,7 @@ jobs:
             node: "22"
             os: ubuntu-latest
           - title: "Python 3.12"
-            scope: "--scope=@jsii/python-runtime --scope=jsii-pacmak"
+            scope: "@jsii/python-runtime,jsii-pacmak"
             python: "3.12"
             dotnet: "6.0.x"
             go: "1.26"
@@ -294,7 +294,7 @@ jobs:
             node: "22"
             os: ubuntu-latest
           - title: "Python 3.13"
-            scope: "--scope=@jsii/python-runtime --scope=jsii-pacmak"
+            scope: "@jsii/python-runtime,jsii-pacmak"
             python: "3.13"
             dotnet: "6.0.x"
             go: "1.26"
@@ -302,7 +302,7 @@ jobs:
             node: "22"
             os: ubuntu-latest
           - title: "Python 3.14"
-            scope: "--scope=@jsii/python-runtime --scope=jsii-pacmak"
+            scope: "@jsii/python-runtime,jsii-pacmak"
             python: "3.14"
             dotnet: "6.0.x"
             go: "1.26"
@@ -310,7 +310,7 @@ jobs:
             node: "22"
             os: ubuntu-latest
           - title: "Python 3.15"
-            scope: "--scope=@jsii/python-runtime --scope=jsii-pacmak"
+            scope: "@jsii/python-runtime,jsii-pacmak"
             python: "3.15"
             dotnet: "6.0.x"
             go: "1.26"
@@ -397,7 +397,7 @@ jobs:
       - name: Test (${{ matrix.scope }})
         if: matrix.scope != ''
         run: |-
-          yarn lerna run test --concurrency=1 --stream ${{ matrix.scope }}
+          yarn nx run-many -t test --parallel=1 --projects=${{ matrix.scope }}
       # Ensure working directory is clean (tests should not change checked in source code)
       - name: "Assert clean working directory"
         if: runner.os != 'Windows' # Windows will see artificial permission changes, so we ignore it

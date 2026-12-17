@@ -44,4 +44,5 @@ yq -i ".jobs.pacmak-integration-test.strategy.matrix.rosetta = [$matrix]" .githu
 # update jsii and jsii-rosetta versions
 echo "Upgrading jsii & jsii-rosetta to latest"
 echo ""
-npx lerna exec --parallel ncu -- --upgrade --target=latest --dep=prod,dev --filter=jsii,jsii-rosetta
+yarn workspaces foreach --all --parallel --exclude . --exclude '@fixtures/*' \
+  exec "${PWD}/node_modules/.bin/ncu" --upgrade --target=latest --dep=prod,dev --filter=jsii,jsii-rosetta
