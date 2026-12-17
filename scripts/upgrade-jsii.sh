@@ -36,10 +36,11 @@ jq --arg v ">=$latest.x" '.devDependencies["typescript"] = $v' package.json > pa
   && mv package.json.tmp package.json
 
 # GitHub Actions
-matrix=$(echo $supported | jq -rs '["latest"] + map(. + ".x") | @csv')
+matrix=$(echo $supported | jq -rs 'map(. + ".x") | @csv')
 echo "Updating GitHub Actions workflow to run jsii-pacmak integration tests for $matrix"
 echo ""
 yq -i ".jobs.pacmak-integration-test.strategy.matrix.rosetta = [$matrix]" .github/workflows/main.yml
+yq -i "(.jobs.pacmak-integration-test.steps[] | select(.name == \"Upload Artifact: integtest_aws-cdk-lib\") | .if) |= sub(\"matrix.rosetta == '[^']*'\", \"matrix.rosetta == '$latest.x'\")" .github/workflows/main.yml
 
 # update jsii and jsii-rosetta versions
 echo "Upgrading jsii & jsii-rosetta to latest"

@@ -38,27 +38,41 @@ export function loadRequest(library: string): api.LoadRequest {
   function packageLibrary(target: string): void {
     const targetDir = path.dirname(target);
     fs.mkdirSync(targetDir, { recursive: true });
-    const result = child.spawnSync(
-      'npm',
-      ['pack', path.dirname(require.resolve(`${library}/package.json`))],
-      { cwd: targetDir, shell: true, stdio: ['inherit', 'pipe', 'pipe'] },
-    );
-    if (result.error) {
-      throw result.error;
-    }
-    if (result.status !== 0) {
-      console.error(result.stderr.toString('utf-8'));
-      throw new Error(
-        `Unable to 'npm pack' ${library}: process ${
-          result.signal != null
-            ? `killed by ${result.signal}`
-            : `exited with code ${result.status}`
-        }`,
+    // Several test workers may pack the same library at the same time, so each
+    // packs into its own directory and then moves the tarball into place.
+    const packDir = fs.mkdtempSync(path.join(targetDir, '.pack-'));
+    try {
+      const result = child.spawnSync(
+        'npm',
+        ['pack', path.dirname(require.resolve(`${library}/package.json`))],
+        { cwd: packDir, shell: true, stdio: ['inherit', 'pipe', 'pipe'] },
       );
+      if (result.error) {
+        throw result.error;
+      }
+      if (result.status !== 0) {
+        console.error(result.stderr.toString('utf-8'));
+        throw new Error(
+          `Unable to 'npm pack' ${library}: process ${
+            result.signal != null
+              ? `killed by ${result.signal}`
+              : `exited with code ${result.status}`
+          }`,
+        );
+      }
+      try {
+        fs.renameSync(
+          path.join(packDir, result.stdout.toString('utf-8').trim()),
+          target,
+        );
+      } catch (e) {
+        // Another worker moved an identical tarball into place first
+        if (!fs.existsSync(target)) {
+          throw e;
+        }
+      }
+    } finally {
+      fs.rmSync(packDir, { recursive: true, force: true });
     }
-    fs.renameSync(
-      path.join(targetDir, result.stdout.toString('utf-8').trim()),
-      target,
-    );
   }
 }
