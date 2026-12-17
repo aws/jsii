@@ -1,4 +1,5 @@
 # Shared setup for the build tests. Source this from a build test script.
+# Expects build-test.sh to have set up the Python venv in BUILD_TEST_VENV.
 #
 # Provides:
 #   pacmak       path to the jsii-pacmak binary
@@ -24,31 +25,12 @@ final_cleanup() {
 }
 trap final_cleanup EXIT
 
-# Prepare Python venv to avoid depending on system stuff
-case "${OSTYPE}" in
-"msys" | "cygwin" | "win32")
-    # On Windows, there is usually no python3.exe (the GitHub action workers will have a python3
-    # shim, but using this actually results in a WinError with Python 3.7 and 3.8 where venv will
-    # fail to copy the python binary if it's not invoked as python.exe). More on this particular
-    # issue can be read here: https://bugs.python.org/issue43749
-    PYTHON='python'
-    ;;
-*)
-    PYTHON='python3'
-    ;;
-esac
-
-venv="${outdir}/.env"
-${PYTHON} -m venv "${venv}"
-if [ -f "${venv}/bin/activate" ]; then
-    . "${venv}/bin/activate"
+if [ -f "${BUILD_TEST_VENV}/bin/activate" ]; then
+    . "${BUILD_TEST_VENV}/bin/activate"
 else
     # Hello Windows!
-    . "${venv}/Scripts/activate"
+    . "${BUILD_TEST_VENV}/Scripts/activate"
 fi
-
-# Note the venv is not used by the jsii-pacmak commands
-${PYTHON} -m pip install --upgrade "pip>=23.3.1" "setuptools>=68.0.0" "wheel>=0.41.3" "twine~=4.0"
 
 # Provision a specific NuGet package cache
 OPTS="--dotnet-nuget-global-packages-folder=${outdir}/.nuget/packages"
