@@ -220,13 +220,6 @@ jobs:
             node: "22"
             python: "3.10"
           # Test alternate Nodes
-          - title: "Node 22"
-            java: "8"
-            dotnet: "6.0.x"
-            go: "1.26"
-            node: "22" # EOL 2027-04-30
-            os: ubuntu-latest
-            python: "3.10"
           - title: "Node 24"
             java: "8"
             dotnet: "6.0.x"
@@ -253,7 +246,7 @@ jobs:
           - title: ".NET 8.0"
             scope: "--scope=@jsii/dotnet-runtime --scope=@jsii/dotnet-runtime-test --scope=jsii-pacmak"
             java: "8"
-            dotnet: "7.0.x"
+            dotnet: "8.0.x"
             go: "1.26"
             node: "22"
             os: ubuntu-latest
@@ -274,15 +267,6 @@ jobs:
             node: "22"
             os: ubuntu-latest
             python: "3.10"
-          # Test alternate Gos
-          - title: "Go 1.26"
-            scope: "--scope=@jsii/go-runtime --scope=@jsii/go-runtime-test --scope=jsii-pacmak"
-            java: "8"
-            dotnet: "6.0.x"
-            go: "1.26"
-            node: "22"
-            os: ubuntu-latest
-            python: "3.10"
           # Test alternate Javas
           - title: "Java 11"
             scope: "--scope=@jsii/java-runtime-test --scope=jsii-pacmak"
@@ -293,14 +277,6 @@ jobs:
             os: ubuntu-latest
             python: "3.10"
           # Test alternate Pythons
-          - title: "Python 3.10"
-            scope: "--scope=@jsii/python-runtime --scope=jsii-pacmak"
-            python: "3.10"
-            dotnet: "6.0.x"
-            go: "1.26"
-            java: "8"
-            node: "22"
-            os: ubuntu-latest
           - title: "Python 3.11"
             scope: "--scope=@jsii/python-runtime --scope=jsii-pacmak"
             python: "3.11"
@@ -437,6 +413,8 @@ jobs:
         shell: bash
   test-ok:
     name: Unit Tests
+    permissions:
+      contents: none
     runs-on: ubuntu-latest
     needs:
       - test
@@ -448,6 +426,8 @@ jobs:
         name: Set status based on matrix build
         run: exit 1
   pacmak-integration-test:
+    permissions:
+      contents: none
     runs-on: ubuntu-latest
     needs: create-release-package
     strategy:
@@ -522,6 +502,8 @@ jobs:
           path: ./node_modules/aws-cdk-lib/dist/
   pacmak-integration-test-ok:
     name: Integration test (jsii-pacmak)
+    permissions:
+      contents: none
     runs-on: ubuntu-latest
     needs:
       - pacmak-integration-test
