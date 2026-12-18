@@ -57,7 +57,7 @@ if [ ! -f "${statefile}" ] && [ ! -f "${commandfile}" ]; then
   if [ ! -z "${command_arg}" ]; then
     command="${command_arg}"
     success "starting new session"
-    node_modules/.bin/lerna ls --all --toposort -p > ${statefile}
+    yarn workspaces foreach --all --topological-dev --exclude . --exclude '@fixtures/*' exec pwd | grep '^/' > ${statefile}
     echo "${command}" > ${commandfile}
   else
     error "no active session, use \"$(basename $0) COMMAND\" to start a new session"
@@ -81,7 +81,7 @@ heading "${next}: ${command} (${remaining} remaining)"
   cd ${next}
 
   # special-case "npm run" - skip any modules that simply don't have
-  # that script (similar to how "lerna run" behaves)
+  # that script (similar to how "nx run-many" behaves)
   if [[ "${command}" == "npm run"* ]]; then
     script="$(echo ${command} | cut -d" " -f3)"
     exists=$(node -pe "(require('./package.json').scripts || {}).${script} || ''")
