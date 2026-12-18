@@ -1,0 +1,13 @@
+diff --git a/package.json b/package.json
+index 2f429211..b231f662 100644
+--- a/package.json
++++ b/package.json
+@@ -9,7 +9,7 @@
+     "bump": "bash scripts/bump.sh",
+     "dist-clean": "nx run-many -t dist-clean && rm -rf dist",
+     "package": "bash scripts/package.sh",
+-    "test": "nx run-many -t test --parallel=2 && yarn compliance",
++    "test": "nx run-many -t test --parallel=1 && yarn compliance",
+     "test:integ": "nx run-many -t test:integ",
+     "test:update": "nx run-many -t test:update --parallel=1",
+     "compliance": "(cd tools/jsii-compliance && yarn report)",
