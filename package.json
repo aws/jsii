@@ -9,7 +9,7 @@
     "bump": "bash scripts/bump.sh",
     "dist-clean": "nx run-many -t dist-clean && rm -rf dist",
     "package": "bash scripts/package.sh",
-    "test": "nx run-many -t test --parallel=2 && yarn compliance",
+    "test": "node scripts/debug-windows-test.js \"nx run-many -t test --parallel=2 && yarn compliance\"",
     "test:integ": "nx run-many -t test:integ",
     "test:update": "nx run-many -t test:update --parallel=1",
     "compliance": "(cd tools/jsii-compliance && yarn report)",
