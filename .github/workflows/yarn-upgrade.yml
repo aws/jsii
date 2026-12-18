@@ -27,14 +27,16 @@ jobs:
 
       - name: Install Tools
         run: |-
-          npm -g install lerna npm-check-updates@^20
+          npm -g install npm-check-updates@^20
 
       - name: List Monorepo Packages
         id: monorepo-packages
         # These need to be ignored from the `ncu` runs!
         run: |-
-          echo -n "list=" >> $GITHUB_OUTPUT
-          node -p "$(lerna ls --all --json 2>/dev/null).map(item => item.name).join(',')" >> $GITHUB_OUTPUT
+          packages='[.[] | select(.location != "." and (.location | startswith("packages/@fixtures/") | not))]'
+          echo "list=$(yarn workspaces list --json | jq -rs "${packages} | map(.name) | join(\",\")")" >> $GITHUB_OUTPUT
+          echo "dirs=$(yarn workspaces list --json | jq -rs "${packages} | map(.location) | join(\" \")")" >> $GITHUB_OUTPUT
+          echo "json=$(yarn workspaces list --json | jq -cs "${packages} | map(.location)")" >> $GITHUB_OUTPUT
 
       - name: Identify production dependencies
         id: production-dependencies
@@ -60,9 +62,9 @@ jobs:
               }
             }
 
-            const lernaPackagesDirs = $(lerna ls --all --json 2>/dev/null).map(item => item.location);
-            for (const packageDir of lernaPackagesDirs) {
-              processManifest(path.join(packageDir, 'package.json'));
+            const packagesDirs = ${{ steps.monorepo-packages.outputs.json }};
+            for (const packageDir of packagesDirs) {
+              processManifest(path.resolve(packageDir, 'package.json'));
             }
 
             Array.from(prodDependencies).sort().join(',');
@@ -85,21 +87,33 @@ jobs:
           ncu --upgrade --cooldown=3 --target=patch --filter=typescript
           ncu --upgrade --cooldown=3 --target=latest --reject=@types/inquirer,@types/node,typescript,@jest/types,jest-config,jest-circus,eslint,eslint-plugin-import
 
+          # Runs ncu with the given arguments in every monorepo package, in parallel
+          ncu_all() {
+            local pids=()
+            for dir in ${{ steps.monorepo-packages.outputs.dirs }}; do
+              (cd "${dir}" && ncu "$@") &
+              pids+=($!)
+            done
+            for pid in "${pids[@]}"; do
+              wait "${pid}"
+            done
+          }
+
           # Upgrade all production dependencies (and other always major-pinned dependencies)
-          lerna exec --parallel ncu -- --upgrade --cooldown=3 --target=minor                        \
+          ncu_all --upgrade --cooldown=3 --target=minor                                             \
             --filter='@types/diff,@types/fs-extra,${{ steps.production-dependencies.outputs.list }}'                            \
             --reject='typescript,@xmldom/xmldom,jsii,jsii-rosetta,${{ steps.monorepo-packages.outputs.list }}'
 
           # Upgrade all minor-pinned dependencies
-          lerna exec --parallel ncu -- --upgrade --cooldown=3 --target=patch                        \
+          ncu_all --upgrade --cooldown=3 --target=patch                                             \
             --filter=typescript,@xmldom/xmldom
 
           # Upgrade eslint within current major (pinned to v9)
-          lerna exec --parallel ncu -- --upgrade --cooldown=3 --target=minor                        \
+          ncu_all --upgrade --cooldown=3 --target=minor                                             \
             --filter=eslint
 
           # Upgrade all other dependencies (devDependencies) to the latest
-          lerna exec --parallel ncu -- --upgrade --cooldown=3 --target=latest                       \
+          ncu_all --upgrade --cooldown=3 --target=latest                                            \
             --reject='@types/diff,@types/inquirer,@types/node,@types/fs-extra,@types/yargs,@xmldom/xmldom,glob,typescript,eslint,${{ steps.production-dependencies.outputs.list }},jsii,jsii-rosetta,${{ steps.monorepo-packages.outputs.list }}'
 
       # This will ensure the current lockfile is up-to-date with the dependency specifications (necessary for "yarn update" to run)
