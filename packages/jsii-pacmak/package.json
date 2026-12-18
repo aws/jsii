@@ -62,10 +62,10 @@
     "diff": "^5.2.2",
     "eslint": "^9.39.5",
     "jest": "^30.5.2",
-    "jsii": "^6.0.24",
+    "jsii": "^7.1.0",
     "jsii-build-tools": "^0.0.0",
     "jsii-calc": "^3.20.120",
-    "jsii-rosetta": "~6.0.0",
+    "jsii-rosetta": "~7.1.0",
     "pyright": "^1.1.414",
     "typescript": "6.x"
   },
