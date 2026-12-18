@@ -5927,7 +5927,7 @@ __metadata:
     chalk: "npm:^4.1.2"
     diff: "npm:^5.2.2"
   bin:
-    diff-test: bin/diff-test.bin
+    diff-test: bin/diff-test.cjs
     package-dotnet: bin/package-dotnet.bin
     package-java: bin/package-java.bin
     package-js: bin/package-js.bin
