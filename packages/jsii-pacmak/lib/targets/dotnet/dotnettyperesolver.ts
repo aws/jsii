@@ -90,10 +90,15 @@ export class DotNetTypeResolver {
     for (const [depName, version] of Object.entries(assmDependencies)) {
       const depInfo = assmConfigurations[depName];
       if (!this.namespaceDependencies.has(depName)) {
-        const dotnetInfo = depInfo.targets!.dotnet!;
+        const dotnetInfo = depInfo.targets?.dotnet;
+        if (!dotnetInfo) {
+          throw new Error(
+            `Assembly ${this.assembly.name} depends on ${depName}, which does not declare a dotnet target`,
+          );
+        }
         const namespace = dotnetInfo.namespace;
         const packageId = dotnetInfo.packageId;
-        const suffix = depInfo.targets!.dotnet!.versionSuffix;
+        const suffix = dotnetInfo.versionSuffix;
 
         this.namespaceDependencies.set(
           depName,
