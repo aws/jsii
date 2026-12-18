@@ -51,6 +51,14 @@ const requirementsFile = path.resolve(
 const DOCSTRING_QUOTES = "'''";
 const RAW_DOCSTRING_QUOTES = `r${DOCSTRING_QUOTES}`;
 
+/**
+ * Python ends a docstring at the first `'''`, so escape any in the text. The docstring is not a
+ * raw string, so `\'` reads back as `'`.
+ */
+function escapeDocstringQuotes(text: string): string {
+  return text.replace(/'''/g, "''\\'");
+}
+
 export default class Python extends Target {
   protected readonly generator: PythonGenerator;
 
@@ -2114,9 +2122,26 @@ class PythonModule implements PythonType {
    * Emit the README as module docstring if this is the entry point module (it loads the assembly)
    */
   private emitModuleDocumentation(code: CodeMaker) {
-    if (this.moduleDocumentation) {
-      code.line(RAW_DOCSTRING_QUOTES); // raw string so that python does not attempt to interpret invalid escapes that are valid in markdown
-      code.line(this.moduleDocumentation);
+    const doc = this.moduleDocumentation;
+    if (!doc) {
+      return;
+    }
+
+    // A raw string so that python does not attempt to interpret invalid escapes that are valid in
+    // markdown. A raw string cannot escape the quotes that end it, so use the other kind of quotes
+    // when the README contains '''.
+    if (!doc.includes(DOCSTRING_QUOTES)) {
+      code.line(RAW_DOCSTRING_QUOTES);
+      code.line(doc);
+      code.line(DOCSTRING_QUOTES);
+    } else if (!doc.includes('"""')) {
+      code.line('r"""');
+      code.line(doc);
+      code.line('"""');
+    } else {
+      // Both kinds of quotes: fall back to a regular string with the backslashes and quotes escaped
+      code.line(DOCSTRING_QUOTES);
+      code.line(doc.replace(/\\/g, '\\\\').replace(/'''/g, "''\\'"));
       code.line(DOCSTRING_QUOTES);
     }
   }
@@ -2752,7 +2777,7 @@ class PythonGenerator extends Generator {
     }
     docs ??= {};
 
-    const lines = new Array<string>();
+    let lines = new Array<string>();
 
     if (docs.summary) {
       lines.push(md2rst(renderSummary(docs)));
@@ -2855,6 +2880,8 @@ class PythonGenerator extends Generator {
     if (lines.length === 0) {
       return;
     }
+
+    lines = lines.map(escapeDocstringQuotes);
 
     if (lines.length === 1) {
       code.line(`${DOCSTRING_QUOTES}${lines[0]}${DOCSTRING_QUOTES}`);
