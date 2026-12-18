@@ -42,7 +42,7 @@ jobs:
       - name: Copy driver and install its dependency
         run: |
           Copy-Item -Recurse .github\repro $env:RUNNER_TEMP\drv
-          npm install --prefix $env:RUNNER_TEMP\drv
+          Push-Location $env:RUNNER_TEMP\drv; npm install; Pop-Location
       - name: Layers 1-4, build the tiny yarn 4 workspace
         if: matrix.layer != 5
         run: |
