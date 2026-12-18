@@ -30,6 +30,7 @@ jobs:
           - { leg: l5-nx-real-checkout, layer: 5, mode: parallel, trials: 1000, timeout: 60 }
     env:
       CI: "true"
+      YARN_ENABLE_IMMUTABLE_INSTALLS: "false"
     defaults:
       run:
         shell: pwsh
