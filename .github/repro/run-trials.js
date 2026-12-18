@@ -15,7 +15,7 @@ const layer = Number(a.layer), mode = a.mode || 'parallel', fx = path.resolve(a.
 const maxTrials = Number(a.trials || 500), maxMs = Number(a['max-minutes'] || 25) * 60000, timeoutMs = Number(a.timeout || 20) * 1000;
 const win = process.platform === 'win32';
 fs.mkdirSync(out, { recursive: true });
-const env = { ...process.env, PATH: `${path.join(fx, 'node_modules', '.bin')}${path.delimiter}${process.env.PATH}`, CI: 'true', NX_DAEMON: 'false', NX_SKIP_NX_CACHE: 'true' };
+const env = { ...process.env, PATH: `${a.shimdir || path.join(fx, 'node_modules', '.bin')}${path.delimiter}${process.env.PATH}`, CI: 'true', NX_DAEMON: 'false', NX_SKIP_NX_CACHE: 'true' };
 const pkg = (n) => path.join(fx, 'packages', n);
 
 function launch(cmd, args, opts) {
@@ -63,7 +63,7 @@ async function trial() {
       hangs++;
       console.log(`::group::HANG trial ${n} leg ${leg} stuck pids ${r.stuck.map((p) => p.pid)}`);
       if (win) {
-        try { execFileSync('powershell', ['-NoProfile', '-File', path.join(__dirname, 'snapshot.ps1'), '-Pids', r.stuck.map((p) => p.pid).join(','), '-Out', path.join(out, `snapshot-trial${n}.txt`)], { stdio: 'inherit' }); } catch (e) { console.log('snapshot failed', e.message); }
+        try { execFileSync('powershell', ['-NoProfile', '-File', path.join(__dirname, 'snapshot.ps1'), '-Pids', r.stuck.map((p) => p.pid).join(','), '-Out', path.join(out, `snapshot-trial${n}.txt`)], { stdio: 'inherit', timeout: 120000 }); } catch (e) { console.log('snapshot failed', e.message); }
       }
       console.log('::endgroup::');
       for (const p of r.procs) kill(p);

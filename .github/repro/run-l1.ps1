@@ -1,8 +1,8 @@
 # Layer 1: two `cmd /d /s /c "diff-test ^"a^" ^"b^""` launched back to back by PowerShell (.NET Process.Start). No node parent, no yarn.
-param([string]$Fx, [string]$Out, [string]$Leg, [string]$Mode = 'parallel', [int]$Trials = 500, [double]$MaxMinutes = 25, [int]$TimeoutSec = 20)
+param([string]$Fx, [string]$Out, [string]$Leg, [string]$ShimDir, [string]$Mode = 'parallel', [int]$Trials = 500, [double]$MaxMinutes = 25, [int]$TimeoutSec = 20)
 $ErrorActionPreference = 'Stop'
 New-Item -ItemType Directory -Force $Out | Out-Null
-$bin = Join-Path $Fx 'node_modules\.bin'
+$bin = $ShimDir
 Get-Content (Join-Path $bin 'diff-test.cmd') | Out-File (Join-Path $Out 'shim-diff-test.cmd.txt')
 function New-Psi($pkg) {
   $psi = New-Object System.Diagnostics.ProcessStartInfo

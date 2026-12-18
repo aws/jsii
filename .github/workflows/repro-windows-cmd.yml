@@ -13,21 +13,24 @@ jobs:
   trials:
     name: ${{ matrix.leg }}
     runs-on: windows-latest
-    timeout-minutes: 50
+    timeout-minutes: 40
     strategy:
       fail-fast: false
       matrix:
         include:
-          - { leg: l1-cmd-par-a, layer: 1, mode: parallel, trials: 1000, timeout: 20 }
-          - { leg: l1-cmd-par-b, layer: 1, mode: parallel, trials: 1000, timeout: 20 }
-          - { leg: l1-cmd-serial, layer: 1, mode: serial, trials: 1000, timeout: 20 }
-          - { leg: l2-node-par-a, layer: 2, mode: parallel, trials: 1000, timeout: 20 }
-          - { leg: l2-node-par-b, layer: 2, mode: parallel, trials: 1000, timeout: 20 }
-          - { leg: l2-node-serial, layer: 2, mode: serial, trials: 1000, timeout: 20 }
-          - { leg: l3-yarn-par, layer: 3, mode: parallel, trials: 1000, timeout: 20 }
-          - { leg: l4-nx-par-a, layer: 4, mode: parallel, trials: 1000, timeout: 60 }
-          - { leg: l4-nx-par-b, layer: 4, mode: parallel, trials: 1000, timeout: 60 }
-          - { leg: l5-nx-real-checkout, layer: 5, mode: parallel, trials: 1000, timeout: 60 }
+          - { leg: l1-bin-par-a, layer: 1, shim: bin, mode: parallel, trials: 3000, timeout: 20 }
+          - { leg: l1-bin-par-b, layer: 1, shim: bin, mode: parallel, trials: 3000, timeout: 20 }
+          - { leg: l1-bin-serial, layer: 1, shim: bin, mode: serial, trials: 3000, timeout: 20 }
+          - { leg: l1-js-par, layer: 1, shim: js, mode: parallel, trials: 3000, timeout: 20 }
+          - { leg: l1-js-serial, layer: 1, shim: js, mode: serial, trials: 3000, timeout: 20 }
+          - { leg: l2-bin-par, layer: 2, shim: bin, mode: parallel, trials: 3000, timeout: 20 }
+          - { leg: l2-bin-serial, layer: 2, shim: bin, mode: serial, trials: 3000, timeout: 20 }
+          - { leg: l2-js-par, layer: 2, shim: js, mode: parallel, trials: 3000, timeout: 20 }
+          - { leg: l3-yarn-bin-par, layer: 3, shim: bin, mode: parallel, trials: 1500, timeout: 20 }
+          - { leg: l3-yarn-bin-serial, layer: 3, shim: bin, mode: serial, trials: 1500, timeout: 20 }
+          - { leg: l4-nx-bin-par, layer: 4, shim: bin, mode: parallel, trials: 500, timeout: 60 }
+          - { leg: l4-nx-bin-serial, layer: 4, shim: bin, mode: serial, trials: 500, timeout: 60 }
+          - { leg: l5-real-bin-par, layer: 5, shim: bin, mode: parallel, trials: 500, timeout: 60 }
     env:
       CI: "true"
       YARN_ENABLE_IMMUTABLE_INSTALLS: "false"
@@ -52,26 +55,31 @@ jobs:
           yarn install
           Write-Host "---- shim"; Get-Content node_modules\.bin\diff-test.cmd
           Write-Host "---- versions"; node -v; yarn -v; yarn nx --version; cmd /c ver
+      - name: Install shims (fixture)
+        if: matrix.layer != 5
+        run: .\.github\repro\install-shims.ps1 -Root $env:RUNNER_TEMP\fx -Tool $env:RUNNER_TEMP\fx\tools\build-tools\bin\diff-test.bin -Out $env:RUNNER_TEMP\out -Shim ('${{ matrix.shim }}')
       - name: Layer 5, fresh yarn install of the real checkout
         if: matrix.layer == 5
         run: |
           $t = Measure-Command { yarn install }
           Write-Host "yarn install took $($t.TotalSeconds) s"
           foreach ($p in 'jsii-calc-base-of-base', 'jsii-calc-base') { Copy-Item "packages\@scope\$p\test\assembly.jsii" "packages\@scope\$p\.jsii" }
-          Write-Host "---- shim"; Get-Content node_modules\.bin\diff-test.cmd
+          Write-Host "---- generated shim"; Get-Content node_modules\.bin\diff-test.cmd
+          .\.github\repro\install-shims.ps1 -Root $PWD -Tool "$PWD\tools\jsii-build-tools\bin\diff-test.bin" -Out $env:RUNNER_TEMP\out -Shim '${{ matrix.shim }}'
       - name: Trials (layer ${{ matrix.layer }}, ${{ matrix.mode }})
         run: |
-          $max = 28
+          $max = 20
           if ($env:LAYER -eq '1') {
-            & $env:RUNNER_TEMP\drv\run-l1.ps1 -Fx $env:RUNNER_TEMP\fx -Out $env:RUNNER_TEMP\out -Leg $env:LEG -Mode $env:MODE -Trials $env:TRIALS -MaxMinutes $max -TimeoutSec $env:TIMEOUT
+            & $env:RUNNER_TEMP\drv\run-l1.ps1 -Fx $env:RUNNER_TEMP\fx -Out $env:RUNNER_TEMP\out -Leg $env:LEG -ShimDir $env:RUNNER_TEMP\out\shims-$env:SHIM -Mode $env:MODE -Trials $env:TRIALS -MaxMinutes $max -TimeoutSec $env:TIMEOUT
           } elseif ($env:LAYER -eq '5') {
             node $env:RUNNER_TEMP\drv\run-trials.js --layer 5 --mode $env:MODE --fx $PWD --out $env:RUNNER_TEMP\out --leg $env:LEG --trials $env:TRIALS --max-minutes $max --timeout $env:TIMEOUT --projects '@scope/jsii-calc-base-of-base,@scope/jsii-calc-base'
           } else {
-            node $env:RUNNER_TEMP\drv\run-trials.js --layer $env:LAYER --mode $env:MODE --fx $env:RUNNER_TEMP\fx --out $env:RUNNER_TEMP\out --leg $env:LEG --trials $env:TRIALS --max-minutes $max --timeout $env:TIMEOUT
+            node $env:RUNNER_TEMP\drv\run-trials.js --layer $env:LAYER --shimdir $(if ($env:LAYER -eq '2') { "$env:RUNNER_TEMP\out\shims-$env:SHIM" } else { "$env:RUNNER_TEMP\fx\node_modules\.bin" }) --mode $env:MODE --fx $env:RUNNER_TEMP\fx --out $env:RUNNER_TEMP\out --leg $env:LEG --trials $env:TRIALS --max-minutes $max --timeout $env:TIMEOUT
           }
         env:
           LAYER: ${{ matrix.layer }}
           MODE: ${{ matrix.mode }}
+          SHIM: ${{ matrix.shim }}
           LEG: ${{ matrix.leg }}
           TRIALS: ${{ matrix.trials }}
           TIMEOUT: ${{ matrix.timeout }}
