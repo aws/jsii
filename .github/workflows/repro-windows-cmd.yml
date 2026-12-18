@@ -30,9 +30,6 @@ jobs:
           - { leg: l5-nx-real-checkout, layer: 5, mode: parallel, trials: 1000, timeout: 60 }
     env:
       CI: "true"
-      FX: ${{ runner.temp }}\fx
-      DRV: ${{ runner.temp }}\drv
-      OUT: ${{ runner.temp }}\out
     defaults:
       run:
         shell: pwsh
@@ -44,13 +41,13 @@ jobs:
       - run: corepack enable
       - name: Copy driver and install its dependency
         run: |
-          Copy-Item -Recurse .github\repro $env:DRV
-          npm install --prefix $env:DRV
+          Copy-Item -Recurse .github\repro $env:RUNNER_TEMP\drv
+          npm install --prefix $env:RUNNER_TEMP\drv
       - name: Layers 1-4, build the tiny yarn 4 workspace
         if: matrix.layer != 5
         run: |
-          node $env:DRV\make-fixture.js $PWD $env:FX
-          Set-Location $env:FX
+          node $env:RUNNER_TEMP\drv\make-fixture.js $PWD $env:RUNNER_TEMP\fx
+          Set-Location $env:RUNNER_TEMP\fx
           yarn install
           Write-Host "---- shim"; Get-Content node_modules\.bin\diff-test.cmd
           Write-Host "---- versions"; node -v; yarn -v; yarn nx --version; cmd /c ver
@@ -65,11 +62,11 @@ jobs:
         run: |
           $max = 28
           if ($env:LAYER -eq '1') {
-            & $env:DRV\run-l1.ps1 -Fx $env:FX -Out $env:OUT -Leg $env:LEG -Mode $env:MODE -Trials $env:TRIALS -MaxMinutes $max -TimeoutSec $env:TIMEOUT
+            & $env:RUNNER_TEMP\drv\run-l1.ps1 -Fx $env:RUNNER_TEMP\fx -Out $env:RUNNER_TEMP\out -Leg $env:LEG -Mode $env:MODE -Trials $env:TRIALS -MaxMinutes $max -TimeoutSec $env:TIMEOUT
           } elseif ($env:LAYER -eq '5') {
-            node $env:DRV\run-trials.js --layer 5 --mode $env:MODE --fx $PWD --out $env:OUT --leg $env:LEG --trials $env:TRIALS --max-minutes $max --timeout $env:TIMEOUT --projects '@scope/jsii-calc-base-of-base,@scope/jsii-calc-base'
+            node $env:RUNNER_TEMP\drv\run-trials.js --layer 5 --mode $env:MODE --fx $PWD --out $env:RUNNER_TEMP\out --leg $env:LEG --trials $env:TRIALS --max-minutes $max --timeout $env:TIMEOUT --projects '@scope/jsii-calc-base-of-base,@scope/jsii-calc-base'
           } else {
-            node $env:DRV\run-trials.js --layer $env:LAYER --mode $env:MODE --fx $env:FX --out $env:OUT --leg $env:LEG --trials $env:TRIALS --max-minutes $max --timeout $env:TIMEOUT
+            node $env:RUNNER_TEMP\drv\run-trials.js --layer $env:LAYER --mode $env:MODE --fx $env:RUNNER_TEMP\fx --out $env:RUNNER_TEMP\out --leg $env:LEG --trials $env:TRIALS --max-minutes $max --timeout $env:TIMEOUT
           }
         env:
           LAYER: ${{ matrix.layer }}
