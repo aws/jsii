@@ -1,4 +1,4 @@
-# DEBUG ONLY (do not merge). Detached watchdog started by scripts/debug-windows-test.js.
+# DEBUG ONLY (do not merge). Detached watchdog, started by the "DEBUG: Start watchdog" workflow step.
 #
 # Every minute it appends a compact process list to progress.log. It triggers when a `diff-test` cmd.exe
 # is still alive -StuckMinutes after it started (diff-test normally ends in about 1 s), when there has been
@@ -12,12 +12,12 @@ param(
   [int] $IdleMinutes = 10,
   [int] $MaxMinutes = 45,
   [int] $StuckMinutes = 3,
-  [Parameter(Mandatory)] [string] $StartIso,
-  [Parameter(Mandatory)] [int] $KeepPid
+  [int] $KeepPid = 0
 )
 $ErrorActionPreference = 'Continue'
-$start = [datetime]::Parse($StartIso).ToLocalTime()
-$wdStart = Get-Date
+Start-Transcript -Path (Join-Path $Dir 'watchdog-transcript.txt') -Append | Out-Null
+"watchdog started, pid $PID"
+$start = Get-Date
 $outLog = Join-Path $Dir 'test-output.log'
 $progress = Join-Path $Dir 'progress.log'
 $dump = Join-Path $Dir 'hang-dump.txt'

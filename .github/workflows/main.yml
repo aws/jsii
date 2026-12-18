@@ -195,6 +195,18 @@ jobs:
       # Jobs that vary a single language runtime only run the tests for that language
       # DEBUG: `yarn test` runs through scripts/debug-windows-test.js (see package.json), which timestamps
       # output and starts a watchdog that dumps all processes when tests stall
+      # Started the way #5365 did (Start-Process, hidden window), which survives the step
+      - name: "DEBUG: Start watchdog"
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |-
+          $dir = Join-Path $env:RUNNER_TEMP 'hang'
+          New-Item -ItemType Directory -Force $dir | Out-Null
+          New-Item -ItemType File -Force (Join-Path $dir 'test-output.log') | Out-Null
+          $p = Start-Process pwsh -PassThru -WindowStyle Hidden -ArgumentList '-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', "$PWD\scripts\debug-windows-watchdog.ps1", '-Dir', $dir
+          Start-Sleep -Seconds 20
+          "watchdog pid $($p.Id), exited: $($p.HasExited)"
+          Get-Content (Join-Path $dir 'watchdog-transcript.txt') -ErrorAction SilentlyContinue
       - name: Test
         if: matrix.scope == ''
         timeout-minutes: 60
