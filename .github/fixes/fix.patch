@@ -1,0 +1,105 @@
+diff --git a/packages/@scope/jsii-calc-base-of-base/package.json b/packages/@scope/jsii-calc-base-of-base/package.json
+index 0686ff58..3934d7dd 100644
+--- a/packages/@scope/jsii-calc-base-of-base/package.json
++++ b/packages/@scope/jsii-calc-base-of-base/package.json
+@@ -70,5 +70,16 @@
+         }
+       }
+     }
++  },
++  "nx": {
++    "targets": {
++      "test": {
++        "executor": "jsii-build-tools:diff-test",
++        "options": {
++          "expected": "test/assembly.jsii",
++          "actual": ".jsii"
++        }
++      }
++    }
+   }
+ }
+diff --git a/packages/@scope/jsii-calc-base/package.json b/packages/@scope/jsii-calc-base/package.json
+index b7d2075f..e9687199 100644
+--- a/packages/@scope/jsii-calc-base/package.json
++++ b/packages/@scope/jsii-calc-base/package.json
+@@ -78,5 +78,16 @@
+       "types": []
+     },
+     "versionFormat": "short"
++  },
++  "nx": {
++    "targets": {
++      "test": {
++        "executor": "jsii-build-tools:diff-test",
++        "options": {
++          "expected": "test/assembly.jsii",
++          "actual": ".jsii"
++        }
++      }
++    }
+   }
+ }
+diff --git a/tools/jsii-build-tools/executors.json b/tools/jsii-build-tools/executors.json
+new file mode 100644
+index 00000000..392d1221
+--- /dev/null
++++ b/tools/jsii-build-tools/executors.json
+@@ -0,0 +1,9 @@
++{
++  "executors": {
++    "diff-test": {
++      "implementation": "./executors/diff-test.cjs",
++      "schema": "./executors/diff-test.schema.json",
++      "description": "Runs bin/diff-test.bin with node directly, without going through yarn or cmd.exe"
++    }
++  }
++}
+diff --git a/tools/jsii-build-tools/executors/diff-test.cjs b/tools/jsii-build-tools/executors/diff-test.cjs
+new file mode 100644
+index 00000000..4c516ff4
+--- /dev/null
++++ b/tools/jsii-build-tools/executors/diff-test.cjs
+@@ -0,0 +1,15 @@
++// nx executor: the same as the `diff-test` bin, but started with node.exe directly.
++// On Windows, `yarn test` -> `diff-test` goes through yarn's script shell, which spawns
++// `cmd.exe /d /s /c "diff-test ..."` (cross-spawn, because the .bin shim is a .cmd file).
++const { spawnSync } = require('child_process');
++const { join } = require('path');
++
++module.exports = async function diffTest(options, context) {
++  const cwd = join(context.root, context.projectsConfigurations.projects[context.projectName].root);
++  const { status } = spawnSync(
++    process.execPath,
++    [join(__dirname, '..', 'bin', 'diff-test.bin'), options.expected, options.actual],
++    { cwd, stdio: 'inherit' },
++  );
++  return { success: status === 0 };
++};
+diff --git a/tools/jsii-build-tools/executors/diff-test.schema.json b/tools/jsii-build-tools/executors/diff-test.schema.json
+new file mode 100644
+index 00000000..c00889d9
+--- /dev/null
++++ b/tools/jsii-build-tools/executors/diff-test.schema.json
+@@ -0,0 +1,9 @@
++{
++  "$schema": "http://json-schema.org/schema",
++  "type": "object",
++  "properties": {
++    "expected": { "type": "string" },
++    "actual": { "type": "string" }
++  },
++  "required": ["expected", "actual"]
++}
+diff --git a/tools/jsii-build-tools/package.json b/tools/jsii-build-tools/package.json
+index 7a1e0eb4..75dac00c 100644
+--- a/tools/jsii-build-tools/package.json
++++ b/tools/jsii-build-tools/package.json
+@@ -29,6 +29,7 @@
+     "package-python": "bin/package-python.bin",
+     "package-ruby": "bin/package-ruby.bin"
+   },
++  "executors": "./executors.json",
+   "scripts": {
+     "build": "chmod +x bin/*"
+   },

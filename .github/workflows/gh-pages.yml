@@ -2,13 +2,7 @@
 name: GitHub Pages
 
 on:
-  merge_group: {}
-  pull_request:
-    branches: [main]
-  push:
-    branches: [main]
-    paths: [gh-pages/**]
-  workflow_dispatch:
+  workflow_dispatch: {}
 
 jobs:
   build:
