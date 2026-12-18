@@ -17,7 +17,8 @@ while ($true) {
         "HANG pid=$($p.ProcessId) age=$([int]$age)s $(Get-Date -Format o)" | Out-File $log -Append
         $all | Sort-Object CreationDate | Format-Table ProcessId, ParentProcessId, Name, CreationDate, CommandLine -AutoSize -Wrap | Out-String -Width 400 | Out-File (Join-Path $Dir 'hang-dump.txt')
         'hang' | Out-File (Join-Path $Dir 'hang.flag')
-        Get-Process node, cmd, conhost -ErrorAction SilentlyContinue | Where-Object { $_.Id -ne $PID } | Stop-Process -Force -ErrorAction SilentlyContinue
+        # kill only the node trees (yarn/nx/diff-test) so the Test step ends; leave conhost and the runner's pwsh alone
+        Get-Process node -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
         exit 0
       }
     }
