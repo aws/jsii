@@ -1,0 +1,30 @@
+diff --git a/tools/jsii-build-tools/bin/diff-test.bin b/tools/jsii-build-tools/bin/diff-test.cjs
+similarity index 100%
+rename from tools/jsii-build-tools/bin/diff-test.bin
+rename to tools/jsii-build-tools/bin/diff-test.cjs
+diff --git a/tools/jsii-build-tools/package.json b/tools/jsii-build-tools/package.json
+index 7a1e0eb4..f3862c20 100644
+--- a/tools/jsii-build-tools/package.json
++++ b/tools/jsii-build-tools/package.json
+@@ -21,7 +21,7 @@
+     "node": ">= 14.17.0"
+   },
+   "bin": {
+-    "diff-test": "bin/diff-test.bin",
++    "diff-test": "bin/diff-test.cjs",
+     "package-dotnet": "bin/package-dotnet.bin",
+     "package-java": "bin/package-java.bin",
+     "package-js": "bin/package-js.bin",
+diff --git a/yarn.lock b/yarn.lock
+index 2d362413..4ae71d79 100644
+--- a/yarn.lock
++++ b/yarn.lock
+@@ -5927,7 +5927,7 @@ __metadata:
+     chalk: "npm:^4.1.2"
+     diff: "npm:^5.2.2"
+   bin:
+-    diff-test: bin/diff-test.bin
++    diff-test: bin/diff-test.cjs
+     package-dotnet: bin/package-dotnet.bin
+     package-java: bin/package-java.bin
+     package-js: bin/package-js.bin
