@@ -38,11 +38,21 @@ function compileExample(name: string, source: string) {
   }
 }
 
-for (const name of fs.readdirSync(EXAMPLES_ROOT)) {
+for (const name of fs
+  .readdirSync(EXAMPLES_ROOT)
+  .filter((file) => file.endsWith('.ts'))) {
   const file = path.join(EXAMPLES_ROOT, name);
   test(name, async () => {
     const source = await fs.readFile(file, 'utf8');
     const compiled = compileExample(name, source);
+
+    // An example can come with a README, as `<name>.README.md`
+    const readmeFile = file.replace(/\.ts$/, '.README.md');
+    if (await fs.pathExists(readmeFile)) {
+      compiled.assembly.readme = {
+        markdown: await fs.readFile(readmeFile, 'utf8'),
+      };
+    }
 
     const targets: AssemblyTargets = {
       dotnet: {
