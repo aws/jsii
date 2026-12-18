@@ -31,6 +31,9 @@ jobs:
           - { leg: l4-nx-bin-par, layer: 4, shim: bin, mode: parallel, trials: 500, timeout: 60 }
           - { leg: l4-nx-bin-serial, layer: 4, shim: bin, mode: serial, trials: 500, timeout: 60 }
           - { leg: l5-real-bin-par, layer: 5, shim: bin, mode: parallel, trials: 500, timeout: 60 }
+          - { leg: l3-yarn-js-par, layer: 3, shim: js, mode: parallel, trials: 1500, timeout: 20 }
+          - { leg: l4-nx-js-par, layer: 4, shim: js, mode: parallel, trials: 500, timeout: 60 }
+          - { leg: l5-real-js-par, layer: 5, shim: js, mode: parallel, trials: 500, timeout: 60 }
     env:
       CI: "true"
       YARN_ENABLE_IMMUTABLE_INSTALLS: "false"
