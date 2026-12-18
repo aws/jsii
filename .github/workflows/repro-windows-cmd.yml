@@ -30,9 +30,9 @@ jobs:
           - { leg: l5-nx-real-checkout, layer: 5, mode: parallel, trials: 1000, timeout: 60 }
     env:
       CI: "true"
-      FX: ${{ github.workspace }}\..\fx
-      DRV: ${{ github.workspace }}\..\drv
-      OUT: ${{ github.workspace }}\..\out
+      FX: ${{ runner.temp }}\fx
+      DRV: ${{ runner.temp }}\drv
+      OUT: ${{ runner.temp }}\out
     defaults:
       run:
         shell: pwsh
@@ -45,7 +45,7 @@ jobs:
       - name: Copy driver and install its dependency
         run: |
           Copy-Item -Recurse .github\repro $env:DRV
-          npm install --prefix $env:DRV --silent
+          npm install --prefix $env:DRV
       - name: Layers 1-4, build the tiny yarn 4 workspace
         if: matrix.layer != 5
         run: |
@@ -81,4 +81,4 @@ jobs:
         if: always()
         with:
           name: ${{ matrix.leg }}
-          path: ${{ github.workspace }}\..\out
+          path: ${{ runner.temp }}\out
