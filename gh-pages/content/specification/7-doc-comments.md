@@ -176,7 +176,8 @@ into `summary` and `remarks` as above. A parameter only has `summary` and `remar
 checked, but not stored.
 
 The name of the parameter is written `name`, `[name=default]` or `{Type} name`. A `@param` of a method that names no
-parameter of it MUST be reported as JSII7000 (a warning). Constructors are not checked.
+parameter of it MUST be reported as JSII7000 (a warning). Constructors are not checked today
+([aws/jsii-compiler#3573](https://github.com/aws/jsii-compiler/issues/3573), open).
 
 ```ts
 /**
