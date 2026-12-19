@@ -29,41 +29,70 @@ comment.
 
 ## Summary and remarks
 
-The text before the first tag is the _documentation text_. The compiler MUST split it into `summary` and `remarks`:
+The text before the first tag is the _documentation text_. The compiler MUST split it into `summary` and `remarks`
+(`splitSummary` in `src/assembler.ts`) with these rules, in this order:
 
-1. When the text has more than one paragraph, and the first paragraph has fewer than 20 words, the first paragraph is
-   the summary.
-2. Otherwise the first sentence is the summary. A sentence ends with `.`, `!`, `?` or `;`, followed by a space or a
-   line break.
+1. The text has paragraphs when it holds a blank line. The first paragraph is the text up to the first blank line.
+   When there is more than one paragraph and the first has fewer than 20 words, it is the summary. Words are the parts
+   of the paragraph between single spaces, so a line break does not separate words. A paragraph wrapped over many
+   short lines can count as fewer than 20 words.
+2. Otherwise the summary is the first sentence of the whole text, if there is one. A sentence is the text from its
+   start up to the first `.`, `!`, `?` or `;`, and it only exists when that mark is followed by a space or a line
+   break. The text is searched from its start, so the sentence has no other `.`, `!`, `?` or `;` before its end, and it
+   can go over several lines, and over a blank line.
 3. When there is no such sentence, the first paragraph is the summary.
 
-The rest, trimmed, is the `remarks`. Line breaks in the summary become spaces. When the summary does not end with
-`.`, `!`, `?` or `;`, a `.` is added. A text that is empty has no `summary` and no `remarks`.
+The `summary` is trimmed, its line breaks are replaced by spaces, and a `.` is added when it does not end with `.`, `!`,
+`?` or `;`. The `remarks` are everything after the summary, trimmed, with their line breaks kept. They are left out when
+empty. A text that is empty has no `summary` and no `remarks`.
+
+The same split is used for the text of a parameter (its own comment, a line break, then its `@param` text) and for
+inherited text (the text of the base, a line break, then the own text). See [Parameters](#parameters) and
+[Inheritance](#inheritance).
+
+| Comment text                        | `summary`                   | `remarks`            | Rule |
+| ----------------------------------- | --------------------------- | -------------------- | ---- |
+| `Creates a bucket`                  | `Creates a bucket.`         |                      | 3    |
+| `Creates a bucket.` + blank + `Buckets are global.` | `Creates a bucket.` | `Buckets are global.` | 1 |
+| `First. Second.`                    | `First.`                    | `Second.`            | 2    |
+| `First.` + line break + `Second.`   | `First.`                    | `Second.`            | 2    |
+| `The resource type;` + line break + `ex: AWS::S3::Bucket` | `The resource type;` | `ex: AWS::S3::Bucket` | 2 |
+| `Line one` + line break + `line two` + blank + `More.` | `Line one line two.` | `More.`      | 1    |
+
+!!! note "Surprising cases"
+    - A mark that is not followed by a space or a line break does not end a sentence. This includes a tab, and the end
+      of the text. `Version 1.2 of X. More.` and `Use e.g. a bucket.` have no sentence at all: the whole first
+      paragraph is the summary (`Version 1.2 of X. More.` and `Use e.g. a bucket.`), and there are no `remarks`.
+    - The first sentence has to start the text, and a `.` inside of it ends the search: `e.g. a bucket. More.` has no
+      sentence either, and gives the summary `e.g. a bucket. More.`.
+    - A paragraph of 20 words or more with no sentence mark followed by a space, and a next paragraph that has one, gives
+      a summary that goes over the paragraphs: `w0 ... w19` + blank + `Rest. More.` has the summary `w0 ... w19 Rest.`.
+    - A first paragraph of fewer than 20 words is the summary even when it has several sentences: `One. Two.` + blank +
+      `Three.` has the summary `One. Two.`.
+    - Words are counted between spaces. `Short one.` and 24 more words on one line, then a blank line and `Rest.`, has
+      the summary `Short one.`. With the 24 words one per line, the summary is `Short one. w0 ... w23.`.
 
 ```ts
 /**
- * Creates a bucket
- *
- * Buckets are global.
+ * Use e.g. a bucket. Then more.
  */
 ```
 
 ```json
-{ "summary": "Creates a bucket.", "remarks": "Buckets are global." }
+{ "summary": "Use e.g. a bucket. Then more." }
 ```
 
-!!! bug "Deviation from TSDoc"
-    The `@remarks` tag has no special meaning, although the `Docs` interface says it has. It is a custom tag
-    (see [below](#custom-tags)), and the text before the first tag is split as above.
+!!! note "Not TSDoc"
+    TSDoc has a summary section (the text before the first block tag) and a `@remarks` block. _jsii_ has no such
+    model: it splits the text as above. `@remarks` is not lifted, so it is a [custom tag](#tags) like any other.
 
 ## Tags
 
-The compiler MUST accept any tag name. TSDoc only accepts the names it is configured with. The compiler also reads
-every tag as a block tag: the text of a tag goes up to the next tag. Tag names are case sensitive (`@Default` is a
-custom tag). A tag that is written twice keeps the last text. The text of a tag is stored as written, trimmed, and
-the compiler does not interpret it, with the exception of `@example` and `@param`.
+Every block tag MUST be stored in `docs.custom` under its name, unless the compiler lifts it into a field of the
+assembly `docs`, or does not store it. The text of a tag is stored as written, trimmed. A tag with no text is stored as
+`"true"`. A tag that is written twice keeps the last text. Tag names are case sensitive.
 
-| Tag                         | Stored as                                  |
+| Tag                         | Lifted to                                  |
 | --------------------------- | ------------------------------------------ |
 | `@default`, `@defaultValue` | `default`                                  |
 | `@deprecated`               | `deprecated`, and `stability: deprecated`  |
@@ -73,13 +102,13 @@ the compiler does not interpret it, with the exception of `@example` and `@param
 | `@subclassable`             | `subclassable: true` (any text is ignored) |
 | `@stability <value>`        | `stability`                                |
 | `@experimental`, `@stable`  | `stability: experimental` or `stable`      |
-| `@param`                    | the `docs` of the parameter                |
-| `@struct`, `@jsii`          | not stored, they are hints and directives  |
-| `@internal`                 | not stored, see [Visibility](#visibility)  |
-| any other                   | `custom`                                   |
 
-When both of a pair of aliases are written, only the first of the table is read, and the other is a custom tag (for
-example `custom.defaultValue`, `custom.return`).
+Of two aliases, the first of the table that is present is lifted, and the other stays in `custom`. For example,
+`@default 1` and `@defaultValue 2` give `default: "1"` and `custom.defaultValue: "2"`.
+
+The compiler does not store `@param`, which moves to the parameter (see [Parameters](#parameters)), and `@jsii` and
+`@struct`, which are hints for the compiler. Any other tag, such as `@remarks`, `@Default` or `@since`, is a custom
+tag.
 
 ### Stability
 
@@ -90,7 +119,7 @@ takes the one of its type.
 
 ### Visibility
 
-`@internal` is not stored. The compiler leaves out the declarations that have it. A member whose name starts with an
+The compiler leaves out the declarations that have `@internal`. A member whose name starts with an
 underscore MUST have it (JSII8006).
 
 ### Examples
@@ -119,8 +148,7 @@ An unknown tag after an `@example` is part of the example, so decorators can be 
 
 ### Custom tags
 
-A tag that is not in the table is stored in `custom`, by name as written, without the `@`. A tag without text has the
-value `"true"`.
+The key of a custom tag is its name as written, without the `@`.
 
 ```ts
 /**
