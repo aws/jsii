@@ -61,6 +61,17 @@ export function md2rst(text: string) {
     text(node) {
       doc.append(textOf(node));
     },
+    // CommonMark reads `<string>` in `Array<string>` as an HTML tag. RST has no HTML, so keep it as
+    // text instead of dropping it.
+    html_inline(node) {
+      doc.append(textOf(node));
+    },
+    html_block(node) {
+      doc.paraBreak();
+      for (const l of textOf(node).replace(/\n+$/, '').split('\n')) {
+        doc.appendLine(l);
+      }
+    },
     softbreak() {
       doc.newline();
     },

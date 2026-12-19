@@ -130,6 +130,27 @@ test('escape character escaping', () => {
   );
 });
 
+test('angle brackets that read as HTML are kept as text', () => {
+  converts(
+    [
+      'Returns an Array<string> or a Promise<T>.',
+      'Breaks<br>here.',
+      '',
+      '<div align="center">',
+      'Centered',
+      '</div>',
+    ],
+    [
+      'Returns an Array<string> or a Promise<T>.',
+      'Breaks<br>here.',
+      '',
+      '<div align="center">',
+      'Centered',
+      '</div>',
+    ],
+  );
+});
+
 test.each([1, 2, 3, 4, 5, 6])('level %d heading', (level) => {
   converts(
     ['Some text.', '', `${'#'.repeat(level)} Heading`, '', 'More text.'],
