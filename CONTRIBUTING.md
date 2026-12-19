@@ -56,13 +56,14 @@ in your development environment.
 
 ### Bootstrapping
 
-The project is managed as a [monorepo] using [lerna].
+The project is managed as a [monorepo] using [Yarn workspaces] and [Nx].
 
 [monorepo]: https://github.com/babel/babel/blob/main/doc/design/monorepo.md
-[lerna]: https://github.com/lerna/lerna
+[Yarn workspaces]: https://yarnpkg.com/features/workspaces
+[Nx]: https://nx.dev
 
 1. Check out this repository and change directory to its root.
-2. Run `yarn install && yarn build` to install lerna, bootstrap the repository
+2. Run `yarn install && yarn build` to install the dependencies, bootstrap the repository
    and perform an initial build and test cycle.
 
 ### Development Workflow
@@ -79,7 +80,7 @@ All packages within this repository have the following scripts:
 - `lint:fix` - lint and auto-correct formatting issues when possible
 
 Each one of these scripts can be executed either from the root of the repo using
-`npx lerna run <script> --scope <package>` or from individual modules using
+`yarn nx run <package>:<script>` or from individual modules using
 `yarn <script>`.
 
 #### Reproducing Bugs (Test-Driven Solving)
@@ -97,8 +98,7 @@ behavior that isn't strictly specific to the given language.
 
 The `yarn test:update` script in each package runs all tests and updates
 snapshots when necessary. It is usually necessary to run this script at least in
-`jsii-pacmak` and `jsii-reflect` after changing code in the `jsii-calc` or
-`@scope/*` packages.
+`jsii-pacmak` after changing code in the `jsii-calc` or `@scope/*` packages.
 
 #### Debugging runtime behavior
 
@@ -236,7 +236,8 @@ on [ECR Public Gallery](https://gallery.ecr.aws/jsii/superchain)
 
 ## Support for new Node Major versions
 
-When a new major version of node is released, we need to update the `@jsii/check-node` package.
+When a new major version of node is released, we need to update the `@jsii/check-node` package in
+[aws/jsii-assembly-tools](https://github.com/aws/jsii-assembly-tools).
 This package is responsible for identifying which node version is being used by the current process,
 whether or not it is supported and tested, and produces appropriate warnings in case it isn't.
 
@@ -245,7 +246,7 @@ whether or not it is supported and tested, and produces appropriate warnings in 
 
 ### Steps
 
-1. Add a `new NodeRelease(...)` to [constants.ts](./packages/@jsii/check-node/src/constants.ts)
+1. Add a `new NodeRelease(...)` to [constants.ts](https://github.com/aws/jsii-assembly-tools/blob/main/packages/@jsii/check-node/src/constants.ts)
 2. If its an LTS version, add the new node version to our testing matrix in [main.yml](./.github/workflows/main.yml) and [docker-images.yml](./.github/workflows/docker-images.yml).
 
 ### Useful Resources

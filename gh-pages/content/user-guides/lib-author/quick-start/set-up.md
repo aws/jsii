@@ -30,6 +30,10 @@ Then, add the mandatory information to the new `package.json` file that was crea
 have an `author` and `repository` setting (those are necessary to generate _valid_ libraries for certain distribution
 points, such as _Maven Central_):
 
+`jsii-config` also requires `name`, `version`, and `main`. The `npm init` command above supplies these fields; if you
+are configuring an existing package, ensure they are present before running `jsii-config`. The `main` field points to
+the compiled JavaScript entry point of the package.
+
 ```json hl_lines="4 10-13 14-16"
 {
   "name": "project-name",

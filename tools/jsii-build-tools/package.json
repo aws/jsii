@@ -21,7 +21,7 @@
     "node": ">= 14.17.0"
   },
   "bin": {
-    "diff-test": "bin/diff-test.bin",
+    "diff-test": "bin/diff-test.cjs",
     "package-dotnet": "bin/package-dotnet.bin",
     "package-java": "bin/package-java.bin",
     "package-js": "bin/package-js.bin",

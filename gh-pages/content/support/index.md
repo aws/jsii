@@ -14,7 +14,8 @@ This policy covers `jsii-pacmak`, which creates language-specific packages from 
 those packages depend on: `@jsii/python-runtime`, `@jsii/java-runtime`, `@jsii/dotnet-runtime` and `@jsii/go-runtime`.
 The jsii kernel is bundled with the runtime libraries, so it is supported along with them.
 
-The other tools in this repository, for example `jsii-diff` and `jsii-config`, are provided as-is and are not covered by
+The tools in [aws/jsii-assembly-tools](https://github.com/aws/jsii-assembly-tools), for example `jsii-diff` and
+`jsii-config`, are provided as-is and are not covered by
 this policy.
 
 ## Versioning Scheme

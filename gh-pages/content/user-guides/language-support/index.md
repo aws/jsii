@@ -157,7 +157,7 @@ declared _Generally Available_. At this point, breaking changes are no longer po
 [cdk rfc repository]: https://github.com/awslabs/aws-cdk-rfcs#readme
 [`jsii`]: ../../packages/jsii
 [`jsii-calc`]: ../../packages/jsii-calc
-[`jsii-config`]: ../../packages/jsii-config
+[`jsii-config`]: https://github.com/aws/jsii-assembly-tools/tree/main/packages/jsii-config
 [`jsii-pacmak`]: ../../packages/jsii-pacmak
 [`jsii-rosetta`]: https://github.com/aws/jsii-rosetta
 [standard compliance suite]: ../../specification/4-standard-compliance-suite.md
