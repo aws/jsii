@@ -99,12 +99,16 @@ assembly `docs`, or does not store it. The text of a tag is stored as written, t
 | `@example`                  | `example`                                  |
 | `@returns`, `@return`       | `returns`                                  |
 | `@see`                      | `see`                                      |
-| `@subclassable`             | `subclassable: true` (any text is ignored) |
+| `@subclassable`             | `subclassable: true`                       |
 | `@stability <value>`        | `stability`                                |
 | `@experimental`, `@stable`  | `stability: experimental` or `stable`      |
 
 Of two aliases, the first of the table that is present is lifted, and the other stays in `custom`. For example,
 `@default 1` and `@defaultValue 2` give `default: "1"` and `custom.defaultValue: "2"`.
+
+`@subclassable`, `@experimental`, `@stable`, `@struct`, `@internal` and the block tag `@inheritDoc` are _flag_ tags. A
+flag tag takes no value: writing it means true. Authors MUST NOT write text after a flag tag. The compiler ignores
+such text and reports nothing, so `@subclassable false` is `subclassable: true`, and `@stable no` is `stable`.
 
 The compiler does not store `@param`, which moves to the parameter (see [Parameters](#parameters)), and `@jsii` and
 `@struct`, which are hints for the compiler. Any other tag, such as `@remarks`, `@Default` or `@since`, is a custom
