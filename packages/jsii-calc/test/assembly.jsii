@@ -146,7 +146,7 @@
     "stability": "stable"
   },
   "homepage": "https://github.com/aws/jsii",
-  "jsiiVersion": "6.0.1",
+  "jsiiVersion": "7.1.1",
   "keywords": [
     "aws",
     "jsii",
@@ -1183,10 +1183,10 @@
                 "union": {
                   "types": [
                     {
-                      "primitive": "string"
+                      "primitive": "number"
                     },
                     {
-                      "primitive": "number"
+                      "primitive": "string"
                     },
                     {
                       "fqn": "@scope/jsii-calc-lib.Number"
@@ -1211,10 +1211,10 @@
             "union": {
               "types": [
                 {
-                  "primitive": "string"
+                  "primitive": "number"
                 },
                 {
-                  "primitive": "number"
+                  "primitive": "string"
                 },
                 {
                   "fqn": "@scope/jsii-calc-lib.Number"
@@ -1821,7 +1821,8 @@
         "locationInModule": {
           "filename": "lib/indirect-implementation.ts",
           "line": 9
-        }
+        },
+        "protected": true
       },
       "kind": "class",
       "locationInModule": {
@@ -3144,10 +3145,10 @@
               "union": {
                 "types": [
                   {
-                    "primitive": "string"
+                    "primitive": "date"
                   },
                   {
-                    "primitive": "date"
+                    "primitive": "string"
                   }
                 ]
               }
@@ -3177,10 +3178,10 @@
                 "union": {
                   "types": [
                     {
-                      "primitive": "string"
+                      "primitive": "date"
                     },
                     {
-                      "primitive": "date"
+                      "primitive": "string"
                     }
                   ]
                 }
@@ -3212,10 +3213,10 @@
                     "union": {
                       "types": [
                         {
-                          "primitive": "string"
+                          "primitive": "date"
                         },
                         {
-                          "primitive": "date"
+                          "primitive": "string"
                         }
                       ]
                     }
@@ -3232,10 +3233,10 @@
                     "union": {
                       "types": [
                         {
-                          "primitive": "string"
+                          "primitive": "date"
                         },
                         {
-                          "primitive": "date"
+                          "primitive": "string"
                         }
                       ]
                     }
@@ -3267,10 +3268,10 @@
                 "union": {
                   "types": [
                     {
-                      "primitive": "string"
+                      "primitive": "date"
                     },
                     {
-                      "primitive": "date"
+                      "primitive": "string"
                     }
                   ]
                 }
@@ -3299,10 +3300,10 @@
             "union": {
               "types": [
                 {
-                  "primitive": "string"
+                  "primitive": "date"
                 },
                 {
-                  "primitive": "date"
+                  "primitive": "string"
                 }
               ]
             }
@@ -3479,7 +3480,7 @@
                               ]
                             }
                           },
-                          "kind": "map"
+                          "kind": "array"
                         }
                       },
                       {
@@ -3496,7 +3497,7 @@
                               ]
                             }
                           },
-                          "kind": "array"
+                          "kind": "map"
                         }
                       }
                     ]
@@ -3543,7 +3544,7 @@
                             ]
                           }
                         },
-                        "kind": "map"
+                        "kind": "array"
                       }
                     },
                     {
@@ -3560,7 +3561,7 @@
                             ]
                           }
                         },
-                        "kind": "array"
+                        "kind": "map"
                       }
                     }
                   ]
@@ -16244,10 +16245,10 @@
             "union": {
               "types": [
                 {
-                  "primitive": "string"
+                  "primitive": "number"
                 },
                 {
-                  "primitive": "number"
+                  "primitive": "string"
                 },
                 {
                   "fqn": "jsii-calc.AllTypes"
@@ -16272,10 +16273,10 @@
             "union": {
               "types": [
                 {
-                  "primitive": "string"
+                  "primitive": "number"
                 },
                 {
-                  "primitive": "number"
+                  "primitive": "string"
                 }
               ]
             }
@@ -20708,5 +20709,5 @@
     "intersection-types"
   ],
   "version": "3.20.120",
-  "fingerprint": "0MvJsaM3hxczxQKycMgOEi2sZ3WbS1NjKqLLwIA6UbY="
+  "fingerprint": "Zj8R+RNSNczUAOjiuUQfdYamAzgd19xHOHK0SebDztc="
 }

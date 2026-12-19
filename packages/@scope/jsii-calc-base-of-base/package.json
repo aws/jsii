@@ -30,7 +30,7 @@
     "test:update": "yarn build && UPDATE_DIFF=1 yarn test"
   },
   "devDependencies": {
-    "jsii": "7.1.0",
+    "jsii": "7.1.1",
     "jsii-build-tools": "^0.0.0",
     "jsii-rosetta": "^7.1.0",
     "typescript": "6.x"

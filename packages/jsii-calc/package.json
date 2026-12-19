@@ -52,7 +52,7 @@
   },
   "devDependencies": {
     "eslint": "^9.39.5",
-    "jsii": "7.1.0",
+    "jsii": "7.1.1",
     "jsii-build-tools": "^0.0.0",
     "jsii-rosetta": "^7.1.0",
     "typescript": "6.x"

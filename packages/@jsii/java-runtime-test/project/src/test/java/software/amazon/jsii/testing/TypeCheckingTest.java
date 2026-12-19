@@ -65,7 +65,7 @@ public class TypeCheckingTest {
             list.add(1337.42);
             new ClassWithNestedUnion(list);
         });
-        assertEquals("Expected unionProperty.get(0) to be one of: java.util.Map<java.lang.String, java.lang.Object>, java.util.List<java.lang.Object>; received class java.lang.Double", e.getMessage());
+        assertEquals("Expected unionProperty.get(0) to be one of: java.util.List<java.lang.Object>, java.util.Map<java.lang.String, java.lang.Object>; received class java.lang.Double", e.getMessage());
 
         e = assertThrows(IllegalArgumentException.class, () ->
         {

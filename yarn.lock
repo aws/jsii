@@ -1117,7 +1117,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@jsii/check-node@npm:1.144.0, @jsii/check-node@npm:^1.143.0, @jsii/check-node@npm:^1.144.0":
+"@jsii/check-node@npm:1.144.0, @jsii/check-node@npm:^1.144.0":
   version: 1.144.0
   resolution: "@jsii/check-node@npm:1.144.0"
   dependencies:
@@ -1259,7 +1259,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@jsii/spec@npm:1.144.0, @jsii/spec@npm:^1.143.0, @jsii/spec@npm:^1.144.0":
+"@jsii/spec@npm:1.144.0, @jsii/spec@npm:^1.144.0":
   version: 1.144.0
   resolution: "@jsii/spec@npm:1.144.0"
   checksum: 10c0/ad8aace7fade69b0d1e6045287e522cd12635f7566ac83f2426893c7f1f8389e9bff12c87d76bb64b6acd210c849172c53be27086e97fae8187ae439e98cf8da
@@ -1540,7 +1540,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@scope/jsii-calc-base-of-base@workspace:packages/@scope/jsii-calc-base-of-base"
   dependencies:
-    jsii: "npm:7.1.0"
+    jsii: "npm:7.1.1"
     jsii-build-tools: "npm:^0.0.0"
     jsii-rosetta: "npm:^7.1.0"
     typescript: "npm:6.x"
@@ -1552,7 +1552,7 @@ __metadata:
   resolution: "@scope/jsii-calc-base@workspace:packages/@scope/jsii-calc-base"
   dependencies:
     "@scope/jsii-calc-base-of-base": "npm:2.1.1"
-    jsii: "npm:7.1.0"
+    jsii: "npm:7.1.1"
     jsii-build-tools: "npm:^0.0.0"
     jsii-rosetta: "npm:^7.1.0"
     typescript: "npm:6.x"
@@ -1566,7 +1566,7 @@ __metadata:
   resolution: "@scope/jsii-calc-lib@workspace:packages/@scope/jsii-calc-lib"
   dependencies:
     "@scope/jsii-calc-base": "npm:^0.0.0"
-    jsii: "npm:7.1.0"
+    jsii: "npm:7.1.1"
     jsii-build-tools: "npm:^0.0.0"
     jsii-rosetta: "npm:^7.1.0"
     typescript: "npm:6.x"
@@ -6142,7 +6142,7 @@ __metadata:
     "@scope/jsii-calc-base": "npm:^0.0.0"
     "@scope/jsii-calc-lib": "npm:^0.0.0"
     eslint: "npm:^9.39.5"
-    jsii: "npm:7.1.0"
+    jsii: "npm:7.1.1"
     jsii-build-tools: "npm:^0.0.0"
     jsii-rosetta: "npm:^7.1.0"
     typescript: "npm:6.x"
@@ -6223,17 +6223,17 @@ __metadata:
   linkType: hard
 
 "jsii-rosetta@npm:^7.1.0, jsii-rosetta@npm:~7.1.0":
-  version: 7.1.0
-  resolution: "jsii-rosetta@npm:7.1.0"
+  version: 7.1.1
+  resolution: "jsii-rosetta@npm:7.1.1"
   dependencies:
-    "@jsii/check-node": "npm:^1.143.0"
-    "@jsii/spec": "npm:^1.143.0"
+    "@jsii/check-node": "npm:^1.144.0"
+    "@jsii/spec": "npm:^1.144.0"
     "@typescript/native": "npm:typescript@7.1.2"
     "@xmldom/xmldom": "npm:^0.9.12"
     chalk: "npm:^4"
     commonmark: "npm:^0.31.2"
     fast-glob: "npm:^3.3.3"
-    jsii: "npm:7.1.0"
+    jsii: "npm:7.1.1"
     semver: "npm:^7.8.6"
     semver-intersect: "npm:^1.5.0"
     stream-json: "npm:^3.9.0"
@@ -6241,13 +6241,13 @@ __metadata:
     yargs: "npm:^17.7.3"
   bin:
     jsii-rosetta: bin/jsii-rosetta
-  checksum: 10c0/dbf723f9d5de2feff6fd6b2e0c79b538f318e66030a463df20b911d5d6b5ab21cb825d27195e1d909af27d1f8a86b9d68823fa8aada9ebc98a5c4fe5445e8516
+  checksum: 10c0/b990a4e22d5db02fe48aea0d220cfaf2535fa33d489b6d43e0b40eec8d25178b6bddcd5d47514f1ef44e0c87ee244bd60310a656776685162c61b9c936ccbd1e
   languageName: node
   linkType: hard
 
-"jsii@npm:7.1.0, jsii@npm:^7.1.0":
-  version: 7.1.0
-  resolution: "jsii@npm:7.1.0"
+"jsii@npm:7.1.1, jsii@npm:^7.1.0":
+  version: 7.1.1
+  resolution: "jsii@npm:7.1.1"
   dependencies:
     "@jsii/check-node": "npm:1.143.0"
     "@jsii/spec": "npm:1.143.0"
@@ -6263,7 +6263,7 @@ __metadata:
     yargs: "npm:^17.7.3"
   bin:
     jsii: bin/jsii
-  checksum: 10c0/c6bcd780329a85b991c2229e6e809d52f925f0131d6289098a142483f34cfcb1424c0c054e70867c0d54dcf94355dea42f336f7348ea101e8cacea1988fd2331
+  checksum: 10c0/c20cd9212288931ec2a15f351d647e233d7bd79136b9097da7e739fb48a92a05732784e24450c694a35878ffbc19271ce7da9fcb87a412ecae06734205bb4fee
   languageName: node
   linkType: hard
 
