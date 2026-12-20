@@ -191,12 +191,14 @@ public m(a: string, b: number) {}
 [{ "name": "a", "docs": { "summary": "the first." } }, { "name": "b", "docs": { "summary": "the second." } }]
 ```
 
-!!! bug "Proposed"
-    TSDoc separates the name from the text with a hyphen: `name - text`. Current releases of the compiler keep the
-    hyphen in the text, until [aws/jsii-compiler#3572](https://github.com/aws/jsii-compiler/pull/3572) (open) lands. It
-    SHOULD drop a `-` that follows the name and is followed by white space or the end of the text. A `-` that
-    is part of the text, as in `-1` or `--flag`, MUST be kept. The example above is how the rule reads, not what the
-    compiler does today.
+TSDoc separates the name from the text with a hyphen: `name - text`. The compiler MUST drop a `-` that follows the name
+and is followed by white space or the end of the text. A `-` that is part of the text, as in `-1` or `--flag`, MUST be
+kept.
+
+!!! note
+    This applies from the first jsii release after
+    [aws/jsii-compiler#3572](https://github.com/aws/jsii-compiler/pull/3572). Earlier releases keep the hyphen in the
+    text.
 
 A parameter without docs takes, in this order: the `@param` of the same parameter of the function named by an
 `{@inheritDoc}` tag, and for a constructor, the documentation of the property with the same name of a super type.
