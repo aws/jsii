@@ -4178,9 +4178,9 @@ namespace Amazon.JSII.Tests.CalculatorNamespace
         }
 
         /// <remarks>
-        /// <para>Type union: Dictionary&lt;string, either string or double or <see cref="Amazon.JSII.Tests.CalculatorNamespace.LibNamespace.Number" />&gt;</para>
+        /// <para>Type union: Dictionary&lt;string, either double or string or <see cref="Amazon.JSII.Tests.CalculatorNamespace.LibNamespace.Number" />&gt;</para>
         /// </remarks>
-        [JsiiProperty(name: "unionMapProperty", typeJson: "{\\"collection\\":{\\"elementtype\\":{\\"union\\":{\\"types\\":[{\\"primitive\\":\\"string\\"},{\\"primitive\\":\\"number\\"},{\\"fqn\\":\\"@scope/jsii-calc-lib.Number\\"}]}},\\"kind\\":\\"map\\"}}")]
+        [JsiiProperty(name: "unionMapProperty", typeJson: "{\\"collection\\":{\\"elementtype\\":{\\"union\\":{\\"types\\":[{\\"primitive\\":\\"number\\"},{\\"primitive\\":\\"string\\"},{\\"fqn\\":\\"@scope/jsii-calc-lib.Number\\"}]}},\\"kind\\":\\"map\\"}}")]
         public virtual System.Collections.Generic.IDictionary<string, object> UnionMapProperty
         {
             get => GetInstanceProperty<System.Collections.Generic.IDictionary<string, object>>()!;
@@ -4191,9 +4191,9 @@ namespace Amazon.JSII.Tests.CalculatorNamespace
         }
 
         /// <remarks>
-        /// <para>Type union: either string or double or <see cref="Amazon.JSII.Tests.CalculatorNamespace.LibNamespace.Number" /> or <see cref="Amazon.JSII.Tests.CalculatorNamespace.Multiply" /></para>
+        /// <para>Type union: either double or string or <see cref="Amazon.JSII.Tests.CalculatorNamespace.LibNamespace.Number" /> or <see cref="Amazon.JSII.Tests.CalculatorNamespace.Multiply" /></para>
         /// </remarks>
-        [JsiiProperty(name: "unionProperty", typeJson: "{\\"union\\":{\\"types\\":[{\\"primitive\\":\\"string\\"},{\\"primitive\\":\\"number\\"},{\\"fqn\\":\\"@scope/jsii-calc-lib.Number\\"},{\\"fqn\\":\\"jsii-calc.Multiply\\"}]}}")]
+        [JsiiProperty(name: "unionProperty", typeJson: "{\\"union\\":{\\"types\\":[{\\"primitive\\":\\"number\\"},{\\"primitive\\":\\"string\\"},{\\"fqn\\":\\"@scope/jsii-calc-lib.Number\\"},{\\"fqn\\":\\"jsii-calc.Multiply\\"}]}}")]
         public virtual object UnionProperty
         {
             get => GetInstanceProperty<object>()!;
@@ -5901,10 +5901,10 @@ using Amazon.JSII.Runtime.Deputy;
 namespace Amazon.JSII.Tests.CalculatorNamespace
 {
     /// <summary>Unions that include \`Date\`, which requires the generated Go runtime type checks to import the "time" package.</summary>
-    [JsiiClass(nativeType: typeof(Amazon.JSII.Tests.CalculatorNamespace.ClassWithDateUnions), fullyQualifiedName: "jsii-calc.ClassWithDateUnions", parametersJson: "[{\\"name\\":\\"unionProperty\\",\\"type\\":{\\"union\\":{\\"types\\":[{\\"primitive\\":\\"string\\"},{\\"primitive\\":\\"date\\"}]}}}]")]
+    [JsiiClass(nativeType: typeof(Amazon.JSII.Tests.CalculatorNamespace.ClassWithDateUnions), fullyQualifiedName: "jsii-calc.ClassWithDateUnions", parametersJson: "[{\\"name\\":\\"unionProperty\\",\\"type\\":{\\"union\\":{\\"types\\":[{\\"primitive\\":\\"date\\"},{\\"primitive\\":\\"string\\"}]}}}]")]
     public class ClassWithDateUnions : DeputyBase
     {
-        /// <param name="unionProperty">Type union: either string or System.DateTime</param>
+        /// <param name="unionProperty">Type union: either System.DateTime or string</param>
         public ClassWithDateUnions(object unionProperty): base(_MakeDeputyProps(unionProperty))
         {
         }
@@ -5929,32 +5929,32 @@ namespace Amazon.JSII.Tests.CalculatorNamespace
         {
         }
 
-        /// <param name="param">Type union: either string or System.DateTime</param>
-        [JsiiMethod(name: "staticMethodWithDateUnionParam", returnsJson: "{\\"type\\":{\\"primitive\\":\\"string\\"}}", parametersJson: "[{\\"name\\":\\"param\\",\\"type\\":{\\"union\\":{\\"types\\":[{\\"primitive\\":\\"string\\"},{\\"primitive\\":\\"date\\"}]}}}]")]
+        /// <param name="param">Type union: either System.DateTime or string</param>
+        [JsiiMethod(name: "staticMethodWithDateUnionParam", returnsJson: "{\\"type\\":{\\"primitive\\":\\"string\\"}}", parametersJson: "[{\\"name\\":\\"param\\",\\"type\\":{\\"union\\":{\\"types\\":[{\\"primitive\\":\\"date\\"},{\\"primitive\\":\\"string\\"}]}}}]")]
         public static string StaticMethodWithDateUnionParam(object param)
         {
             return InvokeStaticMethod<string>(typeof(Amazon.JSII.Tests.CalculatorNamespace.ClassWithDateUnions), new System.Type[]{typeof(object)}, new object[]{param})!;
         }
 
-        /// <param name="list">Type union: (either string or System.DateTime)[]</param>
-        /// <param name="map">Type union: Dictionary&lt;string, either string or System.DateTime&gt;</param>
-        [JsiiMethod(name: "methodWithCollectionsOfDateUnionsParams", returnsJson: "{\\"type\\":{\\"primitive\\":\\"number\\"}}", parametersJson: "[{\\"name\\":\\"list\\",\\"type\\":{\\"collection\\":{\\"elementtype\\":{\\"union\\":{\\"types\\":[{\\"primitive\\":\\"string\\"},{\\"primitive\\":\\"date\\"}]}},\\"kind\\":\\"array\\"}}},{\\"name\\":\\"map\\",\\"type\\":{\\"collection\\":{\\"elementtype\\":{\\"union\\":{\\"types\\":[{\\"primitive\\":\\"string\\"},{\\"primitive\\":\\"date\\"}]}},\\"kind\\":\\"map\\"}}}]")]
+        /// <param name="list">Type union: (either System.DateTime or string)[]</param>
+        /// <param name="map">Type union: Dictionary&lt;string, either System.DateTime or string&gt;</param>
+        [JsiiMethod(name: "methodWithCollectionsOfDateUnionsParams", returnsJson: "{\\"type\\":{\\"primitive\\":\\"number\\"}}", parametersJson: "[{\\"name\\":\\"list\\",\\"type\\":{\\"collection\\":{\\"elementtype\\":{\\"union\\":{\\"types\\":[{\\"primitive\\":\\"date\\"},{\\"primitive\\":\\"string\\"}]}},\\"kind\\":\\"array\\"}}},{\\"name\\":\\"map\\",\\"type\\":{\\"collection\\":{\\"elementtype\\":{\\"union\\":{\\"types\\":[{\\"primitive\\":\\"date\\"},{\\"primitive\\":\\"string\\"}]}},\\"kind\\":\\"map\\"}}}]")]
         public virtual double MethodWithCollectionsOfDateUnionsParams(object[] list, System.Collections.Generic.IDictionary<string, object> map)
         {
             return InvokeInstanceMethod<double>(new System.Type[]{typeof(object[]), typeof(System.Collections.Generic.IDictionary<string, object>)}, new object[]{list, map})!;
         }
 
-        /// <param name="param">Type union: either string or System.DateTime</param>
-        [JsiiMethod(name: "methodWithDateUnionParam", returnsJson: "{\\"type\\":{\\"primitive\\":\\"string\\"}}", parametersJson: "[{\\"name\\":\\"param\\",\\"type\\":{\\"union\\":{\\"types\\":[{\\"primitive\\":\\"string\\"},{\\"primitive\\":\\"date\\"}]}}}]")]
+        /// <param name="param">Type union: either System.DateTime or string</param>
+        [JsiiMethod(name: "methodWithDateUnionParam", returnsJson: "{\\"type\\":{\\"primitive\\":\\"string\\"}}", parametersJson: "[{\\"name\\":\\"param\\",\\"type\\":{\\"union\\":{\\"types\\":[{\\"primitive\\":\\"date\\"},{\\"primitive\\":\\"string\\"}]}}}]")]
         public virtual string MethodWithDateUnionParam(object param)
         {
             return InvokeInstanceMethod<string>(new System.Type[]{typeof(object)}, new object[]{param})!;
         }
 
         /// <remarks>
-        /// <para>Type union: either string or System.DateTime</para>
+        /// <para>Type union: either System.DateTime or string</para>
         /// </remarks>
-        [JsiiProperty(name: "unionProperty", typeJson: "{\\"union\\":{\\"types\\":[{\\"primitive\\":\\"string\\"},{\\"primitive\\":\\"date\\"}]}}")]
+        [JsiiProperty(name: "unionProperty", typeJson: "{\\"union\\":{\\"types\\":[{\\"primitive\\":\\"date\\"},{\\"primitive\\":\\"string\\"}]}}")]
         public virtual object UnionProperty
         {
             get => GetInstanceProperty<object>()!;
@@ -6121,10 +6121,10 @@ using Amazon.JSII.Runtime.Deputy;
 
 namespace Amazon.JSII.Tests.CalculatorNamespace
 {
-    [JsiiClass(nativeType: typeof(Amazon.JSII.Tests.CalculatorNamespace.ClassWithNestedUnion), fullyQualifiedName: "jsii-calc.ClassWithNestedUnion", parametersJson: "[{\\"name\\":\\"unionProperty\\",\\"type\\":{\\"collection\\":{\\"elementtype\\":{\\"union\\":{\\"types\\":[{\\"collection\\":{\\"elementtype\\":{\\"union\\":{\\"types\\":[{\\"fqn\\":\\"jsii-calc.StructA\\"},{\\"fqn\\":\\"jsii-calc.StructB\\"}]}},\\"kind\\":\\"map\\"}},{\\"collection\\":{\\"elementtype\\":{\\"union\\":{\\"types\\":[{\\"fqn\\":\\"jsii-calc.StructA\\"},{\\"fqn\\":\\"jsii-calc.StructB\\"}]}},\\"kind\\":\\"array\\"}}]}},\\"kind\\":\\"array\\"}}}]")]
+    [JsiiClass(nativeType: typeof(Amazon.JSII.Tests.CalculatorNamespace.ClassWithNestedUnion), fullyQualifiedName: "jsii-calc.ClassWithNestedUnion", parametersJson: "[{\\"name\\":\\"unionProperty\\",\\"type\\":{\\"collection\\":{\\"elementtype\\":{\\"union\\":{\\"types\\":[{\\"collection\\":{\\"elementtype\\":{\\"union\\":{\\"types\\":[{\\"fqn\\":\\"jsii-calc.StructA\\"},{\\"fqn\\":\\"jsii-calc.StructB\\"}]}},\\"kind\\":\\"array\\"}},{\\"collection\\":{\\"elementtype\\":{\\"union\\":{\\"types\\":[{\\"fqn\\":\\"jsii-calc.StructA\\"},{\\"fqn\\":\\"jsii-calc.StructB\\"}]}},\\"kind\\":\\"map\\"}}]}},\\"kind\\":\\"array\\"}}}]")]
     public class ClassWithNestedUnion : DeputyBase
     {
-        /// <param name="unionProperty">Type union: (either Dictionary&lt;string, either <see cref="Amazon.JSII.Tests.CalculatorNamespace.IStructA" /> or <see cref="Amazon.JSII.Tests.CalculatorNamespace.IStructB" />&gt; or (either <see cref="Amazon.JSII.Tests.CalculatorNamespace.IStructA" /> or <see cref="Amazon.JSII.Tests.CalculatorNamespace.IStructB" />)[])[]</param>
+        /// <param name="unionProperty">Type union: (either (either <see cref="Amazon.JSII.Tests.CalculatorNamespace.IStructA" /> or <see cref="Amazon.JSII.Tests.CalculatorNamespace.IStructB" />)[] or Dictionary&lt;string, either <see cref="Amazon.JSII.Tests.CalculatorNamespace.IStructA" /> or <see cref="Amazon.JSII.Tests.CalculatorNamespace.IStructB" />&gt;)[]</param>
         public ClassWithNestedUnion(object[] unionProperty): base(_MakeDeputyProps(unionProperty))
         {
         }
@@ -6150,9 +6150,9 @@ namespace Amazon.JSII.Tests.CalculatorNamespace
         }
 
         /// <remarks>
-        /// <para>Type union: (either Dictionary&lt;string, either <see cref="Amazon.JSII.Tests.CalculatorNamespace.IStructA" /> or <see cref="Amazon.JSII.Tests.CalculatorNamespace.IStructB" />&gt; or (either <see cref="Amazon.JSII.Tests.CalculatorNamespace.IStructA" /> or <see cref="Amazon.JSII.Tests.CalculatorNamespace.IStructB" />)[])[]</para>
+        /// <para>Type union: (either (either <see cref="Amazon.JSII.Tests.CalculatorNamespace.IStructA" /> or <see cref="Amazon.JSII.Tests.CalculatorNamespace.IStructB" />)[] or Dictionary&lt;string, either <see cref="Amazon.JSII.Tests.CalculatorNamespace.IStructA" /> or <see cref="Amazon.JSII.Tests.CalculatorNamespace.IStructB" />&gt;)[]</para>
         /// </remarks>
-        [JsiiProperty(name: "unionProperty", typeJson: "{\\"collection\\":{\\"elementtype\\":{\\"union\\":{\\"types\\":[{\\"collection\\":{\\"elementtype\\":{\\"union\\":{\\"types\\":[{\\"fqn\\":\\"jsii-calc.StructA\\"},{\\"fqn\\":\\"jsii-calc.StructB\\"}]}},\\"kind\\":\\"map\\"}},{\\"collection\\":{\\"elementtype\\":{\\"union\\":{\\"types\\":[{\\"fqn\\":\\"jsii-calc.StructA\\"},{\\"fqn\\":\\"jsii-calc.StructB\\"}]}},\\"kind\\":\\"array\\"}}]}},\\"kind\\":\\"array\\"}}")]
+        [JsiiProperty(name: "unionProperty", typeJson: "{\\"collection\\":{\\"elementtype\\":{\\"union\\":{\\"types\\":[{\\"collection\\":{\\"elementtype\\":{\\"union\\":{\\"types\\":[{\\"fqn\\":\\"jsii-calc.StructA\\"},{\\"fqn\\":\\"jsii-calc.StructB\\"}]}},\\"kind\\":\\"array\\"}},{\\"collection\\":{\\"elementtype\\":{\\"union\\":{\\"types\\":[{\\"fqn\\":\\"jsii-calc.StructA\\"},{\\"fqn\\":\\"jsii-calc.StructB\\"}]}},\\"kind\\":\\"map\\"}}]}},\\"kind\\":\\"array\\"}}")]
         public virtual object[] UnionProperty
         {
             get => GetInstanceProperty<object[]>()!;
@@ -13714,18 +13714,18 @@ namespace Amazon.JSII.Tests.CalculatorNamespace
     public interface IUnionProperties
     {
         /// <remarks>
-        /// <para>Type union: either string or double or <see cref="Amazon.JSII.Tests.CalculatorNamespace.AllTypes" /></para>
+        /// <para>Type union: either double or string or <see cref="Amazon.JSII.Tests.CalculatorNamespace.AllTypes" /></para>
         /// </remarks>
-        [JsiiProperty(name: "bar", typeJson: "{\\"union\\":{\\"types\\":[{\\"primitive\\":\\"string\\"},{\\"primitive\\":\\"number\\"},{\\"fqn\\":\\"jsii-calc.AllTypes\\"}]}}")]
+        [JsiiProperty(name: "bar", typeJson: "{\\"union\\":{\\"types\\":[{\\"primitive\\":\\"number\\"},{\\"primitive\\":\\"string\\"},{\\"fqn\\":\\"jsii-calc.AllTypes\\"}]}}")]
         object Bar
         {
             get;
         }
 
         /// <remarks>
-        /// <para>Type union: either string or double</para>
+        /// <para>Type union: either double or string</para>
         /// </remarks>
-        [JsiiProperty(name: "foo", typeJson: "{\\"union\\":{\\"types\\":[{\\"primitive\\":\\"string\\"},{\\"primitive\\":\\"number\\"}]}}", isOptional: true)]
+        [JsiiProperty(name: "foo", typeJson: "{\\"union\\":{\\"types\\":[{\\"primitive\\":\\"number\\"},{\\"primitive\\":\\"string\\"}]}}", isOptional: true)]
         [Amazon.JSII.Runtime.Deputy.JsiiOptional]
         object? Foo
         {
@@ -13743,19 +13743,19 @@ namespace Amazon.JSII.Tests.CalculatorNamespace
             }
 
             /// <remarks>
-            /// <para>Type union: either string or double or <see cref="Amazon.JSII.Tests.CalculatorNamespace.AllTypes" /></para>
+            /// <para>Type union: either double or string or <see cref="Amazon.JSII.Tests.CalculatorNamespace.AllTypes" /></para>
             /// </remarks>
-            [JsiiProperty(name: "bar", typeJson: "{\\"union\\":{\\"types\\":[{\\"primitive\\":\\"string\\"},{\\"primitive\\":\\"number\\"},{\\"fqn\\":\\"jsii-calc.AllTypes\\"}]}}")]
+            [JsiiProperty(name: "bar", typeJson: "{\\"union\\":{\\"types\\":[{\\"primitive\\":\\"number\\"},{\\"primitive\\":\\"string\\"},{\\"fqn\\":\\"jsii-calc.AllTypes\\"}]}}")]
             public object Bar
             {
                 get => GetInstanceProperty<object>()!;
             }
 
             /// <remarks>
-            /// <para>Type union: either string or double</para>
+            /// <para>Type union: either double or string</para>
             /// </remarks>
             [JsiiOptional]
-            [JsiiProperty(name: "foo", typeJson: "{\\"union\\":{\\"types\\":[{\\"primitive\\":\\"string\\"},{\\"primitive\\":\\"number\\"}]}}", isOptional: true)]
+            [JsiiProperty(name: "foo", typeJson: "{\\"union\\":{\\"types\\":[{\\"primitive\\":\\"number\\"},{\\"primitive\\":\\"string\\"}]}}", isOptional: true)]
             public object? Foo
             {
                 get => GetInstanceProperty<object?>();
@@ -22661,9 +22661,9 @@ namespace Amazon.JSII.Tests.CalculatorNamespace
         private object _bar;
 
         /// <remarks>
-        /// <para>Type union: either string or double or <see cref="Amazon.JSII.Tests.CalculatorNamespace.AllTypes" /></para>
+        /// <para>Type union: either double or string or <see cref="Amazon.JSII.Tests.CalculatorNamespace.AllTypes" /></para>
         /// </remarks>
-        [JsiiProperty(name: "bar", typeJson: "{\\"union\\":{\\"types\\":[{\\"primitive\\":\\"string\\"},{\\"primitive\\":\\"number\\"},{\\"fqn\\":\\"jsii-calc.AllTypes\\"}]}}")]
+        [JsiiProperty(name: "bar", typeJson: "{\\"union\\":{\\"types\\":[{\\"primitive\\":\\"number\\"},{\\"primitive\\":\\"string\\"},{\\"fqn\\":\\"jsii-calc.AllTypes\\"}]}}")]
         public object Bar
         {
             get => _bar;
@@ -22676,10 +22676,10 @@ namespace Amazon.JSII.Tests.CalculatorNamespace
         private object? _foo;
 
         /// <remarks>
-        /// <para>Type union: either string or double</para>
+        /// <para>Type union: either double or string</para>
         /// </remarks>
         [JsiiOptional]
-        [JsiiProperty(name: "foo", typeJson: "{\\"union\\":{\\"types\\":[{\\"primitive\\":\\"string\\"},{\\"primitive\\":\\"number\\"}]}}", isOptional: true)]
+        [JsiiProperty(name: "foo", typeJson: "{\\"union\\":{\\"types\\":[{\\"primitive\\":\\"number\\"},{\\"primitive\\":\\"string\\"}]}}", isOptional: true)]
         public object? Foo
         {
             get => _foo;
@@ -23628,8 +23628,6 @@ exports[`Generated code for "jsii-calc": <runtime-type-check-diff>/dotnet/Amazon
 +                    {
 +                        switch (__item_cd4240.Value)
 +                        {
-+                            case string cast_af5ffb:
-+                                break;
 +                            case double cast_af5ffb:
 +                                break;
 +                            case byte cast_af5ffb:
@@ -23652,12 +23650,14 @@ exports[`Generated code for "jsii-calc": <runtime-type-check-diff>/dotnet/Amazon
 +                                break;
 +                            case ushort cast_af5ffb:
 +                                break;
++                            case string cast_af5ffb:
++                                break;
 +                            case Amazon.JSII.Tests.CalculatorNamespace.LibNamespace.Number cast_af5ffb:
 +                                break;
 +                            case null:
-+                                throw new System.ArgumentException($"Expected {nameof(value)}[\\"{__item_cd4240.Key}\\"] to be one of: string, double, {typeof(Amazon.JSII.Tests.CalculatorNamespace.LibNamespace.Number).FullName}; received null", nameof(value));
++                                throw new System.ArgumentException($"Expected {nameof(value)}[\\"{__item_cd4240.Key}\\"] to be one of: double, string, {typeof(Amazon.JSII.Tests.CalculatorNamespace.LibNamespace.Number).FullName}; received null", nameof(value));
 +                            default:
-+                                throw new System.ArgumentException($"Expected {nameof(value)}[\\"{__item_cd4240.Key}\\"] to be one of: string, double, {typeof(Amazon.JSII.Tests.CalculatorNamespace.LibNamespace.Number).FullName}; received {__item_cd4240.Value.GetType().FullName}", nameof(value));
++                                throw new System.ArgumentException($"Expected {nameof(value)}[\\"{__item_cd4240.Key}\\"] to be one of: double, string, {typeof(Amazon.JSII.Tests.CalculatorNamespace.LibNamespace.Number).FullName}; received {__item_cd4240.Value.GetType().FullName}", nameof(value));
 +                        }
 +                    }
 +                }
@@ -23676,8 +23676,6 @@ exports[`Generated code for "jsii-calc": <runtime-type-check-diff>/dotnet/Amazon
 +                {
 +                    switch (value)
 +                    {
-+                        case string cast_cd4240:
-+                            break;
 +                        case double cast_cd4240:
 +                            break;
 +                        case byte cast_cd4240:
@@ -23700,14 +23698,16 @@ exports[`Generated code for "jsii-calc": <runtime-type-check-diff>/dotnet/Amazon
 +                            break;
 +                        case ushort cast_cd4240:
 +                            break;
++                        case string cast_cd4240:
++                            break;
 +                        case Amazon.JSII.Tests.CalculatorNamespace.LibNamespace.Number cast_cd4240:
 +                            break;
 +                        case Amazon.JSII.Tests.CalculatorNamespace.Multiply cast_cd4240:
 +                            break;
 +                        case null:
-+                            throw new System.ArgumentException($"Expected {nameof(value)} to be one of: string, double, {typeof(Amazon.JSII.Tests.CalculatorNamespace.LibNamespace.Number).FullName}, {typeof(Amazon.JSII.Tests.CalculatorNamespace.Multiply).FullName}; received null", nameof(value));
++                            throw new System.ArgumentException($"Expected {nameof(value)} to be one of: double, string, {typeof(Amazon.JSII.Tests.CalculatorNamespace.LibNamespace.Number).FullName}, {typeof(Amazon.JSII.Tests.CalculatorNamespace.Multiply).FullName}; received null", nameof(value));
 +                        default:
-+                            throw new System.ArgumentException($"Expected {nameof(value)} to be one of: string, double, {typeof(Amazon.JSII.Tests.CalculatorNamespace.LibNamespace.Number).FullName}, {typeof(Amazon.JSII.Tests.CalculatorNamespace.Multiply).FullName}; received {value.GetType().FullName}", nameof(value));
++                            throw new System.ArgumentException($"Expected {nameof(value)} to be one of: double, string, {typeof(Amazon.JSII.Tests.CalculatorNamespace.LibNamespace.Number).FullName}, {typeof(Amazon.JSII.Tests.CalculatorNamespace.Multiply).FullName}; received {value.GetType().FullName}", nameof(value));
 +                    }
 +                }
                  SetInstanceProperty(value);
@@ -23926,14 +23926,14 @@ exports[`Generated code for "jsii-calc": <runtime-type-check-diff>/dotnet/Amazon
 +            {
 +                switch (unionProperty)
 +                {
-+                    case string cast_7e4c6f:
-+                        break;
 +                    case System.DateTime cast_7e4c6f:
 +                        break;
++                    case string cast_7e4c6f:
++                        break;
 +                    case null:
-+                        throw new System.ArgumentException($"Expected argument {nameof(unionProperty)} to be one of: string, {typeof(System.DateTime).FullName}; received null", nameof(unionProperty));
++                        throw new System.ArgumentException($"Expected argument {nameof(unionProperty)} to be one of: {typeof(System.DateTime).FullName}, string; received null", nameof(unionProperty));
 +                    default:
-+                        throw new System.ArgumentException($"Expected argument {nameof(unionProperty)} to be one of: string, {typeof(System.DateTime).FullName}; received {unionProperty.GetType().FullName}", nameof(unionProperty));
++                        throw new System.ArgumentException($"Expected argument {nameof(unionProperty)} to be one of: {typeof(System.DateTime).FullName}, string; received {unionProperty.GetType().FullName}", nameof(unionProperty));
 +                }
 +            }
              return new DeputyProps(new object?[]{unionProperty});
@@ -23943,30 +23943,30 @@ exports[`Generated code for "jsii-calc": <runtime-type-check-diff>/dotnet/Amazon
          /// <param name="reference">The Javascript-owned object reference</param>
 @@ -35,25 +49,84 @@
  
-         /// <param name="param">Type union: either string or System.DateTime</param>
-         [JsiiMethod(name: "staticMethodWithDateUnionParam", returnsJson: "{\\"type\\":{\\"primitive\\":\\"string\\"}}", parametersJson: "[{\\"name\\":\\"param\\",\\"type\\":{\\"union\\":{\\"types\\":[{\\"primitive\\":\\"string\\"},{\\"primitive\\":\\"date\\"}]}}}]")]
+         /// <param name="param">Type union: either System.DateTime or string</param>
+         [JsiiMethod(name: "staticMethodWithDateUnionParam", returnsJson: "{\\"type\\":{\\"primitive\\":\\"string\\"}}", parametersJson: "[{\\"name\\":\\"param\\",\\"type\\":{\\"union\\":{\\"types\\":[{\\"primitive\\":\\"date\\"},{\\"primitive\\":\\"string\\"}]}}}]")]
          public static string StaticMethodWithDateUnionParam(object param)
          {
 +            if (Amazon.JSII.Runtime.Configuration.RuntimeTypeChecking)
 +            {
 +                switch (param)
 +                {
-+                    case string cast_ccaaac:
-+                        break;
 +                    case System.DateTime cast_ccaaac:
 +                        break;
++                    case string cast_ccaaac:
++                        break;
 +                    case null:
-+                        throw new System.ArgumentException($"Expected argument {nameof(param)} to be one of: string, {typeof(System.DateTime).FullName}; received null", nameof(param));
++                        throw new System.ArgumentException($"Expected argument {nameof(param)} to be one of: {typeof(System.DateTime).FullName}, string; received null", nameof(param));
 +                    default:
-+                        throw new System.ArgumentException($"Expected argument {nameof(param)} to be one of: string, {typeof(System.DateTime).FullName}; received {param.GetType().FullName}", nameof(param));
++                        throw new System.ArgumentException($"Expected argument {nameof(param)} to be one of: {typeof(System.DateTime).FullName}, string; received {param.GetType().FullName}", nameof(param));
 +                }
 +            }
              return InvokeStaticMethod<string>(typeof(Amazon.JSII.Tests.CalculatorNamespace.ClassWithDateUnions), new System.Type[]{typeof(object)}, new object[]{param})!;
          }
  
-         /// <param name="list">Type union: (either string or System.DateTime)[]</param>
-         /// <param name="map">Type union: Dictionary&lt;string, either string or System.DateTime&gt;</param>
-         [JsiiMethod(name: "methodWithCollectionsOfDateUnionsParams", returnsJson: "{\\"type\\":{\\"primitive\\":\\"number\\"}}", parametersJson: "[{\\"name\\":\\"list\\",\\"type\\":{\\"collection\\":{\\"elementtype\\":{\\"union\\":{\\"types\\":[{\\"primitive\\":\\"string\\"},{\\"primitive\\":\\"date\\"}]}},\\"kind\\":\\"array\\"}}},{\\"name\\":\\"map\\",\\"type\\":{\\"collection\\":{\\"elementtype\\":{\\"union\\":{\\"types\\":[{\\"primitive\\":\\"string\\"},{\\"primitive\\":\\"date\\"}]}},\\"kind\\":\\"map\\"}}}]")]
+         /// <param name="list">Type union: (either System.DateTime or string)[]</param>
+         /// <param name="map">Type union: Dictionary&lt;string, either System.DateTime or string&gt;</param>
+         [JsiiMethod(name: "methodWithCollectionsOfDateUnionsParams", returnsJson: "{\\"type\\":{\\"primitive\\":\\"number\\"}}", parametersJson: "[{\\"name\\":\\"list\\",\\"type\\":{\\"collection\\":{\\"elementtype\\":{\\"union\\":{\\"types\\":[{\\"primitive\\":\\"date\\"},{\\"primitive\\":\\"string\\"}]}},\\"kind\\":\\"array\\"}}},{\\"name\\":\\"map\\",\\"type\\":{\\"collection\\":{\\"elementtype\\":{\\"union\\":{\\"types\\":[{\\"primitive\\":\\"date\\"},{\\"primitive\\":\\"string\\"}]}},\\"kind\\":\\"map\\"}}}]")]
          public virtual double MethodWithCollectionsOfDateUnionsParams(object[] list, System.Collections.Generic.IDictionary<string, object> map)
          {
 +            if (Amazon.JSII.Runtime.Configuration.RuntimeTypeChecking)
@@ -23975,57 +23975,57 @@ exports[`Generated code for "jsii-calc": <runtime-type-check-diff>/dotnet/Amazon
 +                {
 +                    switch (list[__idx_a33039])
 +                    {
-+                        case string cast_68c2b4:
-+                            break;
 +                        case System.DateTime cast_68c2b4:
 +                            break;
++                        case string cast_68c2b4:
++                            break;
 +                        case null:
-+                            throw new System.ArgumentException($"Expected argument {nameof(list)}[{__idx_a33039}] to be one of: string, {typeof(System.DateTime).FullName}; received null", nameof(list));
++                            throw new System.ArgumentException($"Expected argument {nameof(list)}[{__idx_a33039}] to be one of: {typeof(System.DateTime).FullName}, string; received null", nameof(list));
 +                        default:
-+                            throw new System.ArgumentException($"Expected argument {nameof(list)}[{__idx_a33039}] to be one of: string, {typeof(System.DateTime).FullName}; received {list[__idx_a33039].GetType().FullName}", nameof(list));
++                            throw new System.ArgumentException($"Expected argument {nameof(list)}[{__idx_a33039}] to be one of: {typeof(System.DateTime).FullName}, string; received {list[__idx_a33039].GetType().FullName}", nameof(list));
 +                    }
 +                }
 +                foreach (var __item_60be98 in map)
 +                {
 +                    switch (__item_60be98.Value)
 +                    {
-+                        case string cast_1ae324:
-+                            break;
 +                        case System.DateTime cast_1ae324:
 +                            break;
++                        case string cast_1ae324:
++                            break;
 +                        case null:
-+                            throw new System.ArgumentException($"Expected argument {nameof(map)}[\\"{__item_60be98.Key}\\"] to be one of: string, {typeof(System.DateTime).FullName}; received null", nameof(map));
++                            throw new System.ArgumentException($"Expected argument {nameof(map)}[\\"{__item_60be98.Key}\\"] to be one of: {typeof(System.DateTime).FullName}, string; received null", nameof(map));
 +                        default:
-+                            throw new System.ArgumentException($"Expected argument {nameof(map)}[\\"{__item_60be98.Key}\\"] to be one of: string, {typeof(System.DateTime).FullName}; received {__item_60be98.Value.GetType().FullName}", nameof(map));
++                            throw new System.ArgumentException($"Expected argument {nameof(map)}[\\"{__item_60be98.Key}\\"] to be one of: {typeof(System.DateTime).FullName}, string; received {__item_60be98.Value.GetType().FullName}", nameof(map));
 +                    }
 +                }
 +            }
              return InvokeInstanceMethod<double>(new System.Type[]{typeof(object[]), typeof(System.Collections.Generic.IDictionary<string, object>)}, new object[]{list, map})!;
          }
  
-         /// <param name="param">Type union: either string or System.DateTime</param>
-         [JsiiMethod(name: "methodWithDateUnionParam", returnsJson: "{\\"type\\":{\\"primitive\\":\\"string\\"}}", parametersJson: "[{\\"name\\":\\"param\\",\\"type\\":{\\"union\\":{\\"types\\":[{\\"primitive\\":\\"string\\"},{\\"primitive\\":\\"date\\"}]}}}]")]
+         /// <param name="param">Type union: either System.DateTime or string</param>
+         [JsiiMethod(name: "methodWithDateUnionParam", returnsJson: "{\\"type\\":{\\"primitive\\":\\"string\\"}}", parametersJson: "[{\\"name\\":\\"param\\",\\"type\\":{\\"union\\":{\\"types\\":[{\\"primitive\\":\\"date\\"},{\\"primitive\\":\\"string\\"}]}}}]")]
          public virtual string MethodWithDateUnionParam(object param)
          {
 +            if (Amazon.JSII.Runtime.Configuration.RuntimeTypeChecking)
 +            {
 +                switch (param)
 +                {
-+                    case string cast_ccaaac:
-+                        break;
 +                    case System.DateTime cast_ccaaac:
 +                        break;
++                    case string cast_ccaaac:
++                        break;
 +                    case null:
-+                        throw new System.ArgumentException($"Expected argument {nameof(param)} to be one of: string, {typeof(System.DateTime).FullName}; received null", nameof(param));
++                        throw new System.ArgumentException($"Expected argument {nameof(param)} to be one of: {typeof(System.DateTime).FullName}, string; received null", nameof(param));
 +                    default:
-+                        throw new System.ArgumentException($"Expected argument {nameof(param)} to be one of: string, {typeof(System.DateTime).FullName}; received {param.GetType().FullName}", nameof(param));
++                        throw new System.ArgumentException($"Expected argument {nameof(param)} to be one of: {typeof(System.DateTime).FullName}, string; received {param.GetType().FullName}", nameof(param));
 +                }
 +            }
              return InvokeInstanceMethod<string>(new System.Type[]{typeof(object)}, new object[]{param})!;
          }
  
          /// <remarks>
-         /// <para>Type union: either string or System.DateTime</para>
+         /// <para>Type union: either System.DateTime or string</para>
 @@ -62,10 +135,24 @@
          public virtual object UnionProperty
          {
@@ -24036,14 +24036,14 @@ exports[`Generated code for "jsii-calc": <runtime-type-check-diff>/dotnet/Amazon
 +                {
 +                    switch (value)
 +                    {
-+                        case string cast_cd4240:
-+                            break;
 +                        case System.DateTime cast_cd4240:
 +                            break;
++                        case string cast_cd4240:
++                            break;
 +                        case null:
-+                            throw new System.ArgumentException($"Expected {nameof(value)} to be one of: string, {typeof(System.DateTime).FullName}; received null", nameof(value));
++                            throw new System.ArgumentException($"Expected {nameof(value)} to be one of: {typeof(System.DateTime).FullName}, string; received null", nameof(value));
 +                        default:
-+                            throw new System.ArgumentException($"Expected {nameof(value)} to be one of: string, {typeof(System.DateTime).FullName}; received {value.GetType().FullName}", nameof(value));
++                            throw new System.ArgumentException($"Expected {nameof(value)} to be one of: {typeof(System.DateTime).FullName}, string; received {value.GetType().FullName}", nameof(value));
 +                    }
 +                }
                  SetInstanceProperty(value);
@@ -24068,25 +24068,6 @@ exports[`Generated code for "jsii-calc": <runtime-type-check-diff>/dotnet/Amazon
 +                {
 +                    switch (unionProperty[__idx_7e4c6f])
 +                    {
-+                        case System.Collections.Generic.IDictionary<string, object> cast_85d4f8:
-+                            foreach (var __item_94dd05 in cast_85d4f8)
-+                            {
-+                                switch (__item_94dd05.Value)
-+                                {
-+                                    case Amazon.JSII.Tests.CalculatorNamespace.IStructA cast_dd6247:
-+                                        break;
-+                                    case Amazon.JSII.Tests.CalculatorNamespace.IStructB cast_dd6247:
-+                                        break;
-+                                    case Amazon.JSII.Runtime.Deputy.AnonymousObject cast_dd6247:
-+                                        // Not enough information to type-check...
-+                                        break;
-+                                    case null:
-+                                        throw new System.ArgumentException($"Expected argument {nameof(unionProperty)}[{__idx_7e4c6f}][\\"{__item_94dd05.Key}\\"] to be one of: {typeof(Amazon.JSII.Tests.CalculatorNamespace.IStructA).FullName}, {typeof(Amazon.JSII.Tests.CalculatorNamespace.IStructB).FullName}; received null", nameof(unionProperty));
-+                                    default:
-+                                        throw new System.ArgumentException($"Expected argument {nameof(unionProperty)}[{__idx_7e4c6f}][\\"{__item_94dd05.Key}\\"] to be one of: {typeof(Amazon.JSII.Tests.CalculatorNamespace.IStructA).FullName}, {typeof(Amazon.JSII.Tests.CalculatorNamespace.IStructB).FullName}; received {__item_94dd05.Value.GetType().FullName}", nameof(unionProperty));
-+                                }
-+                            }
-+                            break;
 +                        case object[] cast_85d4f8:
 +                            for (var __idx_94dd05 = 0 ; __idx_94dd05 < cast_85d4f8.Length ; __idx_94dd05++)
 +                            {
@@ -24106,10 +24087,29 @@ exports[`Generated code for "jsii-calc": <runtime-type-check-diff>/dotnet/Amazon
 +                                }
 +                            }
 +                            break;
++                        case System.Collections.Generic.IDictionary<string, object> cast_85d4f8:
++                            foreach (var __item_94dd05 in cast_85d4f8)
++                            {
++                                switch (__item_94dd05.Value)
++                                {
++                                    case Amazon.JSII.Tests.CalculatorNamespace.IStructA cast_dd6247:
++                                        break;
++                                    case Amazon.JSII.Tests.CalculatorNamespace.IStructB cast_dd6247:
++                                        break;
++                                    case Amazon.JSII.Runtime.Deputy.AnonymousObject cast_dd6247:
++                                        // Not enough information to type-check...
++                                        break;
++                                    case null:
++                                        throw new System.ArgumentException($"Expected argument {nameof(unionProperty)}[{__idx_7e4c6f}][\\"{__item_94dd05.Key}\\"] to be one of: {typeof(Amazon.JSII.Tests.CalculatorNamespace.IStructA).FullName}, {typeof(Amazon.JSII.Tests.CalculatorNamespace.IStructB).FullName}; received null", nameof(unionProperty));
++                                    default:
++                                        throw new System.ArgumentException($"Expected argument {nameof(unionProperty)}[{__idx_7e4c6f}][\\"{__item_94dd05.Key}\\"] to be one of: {typeof(Amazon.JSII.Tests.CalculatorNamespace.IStructA).FullName}, {typeof(Amazon.JSII.Tests.CalculatorNamespace.IStructB).FullName}; received {__item_94dd05.Value.GetType().FullName}", nameof(unionProperty));
++                                }
++                            }
++                            break;
 +                        case null:
-+                            throw new System.ArgumentException($"Expected argument {nameof(unionProperty)}[{__idx_7e4c6f}] to be one of: System.Collections.Generic.IDictionary<string, object>, object[]; received null", nameof(unionProperty));
++                            throw new System.ArgumentException($"Expected argument {nameof(unionProperty)}[{__idx_7e4c6f}] to be one of: object[], System.Collections.Generic.IDictionary<string, object>; received null", nameof(unionProperty));
 +                        default:
-+                            throw new System.ArgumentException($"Expected argument {nameof(unionProperty)}[{__idx_7e4c6f}] to be one of: System.Collections.Generic.IDictionary<string, object>, object[]; received {unionProperty[__idx_7e4c6f].GetType().FullName}", nameof(unionProperty));
++                            throw new System.ArgumentException($"Expected argument {nameof(unionProperty)}[{__idx_7e4c6f}] to be one of: object[], System.Collections.Generic.IDictionary<string, object>; received {unionProperty[__idx_7e4c6f].GetType().FullName}", nameof(unionProperty));
 +                    }
 +                }
 +            }
@@ -24130,25 +24130,6 @@ exports[`Generated code for "jsii-calc": <runtime-type-check-diff>/dotnet/Amazon
 +                    {
 +                        switch (value[__idx_cd4240])
 +                        {
-+                            case System.Collections.Generic.IDictionary<string, object> cast_e9c63e:
-+                                foreach (var __item_cce3ad in cast_e9c63e)
-+                                {
-+                                    switch (__item_cce3ad.Value)
-+                                    {
-+                                        case Amazon.JSII.Tests.CalculatorNamespace.IStructA cast_40706a:
-+                                            break;
-+                                        case Amazon.JSII.Tests.CalculatorNamespace.IStructB cast_40706a:
-+                                            break;
-+                                        case Amazon.JSII.Runtime.Deputy.AnonymousObject cast_40706a:
-+                                            // Not enough information to type-check...
-+                                            break;
-+                                        case null:
-+                                            throw new System.ArgumentException($"Expected {nameof(value)}[{__idx_cd4240}][\\"{__item_cce3ad.Key}\\"] to be one of: {typeof(Amazon.JSII.Tests.CalculatorNamespace.IStructA).FullName}, {typeof(Amazon.JSII.Tests.CalculatorNamespace.IStructB).FullName}; received null", nameof(value));
-+                                        default:
-+                                            throw new System.ArgumentException($"Expected {nameof(value)}[{__idx_cd4240}][\\"{__item_cce3ad.Key}\\"] to be one of: {typeof(Amazon.JSII.Tests.CalculatorNamespace.IStructA).FullName}, {typeof(Amazon.JSII.Tests.CalculatorNamespace.IStructB).FullName}; received {__item_cce3ad.Value.GetType().FullName}", nameof(value));
-+                                    }
-+                                }
-+                                break;
 +                            case object[] cast_e9c63e:
 +                                for (var __idx_cce3ad = 0 ; __idx_cce3ad < cast_e9c63e.Length ; __idx_cce3ad++)
 +                                {
@@ -24168,10 +24149,29 @@ exports[`Generated code for "jsii-calc": <runtime-type-check-diff>/dotnet/Amazon
 +                                    }
 +                                }
 +                                break;
++                            case System.Collections.Generic.IDictionary<string, object> cast_e9c63e:
++                                foreach (var __item_cce3ad in cast_e9c63e)
++                                {
++                                    switch (__item_cce3ad.Value)
++                                    {
++                                        case Amazon.JSII.Tests.CalculatorNamespace.IStructA cast_40706a:
++                                            break;
++                                        case Amazon.JSII.Tests.CalculatorNamespace.IStructB cast_40706a:
++                                            break;
++                                        case Amazon.JSII.Runtime.Deputy.AnonymousObject cast_40706a:
++                                            // Not enough information to type-check...
++                                            break;
++                                        case null:
++                                            throw new System.ArgumentException($"Expected {nameof(value)}[{__idx_cd4240}][\\"{__item_cce3ad.Key}\\"] to be one of: {typeof(Amazon.JSII.Tests.CalculatorNamespace.IStructA).FullName}, {typeof(Amazon.JSII.Tests.CalculatorNamespace.IStructB).FullName}; received null", nameof(value));
++                                        default:
++                                            throw new System.ArgumentException($"Expected {nameof(value)}[{__idx_cd4240}][\\"{__item_cce3ad.Key}\\"] to be one of: {typeof(Amazon.JSII.Tests.CalculatorNamespace.IStructA).FullName}, {typeof(Amazon.JSII.Tests.CalculatorNamespace.IStructB).FullName}; received {__item_cce3ad.Value.GetType().FullName}", nameof(value));
++                                    }
++                                }
++                                break;
 +                            case null:
-+                                throw new System.ArgumentException($"Expected {nameof(value)}[{__idx_cd4240}] to be one of: System.Collections.Generic.IDictionary<string, object>, object[]; received null", nameof(value));
++                                throw new System.ArgumentException($"Expected {nameof(value)}[{__idx_cd4240}] to be one of: object[], System.Collections.Generic.IDictionary<string, object>; received null", nameof(value));
 +                            default:
-+                                throw new System.ArgumentException($"Expected {nameof(value)}[{__idx_cd4240}] to be one of: System.Collections.Generic.IDictionary<string, object>, object[]; received {value[__idx_cd4240].GetType().FullName}", nameof(value));
++                                throw new System.ArgumentException($"Expected {nameof(value)}[{__idx_cd4240}] to be one of: object[], System.Collections.Generic.IDictionary<string, object>; received {value[__idx_cd4240].GetType().FullName}", nameof(value));
 +                        }
 +                    }
 +                }
@@ -24505,8 +24505,6 @@ exports[`Generated code for "jsii-calc": <runtime-type-check-diff>/dotnet/Amazon
 +                {
 +                    switch (value)
 +                    {
-+                        case string cast_cd4240:
-+                            break;
 +                        case double cast_cd4240:
 +                            break;
 +                        case byte cast_cd4240:
@@ -24529,12 +24527,14 @@ exports[`Generated code for "jsii-calc": <runtime-type-check-diff>/dotnet/Amazon
 +                            break;
 +                        case ushort cast_cd4240:
 +                            break;
++                        case string cast_cd4240:
++                            break;
 +                        case Amazon.JSII.Tests.CalculatorNamespace.AllTypes cast_cd4240:
 +                            break;
 +                        case null:
-+                            throw new System.ArgumentException($"Expected {nameof(value)} to be one of: string, double, {typeof(Amazon.JSII.Tests.CalculatorNamespace.AllTypes).FullName}; received null", nameof(value));
++                            throw new System.ArgumentException($"Expected {nameof(value)} to be one of: double, string, {typeof(Amazon.JSII.Tests.CalculatorNamespace.AllTypes).FullName}; received null", nameof(value));
 +                        default:
-+                            throw new System.ArgumentException($"Expected {nameof(value)} to be one of: string, double, {typeof(Amazon.JSII.Tests.CalculatorNamespace.AllTypes).FullName}; received {value.GetType().FullName}", nameof(value));
++                            throw new System.ArgumentException($"Expected {nameof(value)} to be one of: double, string, {typeof(Amazon.JSII.Tests.CalculatorNamespace.AllTypes).FullName}; received {value.GetType().FullName}", nameof(value));
 +                    }
 +                }
                  _bar = value;
@@ -24552,8 +24552,6 @@ exports[`Generated code for "jsii-calc": <runtime-type-check-diff>/dotnet/Amazon
 +                {
 +                    switch (value)
 +                    {
-+                        case string cast_cd4240:
-+                            break;
 +                        case double cast_cd4240:
 +                            break;
 +                        case byte cast_cd4240:
@@ -24576,10 +24574,12 @@ exports[`Generated code for "jsii-calc": <runtime-type-check-diff>/dotnet/Amazon
 +                            break;
 +                        case ushort cast_cd4240:
 +                            break;
++                        case string cast_cd4240:
++                            break;
 +                        case null:
 +                            break;
 +                        default:
-+                            throw new System.ArgumentException($"Expected {nameof(value)} to be one of: string, double; received {value.GetType().FullName}", nameof(value));
++                            throw new System.ArgumentException($"Expected {nameof(value)} to be one of: double, string; received {value.GetType().FullName}", nameof(value));
 +                    }
 +                }
                  _foo = value;

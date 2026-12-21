@@ -162,7 +162,7 @@ class TestRuntimeTypeCheckingTypeGuardV2:
         with pytest.raises(
             self.check_type_error,
             match=re.escape(
-                "type of argument value must be one of (str, int, float, scope.jsii_calc_lib.Number, jsii_calc.Multiply); got jsii_calc.StringEnum instead"
+                "type of argument value must be one of (int, float, str, scope.jsii_calc_lib.Number, jsii_calc.Multiply); got jsii_calc.StringEnum instead"
             ),
         ):
             subject.union_property = jsii_calc.StringEnum.B  # type: ignore
@@ -182,7 +182,7 @@ class TestRuntimeTypeCheckingTypeGuardV2:
         with pytest.raises(
             self.check_type_error,
             match=re.escape(
-                "type of argument union_property[0] must be one of (Mapping[str, Union[jsii_calc.StructA, Dict[str, Any], jsii_calc.StructB]], Sequence[Union[jsii_calc.StructA, Dict[str, Any], jsii_calc.StructB]]); got float instead"
+                "type of argument union_property[0] must be one of (Sequence[Union[jsii_calc.StructA, Dict[str, Any], jsii_calc.StructB]], Mapping[str, Union[jsii_calc.StructA, Dict[str, Any], jsii_calc.StructB]]); got float instead"
             ),
         ):
             jsii_calc.ClassWithNestedUnion([1337.42])  # type: ignore
@@ -388,7 +388,7 @@ class TestRuntimeTypeCheckingTypeGuardV3:
         with pytest.raises(
             self.check_type_error,
             match=re.escape(
-                "jsii_calc.StringEnum did not match any element in the union:\n  str: is not an instance of str\n  int: is not an instance of int\n  float: is neither float or int\n  scope.jsii_calc_lib.Number: is not an instance of scope.jsii_calc_lib.Number\n  jsii_calc.Multiply: is not an instance of jsii_calc.Multiply"
+                "jsii_calc.StringEnum did not match any element in the union:\n  int: is not an instance of int\n  float: is neither float or int\n  str: is not an instance of str\n  scope.jsii_calc_lib.Number: is not an instance of scope.jsii_calc_lib.Number\n  jsii_calc.Multiply: is not an instance of jsii_calc.Multiply"
             ),
         ):
             subject.union_property = jsii_calc.StringEnum.B  # type: ignore
@@ -408,7 +408,7 @@ class TestRuntimeTypeCheckingTypeGuardV3:
         with pytest.raises(
             self.check_type_error,
             match=re.escape(
-                "item 0 of list did not match any element in the union:\n  Mapping[str, Union[jsii_calc.StructA, Dict[str, Any], jsii_calc.StructB]]: is not a mapping\n  Sequence[Union[jsii_calc.StructA, Dict[str, Any], jsii_calc.StructB]]: is not a sequence"
+                "item 0 of list did not match any element in the union:\n  Sequence[Union[jsii_calc.StructA, Dict[str, Any], jsii_calc.StructB]]: is not a sequence\n  Mapping[str, Union[jsii_calc.StructA, Dict[str, Any], jsii_calc.StructB]]: is not a mapping"
             ),
         ):
             jsii_calc.ClassWithNestedUnion([1337.42])  # type: ignore
@@ -614,7 +614,7 @@ class TestRuntimeTypeCheckingTypeGuardV4:
         with pytest.raises(
             self.check_type_error,
             match=re.escape(
-                "jsii_calc.StringEnum did not match any element in the union:\n  str: is not an instance of str\n  int: is not an instance of int\n  float: is neither float or int\n  scope.jsii_calc_lib.Number: is not an instance of scope.jsii_calc_lib.Number\n  jsii_calc.Multiply: is not an instance of jsii_calc.Multiply"
+                "jsii_calc.StringEnum did not match any element in the union:\n  int: is not an instance of int\n  float: is neither float or int\n  str: is not an instance of str\n  scope.jsii_calc_lib.Number: is not an instance of scope.jsii_calc_lib.Number\n  jsii_calc.Multiply: is not an instance of jsii_calc.Multiply"
             ),
         ):
             subject.union_property = jsii_calc.StringEnum.B  # type: ignore
@@ -634,7 +634,7 @@ class TestRuntimeTypeCheckingTypeGuardV4:
         with pytest.raises(
             self.check_type_error,
             match=re.escape(
-                "item 0 of list did not match any element in the union:\n  Mapping[str, Union[jsii_calc.StructA, Dict[str, Any], jsii_calc.StructB]]: is not a mapping\n  Sequence[Union[jsii_calc.StructA, Dict[str, Any], jsii_calc.StructB]]: is not a sequence"
+                "item 0 of list did not match any element in the union:\n  Sequence[Union[jsii_calc.StructA, Dict[str, Any], jsii_calc.StructB]]: is not a sequence\n  Mapping[str, Union[jsii_calc.StructA, Dict[str, Any], jsii_calc.StructB]]: is not a mapping"
             ),
         ):
             jsii_calc.ClassWithNestedUnion([1337.42])  # type: ignore

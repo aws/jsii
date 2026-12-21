@@ -79,7 +79,7 @@ namespace Amazon.JSII.Runtime.IntegrationTests
         {
             var exception1 = Assert.Throws<System.ArgumentException>(() =>
                 new ClassWithNestedUnion(new object[] { 1337.42 }));
-            Assert.Equal("Expected argument unionProperty[0] to be one of: System.Collections.Generic.IDictionary<string, object>, object[]; received System.Double (Parameter 'unionProperty')", exception1.Message);
+            Assert.Equal("Expected argument unionProperty[0] to be one of: object[], System.Collections.Generic.IDictionary<string, object>; received System.Double (Parameter 'unionProperty')", exception1.Message);
 
             var exception2 = Assert.Throws<System.ArgumentException>(() =>
                 new ClassWithNestedUnion(new object[]

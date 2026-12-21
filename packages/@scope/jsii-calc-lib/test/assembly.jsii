@@ -71,7 +71,7 @@
     "stability": "deprecated"
   },
   "homepage": "https://github.com/aws/jsii",
-  "jsiiVersion": "6.0.1",
+  "jsiiVersion": "7.1.1",
   "license": "Apache-2.0",
   "metadata": {
     "jsii": {
@@ -82,6 +82,7 @@
         "strict": true
       }
     },
+    "tscOutDir": "build",
     "tscRootDir": "lib"
   },
   "name": "@scope/jsii-calc-lib",
@@ -1164,5 +1165,5 @@
     }
   },
   "version": "0.0.0",
-  "fingerprint": "XupMZaY5jv/mSCaBUFt0DZT8ppuKuHvY1rEAQodH2Ys="
+  "fingerprint": "xoT3k3ePeCU4IamdRogQk/FLw3OttxCgxZ5yElErFog="
 }

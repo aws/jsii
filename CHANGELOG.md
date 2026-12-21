@@ -2,6 +2,28 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [1.145.0](https://github.com/aws/jsii/compare/v1.144.0...v1.145.0) (2026-12-21)
+
+
+### Features
+
+* **deps-dev:** bump mypy from 2.4.1 to 2.5.0 in /packages/jsii-pacmak/test/generated-code ([#5381](https://github.com/aws/jsii/issues/5381)) ([e84f50b](https://github.com/aws/jsii/commit/e84f50b9fc8caf8ebc150bc7998b08de9e19f3e1)), closes [#22652](https://github.com/aws/jsii/issues/22652) [#22597](https://github.com/aws/jsii/issues/22597) [#22596](https://github.com/aws/jsii/issues/22596) [#22645](https://github.com/aws/jsii/issues/22645) [#22623](https://github.com/aws/jsii/issues/22623) [#22620](https://github.com/aws/jsii/issues/22620) [#22463](https://github.com/aws/jsii/issues/22463) [#22582](https://github.com/aws/jsii/issues/22582) [#22462](https://github.com/aws/jsii/issues/22462)
+* **deps-dev:** bump pip from 26.3 to 26.3.1 in /packages/jsii-pacmak/test/generated-code ([#5346](https://github.com/aws/jsii/issues/5346)) ([a1377cd](https://github.com/aws/jsii/commit/a1377cdb9f297f03bb2855cce5aa6de669c7f68b)), closes [#14489](https://github.com/aws/jsii/issues/14489) [#14483](https://github.com/aws/jsii/issues/14483)
+* **deps-dev:** update mkdocs-material requirement from ~=9.8.2 to ~=9.8.3 in /gh-pages ([#5380](https://github.com/aws/jsii/issues/5380)) ([84beea3](https://github.com/aws/jsii/commit/84beea32d53bf5ad7e000bf6c9b625eed4583c37)), closes [#8628](https://github.com/aws/jsii/issues/8628)
+* **deps:** bump mypy from 2.4.1 to 2.5.0 in /packages/@jsii/python-runtime ([#5379](https://github.com/aws/jsii/issues/5379)) ([ff80a5f](https://github.com/aws/jsii/commit/ff80a5f2d0149ecbeb8553cc00e1ac7113506228)), closes [#22652](https://github.com/aws/jsii/issues/22652) [#22597](https://github.com/aws/jsii/issues/22597) [#22596](https://github.com/aws/jsii/issues/22596) [#22645](https://github.com/aws/jsii/issues/22645) [#22623](https://github.com/aws/jsii/issues/22623) [#22620](https://github.com/aws/jsii/issues/22620) [#22463](https://github.com/aws/jsii/issues/22463) [#22582](https://github.com/aws/jsii/issues/22582) [#22462](https://github.com/aws/jsii/issues/22462)
+* **pacmak:** support jsii-rosetta 7.1 ([#5374](https://github.com/aws/jsii/issues/5374)) ([539a644](https://github.com/aws/jsii/commit/539a644477df9ae9df6657e22c88b911c54d53eb))
+
+
+### Bug Fixes
+
+* **jsii-pacmak:** crash on boolean bundleDependencies ([#5335](https://github.com/aws/jsii/issues/5335)) ([323ba39](https://github.com/aws/jsii/commit/323ba39bfa762a3d4686746a9c17b1b74ff92ad2)), closes [aws/jsii-assembly-tools#13](https://github.com/aws/jsii-assembly-tools/issues/13)
+* **jsii-pacmak:** escape ''' in Python docstrings ([#5337](https://github.com/aws/jsii/issues/5337)) ([3e60bf0](https://github.com/aws/jsii/commit/3e60bf054dd522ef80cc503607d661136502e472))
+* **jsii-pacmak:** escape backslashes in Python docstring examples ([#5334](https://github.com/aws/jsii/issues/5334)) ([ba973a3](https://github.com/aws/jsii/commit/ba973a3610f9794b26e8dcc128635ec3c05ff754)), closes [#2569](https://github.com/aws/jsii/issues/2569)
+* **jsii-pacmak:** keep escapes in setup.py metadata intact ([#5333](https://github.com/aws/jsii/issues/5333)) ([db53a0c](https://github.com/aws/jsii/commit/db53a0c32528ddf191f4998ccd8f1d2767cd86fe)), closes [#3394](https://github.com/aws/jsii/issues/3394)
+* **jsii-pacmak:** Python classes fail mypy when they leave out optional interface properties ([#5342](https://github.com/aws/jsii/issues/5342)) ([39801bc](https://github.com/aws/jsii/commit/39801bcb4692d0a86d239c069b01d1da61d0971b)), closes [#3555](https://github.com/aws/jsii/issues/3555)
+* **jsii-pacmak:** Python module docstring breaks on a README with ''' ([#5338](https://github.com/aws/jsii/issues/5338)) ([0c9ec93](https://github.com/aws/jsii/commit/0c9ec93a06b3a6c8e15715c2f2b0bf5d247c5f9b)), closes [#5337](https://github.com/aws/jsii/issues/5337)
+* **jsii-pacmak:** unclear error when a dependency lacks a dotnet target ([#5359](https://github.com/aws/jsii/issues/5359)) ([e2db1a3](https://github.com/aws/jsii/commit/e2db1a30c8027617ba0fd87503495e30b9e7e1ab)), closes [#3403](https://github.com/aws/jsii/issues/3403)
+
 ## [1.144.0](https://github.com/aws/jsii/compare/v1.143.0...v1.144.0) (2026-12-15)
 
 

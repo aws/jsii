@@ -28241,10 +28241,6 @@ exports[`Generated code for "jsii-calc": <runtime-type-check-diff>/go/jsiicalc/A
 +	}
 +	for idx_97dfc6, v := range *val {
 +		switch v.(type) {
-+		case *string:
-+			// ok
-+		case string:
-+			// ok
 +		case *float64:
 +			// ok
 +		case float64:
@@ -28289,11 +28285,15 @@ exports[`Generated code for "jsii-calc": <runtime-type-check-diff>/go/jsiicalc/A
 +			// ok
 +		case uint64:
 +			// ok
++		case *string:
++			// ok
++		case string:
++			// ok
 +		case scopejsiicalclib.Number:
 +			// ok
 +		default:
 +			if !_jsii_.IsAnonymousProxy(v) {
-+				return fmt.Errorf("parameter val[%#v] must be one of the allowed types: *string, *float64, scopejsiicalclib.Number; received %#v (a %T)", idx_97dfc6, v, v)
++				return fmt.Errorf("parameter val[%#v] must be one of the allowed types: *float64, *string, scopejsiicalclib.Number; received %#v (a %T)", idx_97dfc6, v, v)
 +			}
 +		}
 +	}
@@ -28306,10 +28306,6 @@ exports[`Generated code for "jsii-calc": <runtime-type-check-diff>/go/jsiicalc/A
 +		return fmt.Errorf("parameter val is required, but nil was provided")
 +	}
 +	switch val.(type) {
-+	case *string:
-+		// ok
-+	case string:
-+		// ok
 +	case *float64:
 +		// ok
 +	case float64:
@@ -28354,13 +28350,17 @@ exports[`Generated code for "jsii-calc": <runtime-type-check-diff>/go/jsiicalc/A
 +		// ok
 +	case uint64:
 +		// ok
++	case *string:
++		// ok
++	case string:
++		// ok
 +	case scopejsiicalclib.Number:
 +		// ok
 +	case Multiply:
 +		// ok
 +	default:
 +		if !_jsii_.IsAnonymousProxy(val) {
-+			return fmt.Errorf("parameter val must be one of the allowed types: *string, *float64, scopejsiicalclib.Number, Multiply; received %#v (a %T)", val, val)
++			return fmt.Errorf("parameter val must be one of the allowed types: *float64, *string, scopejsiicalclib.Number, Multiply; received %#v (a %T)", val, val)
 +		}
 +	}
 +
@@ -30090,16 +30090,16 @@ exports[`Generated code for "jsii-calc": <runtime-type-check-diff>/go/jsiicalc/C
 +	}
 +	for idx_a33039, v := range *list {
 +		switch v.(type) {
-+		case *string:
-+			// ok
-+		case string:
-+			// ok
 +		case *time.Time:
 +			// ok
 +		case time.Time:
 +			// ok
++		case *string:
++			// ok
++		case string:
++			// ok
 +		default:
-+			return fmt.Errorf("parameter list[%#v] must be one of the allowed types: *string, *time.Time; received %#v (a %T)", idx_a33039, v, v)
++			return fmt.Errorf("parameter list[%#v] must be one of the allowed types: *time.Time, *string; received %#v (a %T)", idx_a33039, v, v)
 +		}
 +	}
 +
@@ -30108,16 +30108,16 @@ exports[`Generated code for "jsii-calc": <runtime-type-check-diff>/go/jsiicalc/C
 +	}
 +	for idx_509433, v := range *map_ {
 +		switch v.(type) {
-+		case *string:
-+			// ok
-+		case string:
-+			// ok
 +		case *time.Time:
 +			// ok
 +		case time.Time:
 +			// ok
++		case *string:
++			// ok
++		case string:
++			// ok
 +		default:
-+			return fmt.Errorf("parameter map_[%#v] must be one of the allowed types: *string, *time.Time; received %#v (a %T)", idx_509433, v, v)
++			return fmt.Errorf("parameter map_[%#v] must be one of the allowed types: *time.Time, *string; received %#v (a %T)", idx_509433, v, v)
 +		}
 +	}
 +
@@ -30129,16 +30129,16 @@ exports[`Generated code for "jsii-calc": <runtime-type-check-diff>/go/jsiicalc/C
 +		return fmt.Errorf("parameter param is required, but nil was provided")
 +	}
 +	switch param.(type) {
-+	case *string:
-+		// ok
-+	case string:
-+		// ok
 +	case *time.Time:
 +		// ok
 +	case time.Time:
 +		// ok
++	case *string:
++		// ok
++	case string:
++		// ok
 +	default:
-+		return fmt.Errorf("parameter param must be one of the allowed types: *string, *time.Time; received %#v (a %T)", param, param)
++		return fmt.Errorf("parameter param must be one of the allowed types: *time.Time, *string; received %#v (a %T)", param, param)
 +	}
 +
 +	return nil
@@ -30149,16 +30149,16 @@ exports[`Generated code for "jsii-calc": <runtime-type-check-diff>/go/jsiicalc/C
 +		return fmt.Errorf("parameter param is required, but nil was provided")
 +	}
 +	switch param.(type) {
-+	case *string:
-+		// ok
-+	case string:
-+		// ok
 +	case *time.Time:
 +		// ok
 +	case time.Time:
 +		// ok
++	case *string:
++		// ok
++	case string:
++		// ok
 +	default:
-+		return fmt.Errorf("parameter param must be one of the allowed types: *string, *time.Time; received %#v (a %T)", param, param)
++		return fmt.Errorf("parameter param must be one of the allowed types: *time.Time, *string; received %#v (a %T)", param, param)
 +	}
 +
 +	return nil
@@ -30169,16 +30169,16 @@ exports[`Generated code for "jsii-calc": <runtime-type-check-diff>/go/jsiicalc/C
 +		return fmt.Errorf("parameter val is required, but nil was provided")
 +	}
 +	switch val.(type) {
-+	case *string:
-+		// ok
-+	case string:
-+		// ok
 +	case *time.Time:
 +		// ok
 +	case time.Time:
 +		// ok
++	case *string:
++		// ok
++	case string:
++		// ok
 +	default:
-+		return fmt.Errorf("parameter val must be one of the allowed types: *string, *time.Time; received %#v (a %T)", val, val)
++		return fmt.Errorf("parameter val must be one of the allowed types: *time.Time, *string; received %#v (a %T)", val, val)
 +	}
 +
 +	return nil
@@ -30189,16 +30189,16 @@ exports[`Generated code for "jsii-calc": <runtime-type-check-diff>/go/jsiicalc/C
 +		return fmt.Errorf("parameter unionProperty is required, but nil was provided")
 +	}
 +	switch unionProperty.(type) {
-+	case *string:
-+		// ok
-+	case string:
-+		// ok
 +	case *time.Time:
 +		// ok
 +	case time.Time:
 +		// ok
++	case *string:
++		// ok
++	case string:
++		// ok
 +	default:
-+		return fmt.Errorf("parameter unionProperty must be one of the allowed types: *string, *time.Time; received %#v (a %T)", unionProperty, unionProperty)
++		return fmt.Errorf("parameter unionProperty must be one of the allowed types: *time.Time, *string; received %#v (a %T)", unionProperty, unionProperty)
 +	}
 +
 +	return nil
@@ -30431,71 +30431,6 @@ exports[`Generated code for "jsii-calc": <runtime-type-check-diff>/go/jsiicalc/C
 +	}
 +	for idx_97dfc6, v := range *val {
 +		switch v.(type) {
-+		case *map[string]interface{}:
-+			v := v.(*map[string]interface{})
-+			for idx_4c9448, v := range *v {
-+				switch v.(type) {
-+				case *StructA:
-+					v := v.(*StructA)
-+					if err := _jsii_.ValidateStruct(v, func() string { return fmt.Sprintf("parameter val[%#v][%#v]", idx_97dfc6, idx_4c9448) }); err != nil {
-+						return err
-+					}
-+				case StructA:
-+					v_ := v.(StructA)
-+					v := &v_
-+					if err := _jsii_.ValidateStruct(v, func() string { return fmt.Sprintf("parameter val[%#v][%#v]", idx_97dfc6, idx_4c9448) }); err != nil {
-+						return err
-+					}
-+				case *StructB:
-+					v := v.(*StructB)
-+					if err := _jsii_.ValidateStruct(v, func() string { return fmt.Sprintf("parameter val[%#v][%#v]", idx_97dfc6, idx_4c9448) }); err != nil {
-+						return err
-+					}
-+				case StructB:
-+					v_ := v.(StructB)
-+					v := &v_
-+					if err := _jsii_.ValidateStruct(v, func() string { return fmt.Sprintf("parameter val[%#v][%#v]", idx_97dfc6, idx_4c9448) }); err != nil {
-+						return err
-+					}
-+				default:
-+					if !_jsii_.IsAnonymousProxy(v) {
-+						return fmt.Errorf("parameter val[%#v][%#v] must be one of the allowed types: *StructA, *StructB; received %#v (a %T)", idx_97dfc6, idx_4c9448, v, v)
-+					}
-+				}
-+			}
-+		case map[string]interface{}:
-+			v_ := v.(map[string]interface{})
-+			v := &v_
-+			for idx_4c9448, v := range *v {
-+				switch v.(type) {
-+				case *StructA:
-+					v := v.(*StructA)
-+					if err := _jsii_.ValidateStruct(v, func() string { return fmt.Sprintf("parameter val[%#v][%#v]", idx_97dfc6, idx_4c9448) }); err != nil {
-+						return err
-+					}
-+				case StructA:
-+					v_ := v.(StructA)
-+					v := &v_
-+					if err := _jsii_.ValidateStruct(v, func() string { return fmt.Sprintf("parameter val[%#v][%#v]", idx_97dfc6, idx_4c9448) }); err != nil {
-+						return err
-+					}
-+				case *StructB:
-+					v := v.(*StructB)
-+					if err := _jsii_.ValidateStruct(v, func() string { return fmt.Sprintf("parameter val[%#v][%#v]", idx_97dfc6, idx_4c9448) }); err != nil {
-+						return err
-+					}
-+				case StructB:
-+					v_ := v.(StructB)
-+					v := &v_
-+					if err := _jsii_.ValidateStruct(v, func() string { return fmt.Sprintf("parameter val[%#v][%#v]", idx_97dfc6, idx_4c9448) }); err != nil {
-+						return err
-+					}
-+				default:
-+					if !_jsii_.IsAnonymousProxy(v) {
-+						return fmt.Errorf("parameter val[%#v][%#v] must be one of the allowed types: *StructA, *StructB; received %#v (a %T)", idx_97dfc6, idx_4c9448, v, v)
-+					}
-+				}
-+			}
 +		case *[]interface{}:
 +			v := v.(*[]interface{})
 +			for idx_4c9448, v := range *v {
@@ -30561,8 +30496,73 @@ exports[`Generated code for "jsii-calc": <runtime-type-check-diff>/go/jsiicalc/C
 +					}
 +				}
 +			}
++		case *map[string]interface{}:
++			v := v.(*map[string]interface{})
++			for idx_4c9448, v := range *v {
++				switch v.(type) {
++				case *StructA:
++					v := v.(*StructA)
++					if err := _jsii_.ValidateStruct(v, func() string { return fmt.Sprintf("parameter val[%#v][%#v]", idx_97dfc6, idx_4c9448) }); err != nil {
++						return err
++					}
++				case StructA:
++					v_ := v.(StructA)
++					v := &v_
++					if err := _jsii_.ValidateStruct(v, func() string { return fmt.Sprintf("parameter val[%#v][%#v]", idx_97dfc6, idx_4c9448) }); err != nil {
++						return err
++					}
++				case *StructB:
++					v := v.(*StructB)
++					if err := _jsii_.ValidateStruct(v, func() string { return fmt.Sprintf("parameter val[%#v][%#v]", idx_97dfc6, idx_4c9448) }); err != nil {
++						return err
++					}
++				case StructB:
++					v_ := v.(StructB)
++					v := &v_
++					if err := _jsii_.ValidateStruct(v, func() string { return fmt.Sprintf("parameter val[%#v][%#v]", idx_97dfc6, idx_4c9448) }); err != nil {
++						return err
++					}
++				default:
++					if !_jsii_.IsAnonymousProxy(v) {
++						return fmt.Errorf("parameter val[%#v][%#v] must be one of the allowed types: *StructA, *StructB; received %#v (a %T)", idx_97dfc6, idx_4c9448, v, v)
++					}
++				}
++			}
++		case map[string]interface{}:
++			v_ := v.(map[string]interface{})
++			v := &v_
++			for idx_4c9448, v := range *v {
++				switch v.(type) {
++				case *StructA:
++					v := v.(*StructA)
++					if err := _jsii_.ValidateStruct(v, func() string { return fmt.Sprintf("parameter val[%#v][%#v]", idx_97dfc6, idx_4c9448) }); err != nil {
++						return err
++					}
++				case StructA:
++					v_ := v.(StructA)
++					v := &v_
++					if err := _jsii_.ValidateStruct(v, func() string { return fmt.Sprintf("parameter val[%#v][%#v]", idx_97dfc6, idx_4c9448) }); err != nil {
++						return err
++					}
++				case *StructB:
++					v := v.(*StructB)
++					if err := _jsii_.ValidateStruct(v, func() string { return fmt.Sprintf("parameter val[%#v][%#v]", idx_97dfc6, idx_4c9448) }); err != nil {
++						return err
++					}
++				case StructB:
++					v_ := v.(StructB)
++					v := &v_
++					if err := _jsii_.ValidateStruct(v, func() string { return fmt.Sprintf("parameter val[%#v][%#v]", idx_97dfc6, idx_4c9448) }); err != nil {
++						return err
++					}
++				default:
++					if !_jsii_.IsAnonymousProxy(v) {
++						return fmt.Errorf("parameter val[%#v][%#v] must be one of the allowed types: *StructA, *StructB; received %#v (a %T)", idx_97dfc6, idx_4c9448, v, v)
++					}
++				}
++			}
 +		default:
-+			return fmt.Errorf("parameter val[%#v] must be one of the allowed types: *map[string]interface{}, *[]interface{}; received %#v (a %T)", idx_97dfc6, v, v)
++			return fmt.Errorf("parameter val[%#v] must be one of the allowed types: *[]interface{}, *map[string]interface{}; received %#v (a %T)", idx_97dfc6, v, v)
 +		}
 +	}
 +
@@ -30575,71 +30575,6 @@ exports[`Generated code for "jsii-calc": <runtime-type-check-diff>/go/jsiicalc/C
 +	}
 +	for idx_7e4c6f, v := range *unionProperty {
 +		switch v.(type) {
-+		case *map[string]interface{}:
-+			v := v.(*map[string]interface{})
-+			for idx_4c9448, v := range *v {
-+				switch v.(type) {
-+				case *StructA:
-+					v := v.(*StructA)
-+					if err := _jsii_.ValidateStruct(v, func() string { return fmt.Sprintf("parameter unionProperty[%#v][%#v]", idx_7e4c6f, idx_4c9448) }); err != nil {
-+						return err
-+					}
-+				case StructA:
-+					v_ := v.(StructA)
-+					v := &v_
-+					if err := _jsii_.ValidateStruct(v, func() string { return fmt.Sprintf("parameter unionProperty[%#v][%#v]", idx_7e4c6f, idx_4c9448) }); err != nil {
-+						return err
-+					}
-+				case *StructB:
-+					v := v.(*StructB)
-+					if err := _jsii_.ValidateStruct(v, func() string { return fmt.Sprintf("parameter unionProperty[%#v][%#v]", idx_7e4c6f, idx_4c9448) }); err != nil {
-+						return err
-+					}
-+				case StructB:
-+					v_ := v.(StructB)
-+					v := &v_
-+					if err := _jsii_.ValidateStruct(v, func() string { return fmt.Sprintf("parameter unionProperty[%#v][%#v]", idx_7e4c6f, idx_4c9448) }); err != nil {
-+						return err
-+					}
-+				default:
-+					if !_jsii_.IsAnonymousProxy(v) {
-+						return fmt.Errorf("parameter unionProperty[%#v][%#v] must be one of the allowed types: *StructA, *StructB; received %#v (a %T)", idx_7e4c6f, idx_4c9448, v, v)
-+					}
-+				}
-+			}
-+		case map[string]interface{}:
-+			v_ := v.(map[string]interface{})
-+			v := &v_
-+			for idx_4c9448, v := range *v {
-+				switch v.(type) {
-+				case *StructA:
-+					v := v.(*StructA)
-+					if err := _jsii_.ValidateStruct(v, func() string { return fmt.Sprintf("parameter unionProperty[%#v][%#v]", idx_7e4c6f, idx_4c9448) }); err != nil {
-+						return err
-+					}
-+				case StructA:
-+					v_ := v.(StructA)
-+					v := &v_
-+					if err := _jsii_.ValidateStruct(v, func() string { return fmt.Sprintf("parameter unionProperty[%#v][%#v]", idx_7e4c6f, idx_4c9448) }); err != nil {
-+						return err
-+					}
-+				case *StructB:
-+					v := v.(*StructB)
-+					if err := _jsii_.ValidateStruct(v, func() string { return fmt.Sprintf("parameter unionProperty[%#v][%#v]", idx_7e4c6f, idx_4c9448) }); err != nil {
-+						return err
-+					}
-+				case StructB:
-+					v_ := v.(StructB)
-+					v := &v_
-+					if err := _jsii_.ValidateStruct(v, func() string { return fmt.Sprintf("parameter unionProperty[%#v][%#v]", idx_7e4c6f, idx_4c9448) }); err != nil {
-+						return err
-+					}
-+				default:
-+					if !_jsii_.IsAnonymousProxy(v) {
-+						return fmt.Errorf("parameter unionProperty[%#v][%#v] must be one of the allowed types: *StructA, *StructB; received %#v (a %T)", idx_7e4c6f, idx_4c9448, v, v)
-+					}
-+				}
-+			}
 +		case *[]interface{}:
 +			v := v.(*[]interface{})
 +			for idx_4c9448, v := range *v {
@@ -30705,8 +30640,73 @@ exports[`Generated code for "jsii-calc": <runtime-type-check-diff>/go/jsiicalc/C
 +					}
 +				}
 +			}
++		case *map[string]interface{}:
++			v := v.(*map[string]interface{})
++			for idx_4c9448, v := range *v {
++				switch v.(type) {
++				case *StructA:
++					v := v.(*StructA)
++					if err := _jsii_.ValidateStruct(v, func() string { return fmt.Sprintf("parameter unionProperty[%#v][%#v]", idx_7e4c6f, idx_4c9448) }); err != nil {
++						return err
++					}
++				case StructA:
++					v_ := v.(StructA)
++					v := &v_
++					if err := _jsii_.ValidateStruct(v, func() string { return fmt.Sprintf("parameter unionProperty[%#v][%#v]", idx_7e4c6f, idx_4c9448) }); err != nil {
++						return err
++					}
++				case *StructB:
++					v := v.(*StructB)
++					if err := _jsii_.ValidateStruct(v, func() string { return fmt.Sprintf("parameter unionProperty[%#v][%#v]", idx_7e4c6f, idx_4c9448) }); err != nil {
++						return err
++					}
++				case StructB:
++					v_ := v.(StructB)
++					v := &v_
++					if err := _jsii_.ValidateStruct(v, func() string { return fmt.Sprintf("parameter unionProperty[%#v][%#v]", idx_7e4c6f, idx_4c9448) }); err != nil {
++						return err
++					}
++				default:
++					if !_jsii_.IsAnonymousProxy(v) {
++						return fmt.Errorf("parameter unionProperty[%#v][%#v] must be one of the allowed types: *StructA, *StructB; received %#v (a %T)", idx_7e4c6f, idx_4c9448, v, v)
++					}
++				}
++			}
++		case map[string]interface{}:
++			v_ := v.(map[string]interface{})
++			v := &v_
++			for idx_4c9448, v := range *v {
++				switch v.(type) {
++				case *StructA:
++					v := v.(*StructA)
++					if err := _jsii_.ValidateStruct(v, func() string { return fmt.Sprintf("parameter unionProperty[%#v][%#v]", idx_7e4c6f, idx_4c9448) }); err != nil {
++						return err
++					}
++				case StructA:
++					v_ := v.(StructA)
++					v := &v_
++					if err := _jsii_.ValidateStruct(v, func() string { return fmt.Sprintf("parameter unionProperty[%#v][%#v]", idx_7e4c6f, idx_4c9448) }); err != nil {
++						return err
++					}
++				case *StructB:
++					v := v.(*StructB)
++					if err := _jsii_.ValidateStruct(v, func() string { return fmt.Sprintf("parameter unionProperty[%#v][%#v]", idx_7e4c6f, idx_4c9448) }); err != nil {
++						return err
++					}
++				case StructB:
++					v_ := v.(StructB)
++					v := &v_
++					if err := _jsii_.ValidateStruct(v, func() string { return fmt.Sprintf("parameter unionProperty[%#v][%#v]", idx_7e4c6f, idx_4c9448) }); err != nil {
++						return err
++					}
++				default:
++					if !_jsii_.IsAnonymousProxy(v) {
++						return fmt.Errorf("parameter unionProperty[%#v][%#v] must be one of the allowed types: *StructA, *StructB; received %#v (a %T)", idx_7e4c6f, idx_4c9448, v, v)
++					}
++				}
++			}
 +		default:
-+			return fmt.Errorf("parameter unionProperty[%#v] must be one of the allowed types: *map[string]interface{}, *[]interface{}; received %#v (a %T)", idx_7e4c6f, v, v)
++			return fmt.Errorf("parameter unionProperty[%#v] must be one of the allowed types: *[]interface{}, *map[string]interface{}; received %#v (a %T)", idx_7e4c6f, v, v)
 +		}
 +	}
 +

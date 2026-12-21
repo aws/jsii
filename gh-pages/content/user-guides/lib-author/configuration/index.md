@@ -7,7 +7,7 @@ packages. This document describes the constraints and extensions `jsii` adds to 
 
 ## jsii-config
 
-Use [jsii-config](https://github.com/aws/jsii/tree/main/packages/jsii-config) to aid in configuring a new jsii module.
+Use [jsii-config](https://github.com/aws/jsii-assembly-tools/tree/main/packages/jsii-config) to aid in configuring a new jsii module.
 
 ## Additional Requirements & Extensions
 
@@ -258,7 +258,7 @@ If needed, you can change the level of enforcement with the `validateTsconfig` s
 The `metadata` section can be used to record additional metadata as key-value pairs that will be recorded as-is into the
 `.jsii` assembly file. That metadata can later be inspected using [`jsii-reflect`][jsii-reflect] utilities, for example.
 
-[jsii-reflect]: https://github.com/aws/jsii/tree/main/packages/jsii-reflect
+[jsii-reflect]: https://github.com/aws/jsii-assembly-tools/tree/main/packages/jsii-reflect
 
 #### `versionFormat`
 

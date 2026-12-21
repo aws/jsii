@@ -8,22 +8,20 @@ AI agent contributor guide for the aws/jsii repository.
 - **Key packages in this monorepo:**
   - `packages/@jsii/kernel` — Node.js process managing JS objects on behalf of host runtimes
   - `packages/@jsii/runtime` — Webpack-bundled runtime bootstrap
-  - `packages/@jsii/spec` — Assembly schema definition (`.jsii` format)
   - `packages/@jsii/python-runtime` — Python host runtime
   - `packages/@jsii/java-runtime` — Java host runtime
   - `packages/@jsii/dotnet-runtime` — .NET host runtime
   - `packages/@jsii/go-runtime` — Go host runtime
   - `packages/jsii-pacmak` — Code generator producing language-specific packages from `.jsii` assemblies
-  - `packages/jsii-reflect` — TypeScript reflection library for `.jsii` assemblies
-  - `packages/jsii-diff` — API compatibility checker
   - `packages/codemaker` — Code generation utilities (indentation, file management)
   - `packages/jsii-calc`, `packages/@scope/*` — Test fixtures exercising the full type system
   - `tools/jsii-compliance` — Compliance suite and reporting tooling
   - `tools/jsii-build-tools` — Internal build utilities
-- **Compiler and rosetta live in separate repositories:**
+- **Compiler, rosetta and assembly tools live in separate repositories:**
   - jsii compiler → https://github.com/aws/jsii-compiler
   - jsii-rosetta (transliteration) → https://github.com/aws/jsii-rosetta
-- **Monorepo tooling:** Yarn 4 workspaces (`packageManager: yarn@4.13.0`) + Lerna for build orchestration
+  - `@jsii/spec`, `@jsii/check-node`, `jsii-reflect`, `jsii-diff`, `jsii-config`, `oo-ascii-tree` → https://github.com/aws/jsii-assembly-tools (consumed from npm)
+- **Monorepo tooling:** Yarn 4 workspaces (`packageManager: yarn@4.13.0`) + Nx for build orchestration (`nx.json`)
 - **Design tenets:**
   - APIs must feel idiomatic in all target languages
   - Applications behave identically regardless of language (correctness over performance)
@@ -55,8 +53,8 @@ AI agent contributor guide for the aws/jsii repository.
 
 **Notes:**
 
-- Builds use `--concurrency=1` due to inter-package dependencies.
-- Monorepo uses Yarn 4 workspaces + Lerna orchestration.
+- Builds use `--parallel=1` due to inter-package dependencies.
+- Monorepo uses Yarn 4 workspaces + Nx orchestration. The package version lives in `version.json`.
 - For individual packages, use `cd packages/X && yarn <script>` (e.g., `cd packages/@jsii/kernel && yarn test`).
 
 ## Codebase Layout
@@ -67,16 +65,11 @@ AI agent contributor guide for the aws/jsii repository.
 |------|---------|
 | `packages/@jsii/kernel` | The JavaScript kernel — manages objects and executes code |
 | `packages/@jsii/runtime` | IPC wrapper around kernel (webpack-bundled for distribution) |
-| `packages/@jsii/spec` | Assembly schema definition and validation |
-| `packages/@jsii/check-node` | Node.js version compatibility checks |
 | `packages/@jsii/python-runtime` | Python host runtime library |
 | `packages/@jsii/java-runtime` | Java host runtime library |
 | `packages/@jsii/dotnet-runtime` | .NET host runtime library |
 | `packages/@jsii/go-runtime` | Go host runtime library |
 | `packages/jsii-pacmak` | Code generator (targets: Python, Java, .NET, Go, JS) |
-| `packages/jsii-reflect` | Strongly-typed reflection library for `.jsii` assemblies |
-| `packages/jsii-diff` | API backwards compatibility checker |
-| `packages/jsii-config` | Interactive jsii configuration tool (experimental) |
 | `packages/codemaker` | Code generation utilities (indentation, file management) |
 | `packages/jsii-calc` | Test fixture library exercising the full type system |
 | `packages/@scope/*` | Additional test fixture packages (base, lib, base-of-base) |
@@ -232,9 +225,9 @@ The `@jsii/runtime` spawns two node processes: a wrapper process manages IPC wit
 ### Test Fixtures
 
 - `jsii-calc` and `@scope/*` packages serve as test fixtures exercising the full jsii type system (classes, interfaces, structs, enums, collections, async, overrides, etc.).
-- These fixtures are compiled with the jsii compiler and used by `jsii-pacmak`, `jsii-reflect`, and the runtime test suites.
-- After modifying test fixtures, run `yarn test:update` in at least `jsii-pacmak` and `jsii-reflect` to update snapshots.
-- The `aws/jsii-compiler` repository maintains its own copy of these fixtures under `fixtures/`.
+- These fixtures are compiled with the jsii compiler and used by `jsii-pacmak` and the runtime test suites.
+- After modifying test fixtures, run `yarn test:update` in at least `jsii-pacmak` to update snapshots.
+- The `aws/jsii-compiler` repository maintains its own copy of these fixtures under `fixtures/`, and `aws/jsii-assembly-tools` has another copy for the `jsii-reflect` tests.
 
 ### Compliance Suite
 
@@ -268,7 +261,7 @@ The `@jsii/runtime` spawns two node processes: a wrapper process manages IPC wit
 7. **MUST NOT** assume thread safety in runtime libraries — they are single-threaded by design
 8. **MUST NOT** modify `@jsii/runtime` bundled code directly — it is webpack-bundled; edit the source and rebuild
 9. **MUST NOT** break the `$jsii.*` serialization wire format without coordinating changes across all host runtimes simultaneously
-10. **MUST NOT** add circular dependencies between submodules — Lerna rejects cycles (`rejectCycles: true`)
+10. **MUST NOT** add circular dependencies between submodules — Nx rejects dependency cycles between `build` tasks
 
 ## Key References
 
@@ -281,6 +274,7 @@ The `@jsii/runtime` spawns two node processes: a wrapper process manages IPC wit
 | Python import/lazy-loading verification checklist | `docs/target-python/import-verification.md` |
 | jsii compiler repository | https://github.com/aws/jsii-compiler |
 | jsii-rosetta repository | https://github.com/aws/jsii-rosetta |
+| jsii-assembly-tools repository | https://github.com/aws/jsii-assembly-tools |
 | jsii-superchain repository | https://github.com/aws/jsii-superchain |
 | Published documentation | https://aws.github.io/jsii/ |
 | Contributing guide | `CONTRIBUTING.md` |

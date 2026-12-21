@@ -36,9 +36,9 @@
 [Maintenance]: ../support/compiler-and-rosetta-maintenance.md
 [jsii]: https://github.com/aws/jsii-compiler#readme
 [jsii-pacmak]: https://github.com/aws/jsii/tree/main/packages/jsii-pacmak
-[jsii-reflect]: https://github.com/aws/jsii/tree/main/packages/jsii-reflect
-[jsii-config]: https://github.com/aws/jsii/tree/main/packages/jsii-config
-[jsii-diff]: https://github.com/aws/jsii/tree/main/packages/jsii-diff
+[jsii-reflect]: https://github.com/aws/jsii-assembly-tools/tree/main/packages/jsii-reflect
+[jsii-config]: https://github.com/aws/jsii-assembly-tools/tree/main/packages/jsii-config
+[jsii-diff]: https://github.com/aws/jsii-assembly-tools/tree/main/packages/jsii-diff
 [jsii-rosetta]: https://github.com/aws/jsii-rosetta#readme
 [jsii-srcmak]: https://github.com/cdklabs/jsii-srcmak
 [jsii-docgen]: https://github.com/cdklabs/jsii-docgen

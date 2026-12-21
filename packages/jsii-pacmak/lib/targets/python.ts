@@ -51,6 +51,14 @@ const requirementsFile = path.resolve(
 const DOCSTRING_QUOTES = "'''";
 const RAW_DOCSTRING_QUOTES = `r${DOCSTRING_QUOTES}`;
 
+/**
+ * Python ends a docstring at the first `'''`, so escape any in the text. The docstring is not a
+ * raw string, so `\'` reads back as `'`.
+ */
+function escapeDocstringQuotes(text: string): string {
+  return text.replace(/'''/g, "''\\'");
+}
+
 export default class Python extends Target {
   protected readonly generator: PythonGenerator;
 
@@ -983,6 +991,11 @@ interface BasePropertyOpts {
   immutable?: boolean;
   isStatic?: boolean;
   parent: spec.NamedTypeReference;
+  /**
+   * The property is an optional property of an implemented interface that the class does not declare. Its getter
+   * returns `None` and its setter raises, like the default implementation the Java target generates for it.
+   */
+  unimplementedOptional?: boolean;
 }
 
 interface BasePropertyEmitOpts {
@@ -1002,6 +1015,7 @@ abstract class BaseProperty implements PythonBase {
 
   private readonly immutable: boolean;
   private readonly parent: spec.NamedTypeReference;
+  private readonly unimplementedOptional: boolean;
 
   public constructor(
     private readonly generator: PythonGenerator,
@@ -1012,12 +1026,18 @@ abstract class BaseProperty implements PythonBase {
     private readonly pythonParent: PythonType,
     opts: BasePropertyOpts,
   ) {
-    const { abstract = false, immutable = false, isStatic = false } = opts;
+    const {
+      abstract = false,
+      immutable = false,
+      isStatic = false,
+      unimplementedOptional = false,
+    } = opts;
 
     this.abstract = abstract;
     this.immutable = immutable;
     this.isStatic = isStatic;
     this.parent = opts.parent;
+    this.unimplementedOptional = unimplementedOptional;
   }
 
   public get apiLocation(): ApiLocation {
@@ -1061,7 +1081,10 @@ abstract class BaseProperty implements PythonBase {
       documentableItem: `prop-${this.pythonName}`,
     });
     // NOTE: No parameters to validate here, this is a getter...
-    if (
+    if (this.unimplementedOptional) {
+      // The class does not declare this optional property of an interface it implements.
+      code.line('return None');
+    } else if (
       (this.shouldEmitBody || forceEmitBody) &&
       (!renderAbstract || !this.abstract)
     ) {
@@ -1095,7 +1118,11 @@ abstract class BaseProperty implements PythonBase {
         [this.implicitParameter, `value: ${pythonType}`],
         'None',
       );
-      if (
+      if (this.unimplementedOptional) {
+        code.line(
+          `raise NotImplementedError("'${this.pythonParent.fqn ?? this.pythonParent.pythonName}#${this.pythonName}' is not implemented")`,
+        );
+      } else if (
         (this.shouldEmitBody || forceEmitBody) &&
         (!renderAbstract || !this.abstract)
       ) {
@@ -2114,9 +2141,26 @@ class PythonModule implements PythonType {
    * Emit the README as module docstring if this is the entry point module (it loads the assembly)
    */
   private emitModuleDocumentation(code: CodeMaker) {
-    if (this.moduleDocumentation) {
-      code.line(RAW_DOCSTRING_QUOTES); // raw string so that python does not attempt to interpret invalid escapes that are valid in markdown
-      code.line(this.moduleDocumentation);
+    const doc = this.moduleDocumentation;
+    if (!doc) {
+      return;
+    }
+
+    // A raw string so that python does not attempt to interpret invalid escapes that are valid in
+    // markdown. A raw string cannot escape the quotes that end it, so use the other kind of quotes
+    // when the README contains '''.
+    if (!doc.includes(DOCSTRING_QUOTES)) {
+      code.line(RAW_DOCSTRING_QUOTES);
+      code.line(doc);
+      code.line(DOCSTRING_QUOTES);
+    } else if (!doc.includes('"""')) {
+      code.line('r"""');
+      code.line(doc);
+      code.line('"""');
+    } else {
+      // Both kinds of quotes: fall back to a regular string with the backslashes and quotes escaped
+      code.line(DOCSTRING_QUOTES);
+      code.line(doc.replace(/\\/g, '\\\\').replace(/'''/g, "''\\'"));
       code.line(DOCSTRING_QUOTES);
     }
   }
@@ -2546,7 +2590,8 @@ class Package {
     code.line('import setuptools');
     code.line();
     code.line('kwargs = json.loads(');
-    code.line('    """');
+    // A raw string, so that Python leaves the escapes in the JSON alone
+    code.line('    r"""');
     code.line(JSON.stringify(setupKwargs, null, 4));
     code.line('"""');
     code.line(')');
@@ -2752,7 +2797,7 @@ class PythonGenerator extends Generator {
     }
     docs ??= {};
 
-    const lines = new Array<string>();
+    let lines = new Array<string>();
 
     if (docs.summary) {
       lines.push(md2rst(renderSummary(docs)));
@@ -2840,7 +2885,10 @@ class PythonGenerator extends Generator {
       const exampleText = this.convertExample(docs.example, apiLocation);
 
       for (const line of exampleText.split('\n')) {
-        lines.push(`    ${line}`);
+        // The docstring is not a raw string, so backslashes must be escaped or
+        // Python would interpret them (e.g. "\n" would become a line break).
+        // This is the same escaping that `md2rst` applies to regular text.
+        lines.push(`    ${line.replace(/\\/g, '\\\\')}`);
       }
       brk();
     }
@@ -2852,6 +2900,8 @@ class PythonGenerator extends Generator {
     if (lines.length === 0) {
       return;
     }
+
+    lines = lines.map(escapeDocstringQuotes);
 
     if (lines.length === 1) {
       code.line(`${DOCSTRING_QUOTES}${lines[0]}${DOCSTRING_QUOTES}`);
@@ -3026,7 +3076,61 @@ class PythonGenerator extends Generator {
       );
     }
 
+    // Type checkers such as mypy treat interfaces as protocols, so a class must have every property of the interfaces
+    // it implements, including the optional ones it does not declare (https://github.com/aws/jsii/issues/3555).
+    for (const prop of this.unimplementedOptionalProperties(cls)) {
+      klass.addMember(
+        new Property(
+          this,
+          toPythonPropertyName(prop.name, prop.const, prop.protected),
+          prop.name,
+          prop.spec,
+          prop.spec.docs,
+          klass,
+          {
+            immutable: prop.immutable,
+            parent: cls,
+            unimplementedOptional: true,
+          },
+        ),
+      );
+    }
+
     this.addPythonType(klass);
+  }
+
+  /**
+   * The optional properties of the interfaces a class implements that neither the class nor its base classes
+   * declare. Interfaces that a base class already implements are left out: the base class has those properties.
+   */
+  private unimplementedOptionalProperties(
+    cls: spec.ClassType,
+  ): reflect.Property[] {
+    const type = this.reflectAssembly.system.findClass(cls.fqn);
+    const declared = new Set(Object.keys(type.getProperties(true)));
+    const coveredByBase = new Set(
+      (type.base?.getInterfaces(true) ?? []).map((iface) => iface.fqn),
+    );
+
+    const result = new Map<string, reflect.Property>();
+    for (const iface of type.getInterfaces(true)) {
+      if (iface.datatype || coveredByBase.has(iface.fqn)) {
+        continue;
+      }
+      for (const prop of iface.ownProperties) {
+        if (
+          prop.spec.optional &&
+          !prop.static &&
+          !declared.has(prop.name) &&
+          !result.has(prop.name)
+        ) {
+          result.set(prop.name, prop);
+        }
+      }
+    }
+    return Array.from(result.values()).sort((l, r) =>
+      l.name.localeCompare(r.name),
+    );
   }
 
   protected onStaticMethod(cls: spec.ClassType, method: spec.Method) {

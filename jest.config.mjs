@@ -25,8 +25,8 @@ const config = {
     },
   },
   errorOnDeprecated: true,
-  // When in Continuous Integration, use only 1 worker (assuming "frugal" runner type)
-  maxWorkers: env.CI === 'true' ? 1 : defaults.maxWorkers,
+  // Leave one core for the test processes that tests spawn (compilers, type checkers, the jsii kernel)
+  maxWorkers: Math.max(cpus().length - 1, 1),
   testEnvironment: 'node',
   testMatch: ['**/?(*.)+(spec|test).js'],
   testRunner: 'jest-circus/runner',

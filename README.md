@@ -24,12 +24,11 @@ The jsii toolchain is spread out on multiple repositories:
 - [aws/jsii-compiler](https://github.com/aws/jsii-compiler) is where the `jsii` compiler is maintained
 - [aws/jsii-rosetta](https://github.com/aws/jsii-rosetta) is where the `jsii-rosetta` sample code transliteration tool
   is maintained
+- [aws/jsii-assembly-tools](https://github.com/aws/jsii-assembly-tools) is where the libraries and tools for working
+  with _`.jsii` assemblies_ are maintained, including `@jsii/spec`, `jsii-reflect`, `jsii-diff` and `jsii-config`
 - [aws/jsii](https://github.com/aws/jsii) is where the rest of the toolchain is maintained, including:
   - The jsii runtime libraries for the supported jsii target languages
-  - `@jsii/spec`, the package that defines the _`.jsii` assembly_ specification
   - `jsii-pacmak`, the bindings generator for jsii packages
-  - `jsii-reflect`, a higher-level way to process _`.jsii` assemblies_
-  - `jsii-config`, an interactive tool to help configure your jsii package
 
 ## :book: Blog Posts
 

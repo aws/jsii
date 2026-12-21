@@ -258,7 +258,7 @@ import json
 import setuptools
 
 kwargs = json.loads(
-    """
+    r"""
 {
     "name": "scope.jsii-calc-base",
     "version": "0.0.0",
@@ -844,7 +844,7 @@ import json
 import setuptools
 
 kwargs = json.loads(
-    """
+    r"""
 {
     "name": "scope.jsii-calc-base-of-base",
     "version": "2.1.1",
@@ -1386,7 +1386,7 @@ import json
 import setuptools
 
 kwargs = json.loads(
-    """
+    r"""
 {
     "name": "scope.jsii-calc-lib",
     "version": "0.0.0",
@@ -3208,7 +3208,7 @@ import json
 import setuptools
 
 kwargs = json.loads(
-    """
+    r"""
 {
     "name": "jsii-calc",
     "version": "3.20.120",
@@ -3651,13 +3651,13 @@ class AllTypes(metaclass=jsii.JSIIMeta, jsii_type="jsii-calc.AllTypes"):
     @jsii.member(jsii_name="unionMapProperty")
     def union_map_property(
         self,
-    ) -> typing.Mapping[builtins.str, typing.Union[builtins.str, jsii.Number, "_scope_jsii_calc_lib_c61f082f.Number"]]:
-        return typing.cast(typing.Mapping[builtins.str, typing.Union[builtins.str, jsii.Number, "_scope_jsii_calc_lib_c61f082f.Number"]], jsii.get(self, "unionMapProperty"))
+    ) -> typing.Mapping[builtins.str, typing.Union[jsii.Number, builtins.str, "_scope_jsii_calc_lib_c61f082f.Number"]]:
+        return typing.cast(typing.Mapping[builtins.str, typing.Union[jsii.Number, builtins.str, "_scope_jsii_calc_lib_c61f082f.Number"]], jsii.get(self, "unionMapProperty"))
 
     @union_map_property.setter
     def union_map_property(
         self,
-        value: typing.Mapping[builtins.str, typing.Union[builtins.str, jsii.Number, "_scope_jsii_calc_lib_c61f082f.Number"]],
+        value: typing.Mapping[builtins.str, typing.Union[jsii.Number, builtins.str, "_scope_jsii_calc_lib_c61f082f.Number"]],
     ) -> None:
         jsii.set(self, "unionMapProperty", value)
 
@@ -3665,13 +3665,13 @@ class AllTypes(metaclass=jsii.JSIIMeta, jsii_type="jsii-calc.AllTypes"):
     @jsii.member(jsii_name="unionProperty")
     def union_property(
         self,
-    ) -> typing.Union[builtins.str, jsii.Number, "_scope_jsii_calc_lib_c61f082f.Number", "Multiply"]:
-        return typing.cast(typing.Union[builtins.str, jsii.Number, "_scope_jsii_calc_lib_c61f082f.Number", "Multiply"], jsii.get(self, "unionProperty"))
+    ) -> typing.Union[jsii.Number, builtins.str, "_scope_jsii_calc_lib_c61f082f.Number", "Multiply"]:
+        return typing.cast(typing.Union[jsii.Number, builtins.str, "_scope_jsii_calc_lib_c61f082f.Number", "Multiply"], jsii.get(self, "unionProperty"))
 
     @union_property.setter
     def union_property(
         self,
-        value: typing.Union[builtins.str, jsii.Number, "_scope_jsii_calc_lib_c61f082f.Number", "Multiply"],
+        value: typing.Union[jsii.Number, builtins.str, "_scope_jsii_calc_lib_c61f082f.Number", "Multiply"],
     ) -> None:
         jsii.set(self, "unionProperty", value)
 
@@ -4400,7 +4400,7 @@ class ClassWithDateUnions(
 
     def __init__(
         self,
-        union_property: typing.Union[builtins.str, datetime.datetime],
+        union_property: typing.Union[datetime.datetime, builtins.str],
     ) -> None:
         '''
         :param union_property: -
@@ -4411,7 +4411,7 @@ class ClassWithDateUnions(
     @builtins.classmethod
     def static_method_with_date_union_param(
         cls,
-        param: typing.Union[builtins.str, datetime.datetime],
+        param: typing.Union[datetime.datetime, builtins.str],
     ) -> builtins.str:
         '''
         :param param: -
@@ -4421,8 +4421,8 @@ class ClassWithDateUnions(
     @jsii.member(jsii_name="methodWithCollectionsOfDateUnionsParams")
     def method_with_collections_of_date_unions_params(
         self,
-        list: typing.Sequence[typing.Union[builtins.str, datetime.datetime]],
-        map: typing.Mapping[builtins.str, typing.Union[builtins.str, datetime.datetime]],
+        list: typing.Sequence[typing.Union[datetime.datetime, builtins.str]],
+        map: typing.Mapping[builtins.str, typing.Union[datetime.datetime, builtins.str]],
     ) -> jsii.Number:
         '''
         :param list: -
@@ -4433,7 +4433,7 @@ class ClassWithDateUnions(
     @jsii.member(jsii_name="methodWithDateUnionParam")
     def method_with_date_union_param(
         self,
-        param: typing.Union[builtins.str, datetime.datetime],
+        param: typing.Union[datetime.datetime, builtins.str],
     ) -> builtins.str:
         '''
         :param param: -
@@ -4442,13 +4442,13 @@ class ClassWithDateUnions(
 
     @builtins.property
     @jsii.member(jsii_name="unionProperty")
-    def union_property(self) -> typing.Union[builtins.str, datetime.datetime]:
-        return typing.cast(typing.Union[builtins.str, datetime.datetime], jsii.get(self, "unionProperty"))
+    def union_property(self) -> typing.Union[datetime.datetime, builtins.str]:
+        return typing.cast(typing.Union[datetime.datetime, builtins.str], jsii.get(self, "unionProperty"))
 
     @union_property.setter
     def union_property(
         self,
-        value: typing.Union[builtins.str, datetime.datetime],
+        value: typing.Union[datetime.datetime, builtins.str],
     ) -> None:
         jsii.set(self, "unionProperty", value)
 
@@ -4517,7 +4517,7 @@ class ClassWithNestedUnion(
 ):
     def __init__(
         self,
-        union_property: typing.Sequence[typing.Union[typing.Mapping[builtins.str, typing.Union[typing.Union["StructA", typing.Dict[builtins.str, typing.Any]], typing.Union["StructB", typing.Dict[builtins.str, typing.Any]]]], typing.Sequence[typing.Union[typing.Union["StructA", typing.Dict[builtins.str, typing.Any]], typing.Union["StructB", typing.Dict[builtins.str, typing.Any]]]]]],
+        union_property: typing.Sequence[typing.Union[typing.Sequence[typing.Union[typing.Union["StructA", typing.Dict[builtins.str, typing.Any]], typing.Union["StructB", typing.Dict[builtins.str, typing.Any]]]], typing.Mapping[builtins.str, typing.Union[typing.Union["StructA", typing.Dict[builtins.str, typing.Any]], typing.Union["StructB", typing.Dict[builtins.str, typing.Any]]]]]],
     ) -> None:
         '''
         :param union_property: -
@@ -4528,13 +4528,13 @@ class ClassWithNestedUnion(
     @jsii.member(jsii_name="unionProperty")
     def union_property(
         self,
-    ) -> typing.List[typing.Union[typing.Mapping[builtins.str, typing.Union["StructA", "StructB"]], typing.List[typing.Union["StructA", "StructB"]]]]:
-        return typing.cast(typing.List[typing.Union[typing.Mapping[builtins.str, typing.Union["StructA", "StructB"]], typing.List[typing.Union["StructA", "StructB"]]]], jsii.get(self, "unionProperty"))
+    ) -> typing.List[typing.Union[typing.List[typing.Union["StructA", "StructB"]], typing.Mapping[builtins.str, typing.Union["StructA", "StructB"]]]]:
+        return typing.cast(typing.List[typing.Union[typing.List[typing.Union["StructA", "StructB"]], typing.Mapping[builtins.str, typing.Union["StructA", "StructB"]]]], jsii.get(self, "unionProperty"))
 
     @union_property.setter
     def union_property(
         self,
-        value: typing.List[typing.Union[typing.Mapping[builtins.str, typing.Union["StructA", "StructB"]], typing.List[typing.Union["StructA", "StructB"]]]],
+        value: typing.List[typing.Union[typing.List[typing.Union["StructA", "StructB"]], typing.Mapping[builtins.str, typing.Union["StructA", "StructB"]]]],
     ) -> None:
         jsii.set(self, "unionProperty", value)
 
@@ -5619,7 +5619,7 @@ class DocumentedClass(metaclass=jsii.JSIIMeta, jsii_type="jsii-calc.DocumentedCl
 
         x = 12 + 44
         s1 = "string"
-        s2 = "string \\nwith new newlines" # see https://github.com/aws/jsii/issues/2569
+        s2 = "string \\\\nwith new newlines" # see https://github.com/aws/jsii/issues/2569
         s3 = """string
                     with
                     new lines"""
@@ -11319,8 +11319,8 @@ class UnionProperties:
     def __init__(
         self,
         *,
-        bar: typing.Union[builtins.str, jsii.Number, "AllTypes"],
-        foo: typing.Optional[typing.Union[builtins.str, jsii.Number]] = None,
+        bar: typing.Union[jsii.Number, builtins.str, "AllTypes"],
+        foo: typing.Optional[typing.Union[jsii.Number, builtins.str]] = None,
     ) -> None:
         '''
         :param bar: 
@@ -11333,15 +11333,15 @@ class UnionProperties:
             self._values["foo"] = foo
 
     @builtins.property
-    def bar(self) -> typing.Union[builtins.str, jsii.Number, "AllTypes"]:
+    def bar(self) -> typing.Union[jsii.Number, builtins.str, "AllTypes"]:
         result = self._values.get("bar")
         assert result is not None, "Required property 'bar' is missing"
-        return typing.cast(typing.Union[builtins.str, jsii.Number, "AllTypes"], result)
+        return typing.cast(typing.Union[jsii.Number, builtins.str, "AllTypes"], result)
 
     @builtins.property
-    def foo(self) -> typing.Optional[typing.Union[builtins.str, jsii.Number]]:
+    def foo(self) -> typing.Optional[typing.Union[jsii.Number, builtins.str]]:
         result = self._values.get("foo")
-        return typing.cast(typing.Optional[typing.Union[builtins.str, jsii.Number]], result)
+        return typing.cast(typing.Optional[typing.Union[jsii.Number, builtins.str]], result)
 
     def __eq__(self, rhs: typing.Any) -> builtins.bool:
         return isinstance(rhs, self.__class__) and rhs._values == self._values
@@ -16950,7 +16950,7 @@ exports[`Generated code for "jsii-calc": <runtime-type-check-diff>/python/src/js
      @union_map_property.setter
      def union_map_property(
          self,
-         value: typing.Mapping[builtins.str, typing.Union[builtins.str, jsii.Number, "_scope_jsii_calc_lib_c61f082f.Number"]],
+         value: typing.Mapping[builtins.str, typing.Union[jsii.Number, builtins.str, "_scope_jsii_calc_lib_c61f082f.Number"]],
      ) -> None:
 +        if __debug__:
 +            type_hints = cached_type_hints(_typecheckingstub__62ebee42e1871545bc2e82cfb9c7fe43b5a607c8f662caff89dda0f0ed99a3df)
@@ -16964,7 +16964,7 @@ exports[`Generated code for "jsii-calc": <runtime-type-check-diff>/python/src/js
      @union_property.setter
      def union_property(
          self,
-         value: typing.Union[builtins.str, jsii.Number, "_scope_jsii_calc_lib_c61f082f.Number", "Multiply"],
+         value: typing.Union[jsii.Number, builtins.str, "_scope_jsii_calc_lib_c61f082f.Number", "Multiply"],
      ) -> None:
 +        if __debug__:
 +            type_hints = cached_type_hints(_typecheckingstub__c9be2756a18e8a40eb03cf55231201574f76abf02996a73d0d75fefd1393473d)
@@ -17385,7 +17385,7 @@ exports[`Generated code for "jsii-calc": <runtime-type-check-diff>/python/src/js
  
          jsii.create(self.__class__, self, [array, record, obj, props])
 @@ -1081,10 +1240,13 @@
-         union_property: typing.Union[builtins.str, datetime.datetime],
+         union_property: typing.Union[datetime.datetime, builtins.str],
      ) -> None:
          '''
          :param union_property: -
@@ -17399,7 +17399,7 @@ exports[`Generated code for "jsii-calc": <runtime-type-check-diff>/python/src/js
      @builtins.classmethod
      def static_method_with_date_union_param(
 @@ -1092,10 +1254,13 @@
-         param: typing.Union[builtins.str, datetime.datetime],
+         param: typing.Union[datetime.datetime, builtins.str],
      ) -> builtins.str:
          '''
          :param param: -
@@ -17427,7 +17427,7 @@ exports[`Generated code for "jsii-calc": <runtime-type-check-diff>/python/src/js
      @jsii.member(jsii_name="methodWithDateUnionParam")
      def method_with_date_union_param(
          self,
-         param: typing.Union[builtins.str, datetime.datetime],
+         param: typing.Union[datetime.datetime, builtins.str],
      ) -> builtins.str:
          '''
          :param param: -
@@ -17439,12 +17439,12 @@ exports[`Generated code for "jsii-calc": <runtime-type-check-diff>/python/src/js
  
      @builtins.property
      @jsii.member(jsii_name="unionProperty")
-     def union_property(self) -> typing.Union[builtins.str, datetime.datetime]:
+     def union_property(self) -> typing.Union[datetime.datetime, builtins.str]:
 @@ -1126,10 +1298,13 @@
      @union_property.setter
      def union_property(
          self,
-         value: typing.Union[builtins.str, datetime.datetime],
+         value: typing.Union[datetime.datetime, builtins.str],
      ) -> None:
 +        if __debug__:
 +            type_hints = cached_type_hints(_typecheckingstub__d33063365918a55d39f3c29dbbd0f23c605dad9cc4ca810f93023d245f752585)
@@ -17493,7 +17493,7 @@ exports[`Generated code for "jsii-calc": <runtime-type-check-diff>/python/src/js
  class ClassWithNestedUnion(
      metaclass=jsii.JSIIMeta,
 @@ -1198,10 +1382,13 @@
-         union_property: typing.Sequence[typing.Union[typing.Mapping[builtins.str, typing.Union[typing.Union["StructA", typing.Dict[builtins.str, typing.Any]], typing.Union["StructB", typing.Dict[builtins.str, typing.Any]]]], typing.Sequence[typing.Union[typing.Union["StructA", typing.Dict[builtins.str, typing.Any]], typing.Union["StructB", typing.Dict[builtins.str, typing.Any]]]]]],
+         union_property: typing.Sequence[typing.Union[typing.Sequence[typing.Union[typing.Union["StructA", typing.Dict[builtins.str, typing.Any]], typing.Union["StructB", typing.Dict[builtins.str, typing.Any]]]], typing.Mapping[builtins.str, typing.Union[typing.Union["StructA", typing.Dict[builtins.str, typing.Any]], typing.Union["StructB", typing.Dict[builtins.str, typing.Any]]]]]],
      ) -> None:
          '''
          :param union_property: -
@@ -17510,7 +17510,7 @@ exports[`Generated code for "jsii-calc": <runtime-type-check-diff>/python/src/js
      @union_property.setter
      def union_property(
          self,
-         value: typing.List[typing.Union[typing.Mapping[builtins.str, typing.Union["StructA", "StructB"]], typing.List[typing.Union["StructA", "StructB"]]]],
+         value: typing.List[typing.Union[typing.List[typing.Union["StructA", "StructB"]], typing.Mapping[builtins.str, typing.Union["StructA", "StructB"]]]],
      ) -> None:
 +        if __debug__:
 +            type_hints = cached_type_hints(_typecheckingstub__a8a15eb37393d5188c71779e29278367f7b3600c6dd48bdbcd502cdf510c3c15)
@@ -20187,13 +20187,13 @@ exports[`Generated code for "jsii-calc": <runtime-type-check-diff>/python/src/js
 +    pass
 +
 +def _typecheckingstub__62ebee42e1871545bc2e82cfb9c7fe43b5a607c8f662caff89dda0f0ed99a3df(
-+    value: typing.Mapping[builtins.str, typing.Union[builtins.str, jsii.Number, _scope_jsii_calc_lib_c61f082f.Number]],
++    value: typing.Mapping[builtins.str, typing.Union[jsii.Number, builtins.str, _scope_jsii_calc_lib_c61f082f.Number]],
 +) -> None:
 +    """Type checking stubs"""
 +    pass
 +
 +def _typecheckingstub__c9be2756a18e8a40eb03cf55231201574f76abf02996a73d0d75fefd1393473d(
-+    value: typing.Union[builtins.str, jsii.Number, _scope_jsii_calc_lib_c61f082f.Number, Multiply],
++    value: typing.Union[jsii.Number, builtins.str, _scope_jsii_calc_lib_c61f082f.Number, Multiply],
 +) -> None:
 +    """Type checking stubs"""
 +    pass
@@ -20399,32 +20399,32 @@ exports[`Generated code for "jsii-calc": <runtime-type-check-diff>/python/src/js
 +    pass
 +
 +def _typecheckingstub__583239a9686a9af0d99f093845d2405dffbce010f0b26faa7d61538c8c892ca6(
-+    union_property: typing.Union[builtins.str, datetime.datetime],
++    union_property: typing.Union[datetime.datetime, builtins.str],
 +) -> None:
 +    """Type checking stubs"""
 +    pass
 +
 +def _typecheckingstub__860b9d1dd062f2469472c11f6b3ef42977a9a6be99f03ea56608ba5ccc843709(
-+    param: typing.Union[builtins.str, datetime.datetime],
++    param: typing.Union[datetime.datetime, builtins.str],
 +) -> None:
 +    """Type checking stubs"""
 +    pass
 +
 +def _typecheckingstub__083130ab5a133e8d2b61b6b07257f4d605e6cbc3c53f846988ba9d81e1fac050(
-+    list: typing.Sequence[typing.Union[builtins.str, datetime.datetime]],
-+    map: typing.Mapping[builtins.str, typing.Union[builtins.str, datetime.datetime]],
++    list: typing.Sequence[typing.Union[datetime.datetime, builtins.str]],
++    map: typing.Mapping[builtins.str, typing.Union[datetime.datetime, builtins.str]],
 +) -> None:
 +    """Type checking stubs"""
 +    pass
 +
 +def _typecheckingstub__b3a5f32617c3780a560c78b10bbb9b69012f2db851335576b7507e3e2c1ab132(
-+    param: typing.Union[builtins.str, datetime.datetime],
++    param: typing.Union[datetime.datetime, builtins.str],
 +) -> None:
 +    """Type checking stubs"""
 +    pass
 +
 +def _typecheckingstub__d33063365918a55d39f3c29dbbd0f23c605dad9cc4ca810f93023d245f752585(
-+    value: typing.Union[builtins.str, datetime.datetime],
++    value: typing.Union[datetime.datetime, builtins.str],
 +) -> None:
 +    """Type checking stubs"""
 +    pass
@@ -20448,13 +20448,13 @@ exports[`Generated code for "jsii-calc": <runtime-type-check-diff>/python/src/js
 +    pass
 +
 +def _typecheckingstub__0b8f0f729686dad01c8555a3b1bc47509e495bd18f1560ef045b558884b2a1fb(
-+    union_property: typing.Sequence[typing.Union[typing.Mapping[builtins.str, typing.Union[typing.Union[StructA, typing.Dict[builtins.str, typing.Any]], typing.Union[StructB, typing.Dict[builtins.str, typing.Any]]]], typing.Sequence[typing.Union[typing.Union[StructA, typing.Dict[builtins.str, typing.Any]], typing.Union[StructB, typing.Dict[builtins.str, typing.Any]]]]]],
++    union_property: typing.Sequence[typing.Union[typing.Sequence[typing.Union[typing.Union[StructA, typing.Dict[builtins.str, typing.Any]], typing.Union[StructB, typing.Dict[builtins.str, typing.Any]]]], typing.Mapping[builtins.str, typing.Union[typing.Union[StructA, typing.Dict[builtins.str, typing.Any]], typing.Union[StructB, typing.Dict[builtins.str, typing.Any]]]]]],
 +) -> None:
 +    """Type checking stubs"""
 +    pass
 +
 +def _typecheckingstub__a8a15eb37393d5188c71779e29278367f7b3600c6dd48bdbcd502cdf510c3c15(
-+    value: typing.List[typing.Union[typing.Mapping[builtins.str, typing.Union[StructA, StructB]], typing.List[typing.Union[StructA, StructB]]]],
++    value: typing.List[typing.Union[typing.List[typing.Union[StructA, StructB]], typing.Mapping[builtins.str, typing.Union[StructA, StructB]]]],
 +) -> None:
 +    """Type checking stubs"""
 +    pass
@@ -21475,8 +21475,8 @@ exports[`Generated code for "jsii-calc": <runtime-type-check-diff>/python/src/js
 +
 +def _typecheckingstub__223de5294ccc50da976adb8794cb8556981e31d63a2c8b249f7dfbd9e2d99eac(
 +    *,
-+    bar: typing.Union[builtins.str, jsii.Number, AllTypes],
-+    foo: typing.Optional[typing.Union[builtins.str, jsii.Number]] = None,
++    bar: typing.Union[jsii.Number, builtins.str, AllTypes],
++    foo: typing.Optional[typing.Union[jsii.Number, builtins.str]] = None,
 +) -> None:
 +    """Type checking stubs"""
 +    pass

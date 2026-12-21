@@ -11,10 +11,11 @@ mkdir -p ${distdir}
 
 # run "npm run package" in all modules (which support it)
 # this should emit a publishable to the "dist" directory of each module
-lerna run package --stream
+nx run-many -t package
 
 # collect all "dist" directories into "pack"
-for dist in $(lerna exec --ignore=jsii-calc --ignore=@scope/\* "[ -d ./dist ] && echo \${PWD}/dist || true"); do
+for dist in $(yarn workspaces foreach --all --exclude . --exclude '@fixtures/*' --exclude jsii-calc --exclude '@scope/*' \
+                exec '[ -d ./dist ] && echo "$(pwd)/dist" || true' | grep '/dist$'); do
   echo "collecting ${dist}..."
   rsync -av ${dist}/ ${distdir}/
 done
@@ -22,7 +23,7 @@ done
 # create a build.json file with build metadata
 # commit is obtained from CODEBUILD_RESOLVED_SOURCE_VERSION.
 # if not defined (i.e. local build or CodePipeline build), use the HEAD commit hash
-version="$(node -e "console.log(require('./lerna.json').version)")"
+version="$(node -p "require('./scripts/get-version')")"
 commit="${CODEBUILD_RESOLVED_SOURCE_VERSION:-"$(git rev-parse --verify HEAD)"}"
 
 cat > ${distdir}/build.json <<HERE
