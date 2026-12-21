@@ -72,14 +72,26 @@ export abstract class GoType<T extends Type = Type> {
     code: CodeMaker,
     bases: ReadonlyArray<GoClass | GoInterface>,
   ): void {
+    this.emitProxyMakerFunctionForFields(
+      code,
+      bases.map((base) => this.pkg.resolveEmbeddedType(base).fieldName),
+    );
+  }
+
+  /**
+   * Emits the proxy maker for a proxy struct that embeds the given fields.
+   */
+  protected emitProxyMakerFunctionForFields(
+    code: CodeMaker,
+    fieldNames: readonly string[],
+  ): void {
     code.open('func() interface{} {');
-    if (bases.length > 0) {
+    if (fieldNames.length > 0) {
       const instanceVar = this.proxyName[0];
       code.line(`${instanceVar} := ${this.proxyName}{}`);
-      for (const base of bases) {
-        const baseEmbed = this.pkg.resolveEmbeddedType(base);
+      for (const fieldName of fieldNames) {
         code.line(
-          `${JSII_RT_ALIAS}.InitJsiiProxy(&${instanceVar}.${baseEmbed.fieldName})`,
+          `${JSII_RT_ALIAS}.InitJsiiProxy(&${instanceVar}.${fieldName})`,
         );
       }
       code.line(`return &${instanceVar}`);

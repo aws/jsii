@@ -9531,19 +9531,8 @@ type DerivedMetric interface {
 
 // The jsii proxy struct for DerivedMetric
 type jsiiProxy_DerivedMetric struct {
-	jsiiProxy_Metric
+	Metric
 }
-
-func (j *jsiiProxy_DerivedMetric) Name() *string {
-	var returns *string
-	_jsii_.Get(
-		j,
-		"name",
-		&returns,
-	)
-	return returns
-}
-
 
 func NewDerivedMetric() DerivedMetric {
 	_init_.Initialize()
@@ -9868,7 +9857,7 @@ func init() {
 		},
 		func() interface{} {
 			j := jsiiProxy_DerivedMetric{}
-			_jsii_.InitJsiiProxy(&j.jsiiProxy_Metric)
+			_jsii_.InitJsiiProxy(&j.Metric)
 			return &j
 		},
 	)
