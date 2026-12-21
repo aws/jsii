@@ -1,5 +1,5 @@
 black~=26.10
-mypy==2.4.1
+mypy==2.5.0
 pip~=26.3
 pytest~=9.2
 pytest-mypy~=1.1
