@@ -1,2 +1,2 @@
-mypy==2.4.1
+mypy==2.5.0
 pip==26.3.1 # required to use --config-settings
