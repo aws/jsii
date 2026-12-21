@@ -5315,7 +5315,7 @@ public class AllTypes extends software.amazon.jsii.JsiiObject {
     }
 
     /**
-     * Returns union: Map<String, either {@link java.lang.String} or {@link java.lang.Number} or {@link software.amazon.jsii.tests.calculator.lib.Number}>
+     * Returns union: Map<String, either {@link java.lang.Number} or {@link java.lang.String} or {@link software.amazon.jsii.tests.calculator.lib.Number}>
      */
     @software.amazon.jsii.Stability(software.amazon.jsii.Stability.Level.Stable)
     public @org.jetbrains.annotations.NotNull java.util.Map<java.lang.String, java.lang.Object> getUnionMapProperty() {
@@ -5330,7 +5330,7 @@ public class AllTypes extends software.amazon.jsii.JsiiObject {
     }
 
     /**
-     * Returns union: either {@link java.lang.String} or {@link java.lang.Number} or {@link software.amazon.jsii.tests.calculator.lib.Number} or {@link software.amazon.jsii.tests.calculator.Multiply}
+     * Returns union: either {@link java.lang.Number} or {@link java.lang.String} or {@link software.amazon.jsii.tests.calculator.lib.Number} or {@link software.amazon.jsii.tests.calculator.Multiply}
      */
     @software.amazon.jsii.Stability(software.amazon.jsii.Stability.Level.Stable)
     public @org.jetbrains.annotations.NotNull java.lang.Object getUnionProperty() {
@@ -5340,14 +5340,14 @@ public class AllTypes extends software.amazon.jsii.JsiiObject {
     /**
      */
     @software.amazon.jsii.Stability(software.amazon.jsii.Stability.Level.Stable)
-    public void setUnionProperty(final @org.jetbrains.annotations.NotNull java.lang.String value) {
+    public void setUnionProperty(final @org.jetbrains.annotations.NotNull java.lang.Number value) {
         software.amazon.jsii.Kernel.set(this, "unionProperty", java.util.Objects.requireNonNull(value, "unionProperty is required"));
     }
 
     /**
      */
     @software.amazon.jsii.Stability(software.amazon.jsii.Stability.Level.Stable)
-    public void setUnionProperty(final @org.jetbrains.annotations.NotNull java.lang.Number value) {
+    public void setUnionProperty(final @org.jetbrains.annotations.NotNull java.lang.String value) {
         software.amazon.jsii.Kernel.set(this, "unionProperty", java.util.Objects.requireNonNull(value, "unionProperty is required"));
     }
 
@@ -7294,7 +7294,7 @@ public class ClassWithDateUnions extends software.amazon.jsii.JsiiObject {
     }
 
     /**
-     * @param unionProperty Takes union: either {@link java.lang.String} or {@link java.time.Instant}. This parameter is required.
+     * @param unionProperty Takes union: either {@link java.time.Instant} or {@link java.lang.String}. This parameter is required.
      */
     @software.amazon.jsii.Stability(software.amazon.jsii.Stability.Level.Stable)
     public ClassWithDateUnions(final @org.jetbrains.annotations.NotNull java.lang.Object unionProperty) {
@@ -7303,7 +7303,7 @@ public class ClassWithDateUnions extends software.amazon.jsii.JsiiObject {
     }
 
     /**
-     * @param param Takes union: either {@link java.lang.String} or {@link java.time.Instant}. This parameter is required.
+     * @param param Takes union: either {@link java.time.Instant} or {@link java.lang.String}. This parameter is required.
      */
     @software.amazon.jsii.Stability(software.amazon.jsii.Stability.Level.Stable)
     public static @org.jetbrains.annotations.NotNull java.lang.String staticMethodWithDateUnionParam(final @org.jetbrains.annotations.NotNull java.lang.Object param) {
@@ -7311,8 +7311,8 @@ public class ClassWithDateUnions extends software.amazon.jsii.JsiiObject {
     }
 
     /**
-     * @param list Takes union: List<either {@link java.lang.String} or {@link java.time.Instant}>. This parameter is required.
-     * @param map Takes union: Map<String, either {@link java.lang.String} or {@link java.time.Instant}>. This parameter is required.
+     * @param list Takes union: List<either {@link java.time.Instant} or {@link java.lang.String}>. This parameter is required.
+     * @param map Takes union: Map<String, either {@link java.time.Instant} or {@link java.lang.String}>. This parameter is required.
      */
     @software.amazon.jsii.Stability(software.amazon.jsii.Stability.Level.Stable)
     public @org.jetbrains.annotations.NotNull java.lang.Number methodWithCollectionsOfDateUnionsParams(final @org.jetbrains.annotations.NotNull java.util.List<java.lang.Object> list, final @org.jetbrains.annotations.NotNull java.util.Map<java.lang.String, java.lang.Object> map) {
@@ -7320,7 +7320,7 @@ public class ClassWithDateUnions extends software.amazon.jsii.JsiiObject {
     }
 
     /**
-     * @param param Takes union: either {@link java.lang.String} or {@link java.time.Instant}. This parameter is required.
+     * @param param Takes union: either {@link java.time.Instant} or {@link java.lang.String}. This parameter is required.
      */
     @software.amazon.jsii.Stability(software.amazon.jsii.Stability.Level.Stable)
     public @org.jetbrains.annotations.NotNull java.lang.String methodWithDateUnionParam(final @org.jetbrains.annotations.NotNull java.lang.Object param) {
@@ -7328,7 +7328,7 @@ public class ClassWithDateUnions extends software.amazon.jsii.JsiiObject {
     }
 
     /**
-     * Returns union: either {@link java.lang.String} or {@link java.time.Instant}
+     * Returns union: either {@link java.time.Instant} or {@link java.lang.String}
      */
     @software.amazon.jsii.Stability(software.amazon.jsii.Stability.Level.Stable)
     public @org.jetbrains.annotations.NotNull java.lang.Object getUnionProperty() {
@@ -7338,14 +7338,14 @@ public class ClassWithDateUnions extends software.amazon.jsii.JsiiObject {
     /**
      */
     @software.amazon.jsii.Stability(software.amazon.jsii.Stability.Level.Stable)
-    public void setUnionProperty(final @org.jetbrains.annotations.NotNull java.lang.String value) {
+    public void setUnionProperty(final @org.jetbrains.annotations.NotNull java.time.Instant value) {
         software.amazon.jsii.Kernel.set(this, "unionProperty", java.util.Objects.requireNonNull(value, "unionProperty is required"));
     }
 
     /**
      */
     @software.amazon.jsii.Stability(software.amazon.jsii.Stability.Level.Stable)
-    public void setUnionProperty(final @org.jetbrains.annotations.NotNull java.time.Instant value) {
+    public void setUnionProperty(final @org.jetbrains.annotations.NotNull java.lang.String value) {
         software.amazon.jsii.Kernel.set(this, "unionProperty", java.util.Objects.requireNonNull(value, "unionProperty is required"));
     }
 }
@@ -7500,7 +7500,7 @@ public class ClassWithNestedUnion extends software.amazon.jsii.JsiiObject {
     }
 
     /**
-     * @param unionProperty Takes union: List<either Map<String, either {@link software.amazon.jsii.tests.calculator.StructA} or {@link software.amazon.jsii.tests.calculator.StructB}> or List<either {@link software.amazon.jsii.tests.calculator.StructA} or {@link software.amazon.jsii.tests.calculator.StructB}>>. This parameter is required.
+     * @param unionProperty Takes union: List<either List<either {@link software.amazon.jsii.tests.calculator.StructA} or {@link software.amazon.jsii.tests.calculator.StructB}> or Map<String, either {@link software.amazon.jsii.tests.calculator.StructA} or {@link software.amazon.jsii.tests.calculator.StructB}>>. This parameter is required.
      */
     @software.amazon.jsii.Stability(software.amazon.jsii.Stability.Level.Stable)
     public ClassWithNestedUnion(final @org.jetbrains.annotations.NotNull java.util.List<java.lang.Object> unionProperty) {
@@ -7509,7 +7509,7 @@ public class ClassWithNestedUnion extends software.amazon.jsii.JsiiObject {
     }
 
     /**
-     * Returns union: List<either Map<String, either {@link software.amazon.jsii.tests.calculator.StructA} or {@link software.amazon.jsii.tests.calculator.StructB}> or List<either {@link software.amazon.jsii.tests.calculator.StructA} or {@link software.amazon.jsii.tests.calculator.StructB}>>
+     * Returns union: List<either List<either {@link software.amazon.jsii.tests.calculator.StructA} or {@link software.amazon.jsii.tests.calculator.StructB}> or Map<String, either {@link software.amazon.jsii.tests.calculator.StructA} or {@link software.amazon.jsii.tests.calculator.StructB}>>
      */
     @software.amazon.jsii.Stability(software.amazon.jsii.Stability.Level.Stable)
     public @org.jetbrains.annotations.NotNull java.util.List<java.lang.Object> getUnionProperty() {
@@ -23324,13 +23324,13 @@ package software.amazon.jsii.tests.calculator;
 public interface UnionProperties extends software.amazon.jsii.JsiiSerializable {
 
     /**
-     * Returns union: either {@link java.lang.String} or {@link java.lang.Number} or {@link software.amazon.jsii.tests.calculator.AllTypes}
+     * Returns union: either {@link java.lang.Number} or {@link java.lang.String} or {@link software.amazon.jsii.tests.calculator.AllTypes}
      */
     @software.amazon.jsii.Stability(software.amazon.jsii.Stability.Level.Stable)
     @org.jetbrains.annotations.NotNull java.lang.Object getBar();
 
     /**
-     * Returns union: either {@link java.lang.String} or {@link java.lang.Number}
+     * Returns union: either {@link java.lang.Number} or {@link java.lang.String}
      */
     @software.amazon.jsii.Stability(software.amazon.jsii.Stability.Level.Stable)
     default @org.jetbrains.annotations.Nullable java.lang.Object getFoo() {
@@ -23358,7 +23358,7 @@ public interface UnionProperties extends software.amazon.jsii.JsiiSerializable {
          * @return {@code this}
          */
         @software.amazon.jsii.Stability(software.amazon.jsii.Stability.Level.Stable)
-        public Builder bar(java.lang.String bar) {
+        public Builder bar(java.lang.Number bar) {
             this.bar = bar;
             return this;
         }
@@ -23369,7 +23369,7 @@ public interface UnionProperties extends software.amazon.jsii.JsiiSerializable {
          * @return {@code this}
          */
         @software.amazon.jsii.Stability(software.amazon.jsii.Stability.Level.Stable)
-        public Builder bar(java.lang.Number bar) {
+        public Builder bar(java.lang.String bar) {
             this.bar = bar;
             return this;
         }
@@ -23391,7 +23391,7 @@ public interface UnionProperties extends software.amazon.jsii.JsiiSerializable {
          * @return {@code this}
          */
         @software.amazon.jsii.Stability(software.amazon.jsii.Stability.Level.Stable)
-        public Builder foo(java.lang.String foo) {
+        public Builder foo(java.lang.Number foo) {
             this.foo = foo;
             return this;
         }
@@ -23402,7 +23402,7 @@ public interface UnionProperties extends software.amazon.jsii.JsiiSerializable {
          * @return {@code this}
          */
         @software.amazon.jsii.Stability(software.amazon.jsii.Stability.Level.Stable)
-        public Builder foo(java.lang.Number foo) {
+        public Builder foo(java.lang.String foo) {
             this.foo = foo;
             return this;
         }
@@ -30441,7 +30441,7 @@ exports[`Generated code for "jsii-calc": <runtime-type-check-diff>/java/src/main
      }
  
      /**
-      * Returns union: Map<String, either {@link java.lang.String} or {@link java.lang.Number} or {@link software.amazon.jsii.tests.calculator.lib.Number}>
+      * Returns union: Map<String, either {@link java.lang.Number} or {@link java.lang.String} or {@link software.amazon.jsii.tests.calculator.lib.Number}>
 @@ -236,10 +251,33 @@
  
      /**
@@ -30459,14 +30459,14 @@ exports[`Generated code for "jsii-calc": <runtime-type-check-diff>/java/src/main
 +            for (final java.util.Map.Entry<java.lang.String, java.lang.Object> __item_ac66f0: value.entrySet()) {
 +                final java.lang.Object __val_ac66f0 = __item_ac66f0.getValue();
 +                if (
-+                     !(__val_ac66f0 instanceof java.lang.String)
-+                    && !(__val_ac66f0 instanceof java.lang.Number)
++                     !(__val_ac66f0 instanceof java.lang.Number)
++                    && !(__val_ac66f0 instanceof java.lang.String)
 +                    && !(__val_ac66f0 instanceof software.amazon.jsii.tests.calculator.lib.Number)
 +                ) {
 +                    throw new IllegalArgumentException(
 +                        new java.lang.StringBuilder("Expected ")
 +                            .append("value").append(".get(\\"").append((__item_ac66f0.getKey())).append("\\")")
-+                            .append(" to be one of: java.lang.String, java.lang.Number, software.amazon.jsii.tests.calculator.lib.Number; received ")
++                            .append(" to be one of: java.lang.Number, java.lang.String, software.amazon.jsii.tests.calculator.lib.Number; received ")
 +                            .append(__val_ac66f0.getClass()).toString());
 +                }
 +            }
@@ -30475,7 +30475,7 @@ exports[`Generated code for "jsii-calc": <runtime-type-check-diff>/java/src/main
      }
  
      /**
-      * Returns union: either {@link java.lang.String} or {@link java.lang.Number} or {@link software.amazon.jsii.tests.calculator.lib.Number} or {@link software.amazon.jsii.tests.calculator.Multiply}
+      * Returns union: either {@link java.lang.Number} or {@link java.lang.String} or {@link software.amazon.jsii.tests.calculator.lib.Number} or {@link software.amazon.jsii.tests.calculator.Multiply}
 `;
 
 exports[`Generated code for "jsii-calc": <runtime-type-check-diff>/java/src/main/java/software/amazon/jsii/tests/calculator/ClassWithCollectionOfUnions.java.diff 1`] = `
@@ -30621,20 +30621,20 @@ exports[`Generated code for "jsii-calc": <runtime-type-check-diff>/java/src/main
 --- java/src/main/java/software/amazon/jsii/tests/calculator/ClassWithDateUnions.java	--no-runtime-type-checking
 +++ java/src/main/java/software/amazon/jsii/tests/calculator/ClassWithDateUnions.java	--runtime-type-checking
 @@ -20,35 +20,106 @@
-      * @param unionProperty Takes union: either {@link java.lang.String} or {@link java.time.Instant}. This parameter is required.
+      * @param unionProperty Takes union: either {@link java.time.Instant} or {@link java.lang.String}. This parameter is required.
       */
      @software.amazon.jsii.Stability(software.amazon.jsii.Stability.Level.Stable)
      public ClassWithDateUnions(final @org.jetbrains.annotations.NotNull java.lang.Object unionProperty) {
          super(software.amazon.jsii.JsiiObject.InitializationMode.JSII);
 +        if (software.amazon.jsii.Configuration.getRuntimeTypeChecking()) {
 +            if (
-+                 !(unionProperty instanceof java.lang.String)
-+                && !(unionProperty instanceof java.time.Instant)
++                 !(unionProperty instanceof java.time.Instant)
++                && !(unionProperty instanceof java.lang.String)
 +            ) {
 +                throw new IllegalArgumentException(
 +                    new java.lang.StringBuilder("Expected ")
 +                        .append("unionProperty")
-+                        .append(" to be one of: java.lang.String, java.time.Instant; received ")
++                        .append(" to be one of: java.time.Instant, java.lang.String; received ")
 +                        .append(unionProperty.getClass()).toString());
 +            }
 +        }
@@ -30642,19 +30642,19 @@ exports[`Generated code for "jsii-calc": <runtime-type-check-diff>/java/src/main
      }
  
      /**
-      * @param param Takes union: either {@link java.lang.String} or {@link java.time.Instant}. This parameter is required.
+      * @param param Takes union: either {@link java.time.Instant} or {@link java.lang.String}. This parameter is required.
       */
      @software.amazon.jsii.Stability(software.amazon.jsii.Stability.Level.Stable)
      public static @org.jetbrains.annotations.NotNull java.lang.String staticMethodWithDateUnionParam(final @org.jetbrains.annotations.NotNull java.lang.Object param) {
 +        if (software.amazon.jsii.Configuration.getRuntimeTypeChecking()) {
 +            if (
-+                 !(param instanceof java.lang.String)
-+                && !(param instanceof java.time.Instant)
++                 !(param instanceof java.time.Instant)
++                && !(param instanceof java.lang.String)
 +            ) {
 +                throw new IllegalArgumentException(
 +                    new java.lang.StringBuilder("Expected ")
 +                        .append("param")
-+                        .append(" to be one of: java.lang.String, java.time.Instant; received ")
++                        .append(" to be one of: java.time.Instant, java.lang.String; received ")
 +                        .append(param.getClass()).toString());
 +            }
 +        }
@@ -30662,8 +30662,8 @@ exports[`Generated code for "jsii-calc": <runtime-type-check-diff>/java/src/main
      }
  
      /**
-      * @param list Takes union: List<either {@link java.lang.String} or {@link java.time.Instant}>. This parameter is required.
-      * @param map Takes union: Map<String, either {@link java.lang.String} or {@link java.time.Instant}>. This parameter is required.
+      * @param list Takes union: List<either {@link java.time.Instant} or {@link java.lang.String}>. This parameter is required.
+      * @param map Takes union: Map<String, either {@link java.time.Instant} or {@link java.lang.String}>. This parameter is required.
       */
      @software.amazon.jsii.Stability(software.amazon.jsii.Stability.Level.Stable)
      public @org.jetbrains.annotations.NotNull java.lang.Number methodWithCollectionsOfDateUnionsParams(final @org.jetbrains.annotations.NotNull java.util.List<java.lang.Object> list, final @org.jetbrains.annotations.NotNull java.util.Map<java.lang.String, java.lang.Object> map) {
@@ -30671,13 +30671,13 @@ exports[`Generated code for "jsii-calc": <runtime-type-check-diff>/java/src/main
 +            for (int __idx_de3b74 = 0; __idx_de3b74 < list.size(); __idx_de3b74++) {
 +                final java.lang.Object __val_de3b74 = list.get(__idx_de3b74);
 +                if (
-+                     !(__val_de3b74 instanceof java.lang.String)
-+                    && !(__val_de3b74 instanceof java.time.Instant)
++                     !(__val_de3b74 instanceof java.time.Instant)
++                    && !(__val_de3b74 instanceof java.lang.String)
 +                ) {
 +                    throw new IllegalArgumentException(
 +                        new java.lang.StringBuilder("Expected ")
 +                            .append("list").append(".get(").append(__idx_de3b74).append(")")
-+                            .append(" to be one of: java.lang.String, java.time.Instant; received ")
++                            .append(" to be one of: java.time.Instant, java.lang.String; received ")
 +                            .append(__val_de3b74.getClass()).toString());
 +                }
 +            }
@@ -30691,13 +30691,13 @@ exports[`Generated code for "jsii-calc": <runtime-type-check-diff>/java/src/main
 +            for (final java.util.Map.Entry<java.lang.String, java.lang.Object> __item_36d66e: map.entrySet()) {
 +                final java.lang.Object __val_36d66e = __item_36d66e.getValue();
 +                if (
-+                     !(__val_36d66e instanceof java.lang.String)
-+                    && !(__val_36d66e instanceof java.time.Instant)
++                     !(__val_36d66e instanceof java.time.Instant)
++                    && !(__val_36d66e instanceof java.lang.String)
 +                ) {
 +                    throw new IllegalArgumentException(
 +                        new java.lang.StringBuilder("Expected ")
 +                            .append("map").append(".get(\\"").append((__item_36d66e.getKey())).append("\\")")
-+                            .append(" to be one of: java.lang.String, java.time.Instant; received ")
++                            .append(" to be one of: java.time.Instant, java.lang.String; received ")
 +                            .append(__val_36d66e.getClass()).toString());
 +                }
 +            }
@@ -30706,19 +30706,19 @@ exports[`Generated code for "jsii-calc": <runtime-type-check-diff>/java/src/main
      }
  
      /**
-      * @param param Takes union: either {@link java.lang.String} or {@link java.time.Instant}. This parameter is required.
+      * @param param Takes union: either {@link java.time.Instant} or {@link java.lang.String}. This parameter is required.
       */
      @software.amazon.jsii.Stability(software.amazon.jsii.Stability.Level.Stable)
      public @org.jetbrains.annotations.NotNull java.lang.String methodWithDateUnionParam(final @org.jetbrains.annotations.NotNull java.lang.Object param) {
 +        if (software.amazon.jsii.Configuration.getRuntimeTypeChecking()) {
 +            if (
-+                 !(param instanceof java.lang.String)
-+                && !(param instanceof java.time.Instant)
++                 !(param instanceof java.time.Instant)
++                && !(param instanceof java.lang.String)
 +            ) {
 +                throw new IllegalArgumentException(
 +                    new java.lang.StringBuilder("Expected ")
 +                        .append("param")
-+                        .append(" to be one of: java.lang.String, java.time.Instant; received ")
++                        .append(" to be one of: java.time.Instant, java.lang.String; received ")
 +                        .append(param.getClass()).toString());
 +            }
 +        }
@@ -30726,14 +30726,14 @@ exports[`Generated code for "jsii-calc": <runtime-type-check-diff>/java/src/main
      }
  
      /**
-      * Returns union: either {@link java.lang.String} or {@link java.time.Instant}
+      * Returns union: either {@link java.time.Instant} or {@link java.lang.String}
 `;
 
 exports[`Generated code for "jsii-calc": <runtime-type-check-diff>/java/src/main/java/software/amazon/jsii/tests/calculator/ClassWithNestedUnion.java.diff 1`] = `
 --- java/src/main/java/software/amazon/jsii/tests/calculator/ClassWithNestedUnion.java	--no-runtime-type-checking
 +++ java/src/main/java/software/amazon/jsii/tests/calculator/ClassWithNestedUnion.java	--runtime-type-checking
 @@ -19,10 +19,68 @@
-      * @param unionProperty Takes union: List<either Map<String, either {@link software.amazon.jsii.tests.calculator.StructA} or {@link software.amazon.jsii.tests.calculator.StructB}> or List<either {@link software.amazon.jsii.tests.calculator.StructA} or {@link software.amazon.jsii.tests.calculator.StructB}>>. This parameter is required.
+      * @param unionProperty Takes union: List<either List<either {@link software.amazon.jsii.tests.calculator.StructA} or {@link software.amazon.jsii.tests.calculator.StructB}> or Map<String, either {@link software.amazon.jsii.tests.calculator.StructA} or {@link software.amazon.jsii.tests.calculator.StructB}>>. This parameter is required.
       */
      @software.amazon.jsii.Stability(software.amazon.jsii.Stability.Level.Stable)
      public ClassWithNestedUnion(final @org.jetbrains.annotations.NotNull java.util.List<java.lang.Object> unionProperty) {
@@ -30742,14 +30742,32 @@ exports[`Generated code for "jsii-calc": <runtime-type-check-diff>/java/src/main
 +            for (int __idx_1ccdf0 = 0; __idx_1ccdf0 < unionProperty.size(); __idx_1ccdf0++) {
 +                final java.lang.Object __val_1ccdf0 = unionProperty.get(__idx_1ccdf0);
 +                if (
-+                     !(__val_1ccdf0 instanceof java.util.Map)
-+                    && !(__val_1ccdf0 instanceof java.util.List)
++                     !(__val_1ccdf0 instanceof java.util.List)
++                    && !(__val_1ccdf0 instanceof java.util.Map)
 +                ) {
 +                    throw new IllegalArgumentException(
 +                        new java.lang.StringBuilder("Expected ")
 +                            .append("unionProperty").append(".get(").append(__idx_1ccdf0).append(")")
-+                            .append(" to be one of: java.util.Map<java.lang.String, java.lang.Object>, java.util.List<java.lang.Object>; received ")
++                            .append(" to be one of: java.util.List<java.lang.Object>, java.util.Map<java.lang.String, java.lang.Object>; received ")
 +                            .append(__val_1ccdf0.getClass()).toString());
++                }
++                if (__val_1ccdf0 instanceof java.util.List) {
++                    @SuppressWarnings("unchecked")
++                    final java.util.List<java.lang.Object> __cast_7c6d77 = (java.util.List<java.lang.Object>)__val_1ccdf0;
++                    for (int __idx_fb617d = 0; __idx_fb617d < __cast_7c6d77.size(); __idx_fb617d++) {
++                        final java.lang.Object __val_fb617d = __cast_7c6d77.get(__idx_fb617d);
++                        if (
++                             !(__val_fb617d instanceof software.amazon.jsii.tests.calculator.StructA)
++                            && !(__val_fb617d instanceof software.amazon.jsii.tests.calculator.StructB)
++                            && !(__val_fb617d.getClass().equals(software.amazon.jsii.JsiiObject.class))
++                        ) {
++                            throw new IllegalArgumentException(
++                                new java.lang.StringBuilder("Expected ")
++                                    .append("unionProperty").append(".get(").append(__idx_1ccdf0).append(")").append(".get(").append(__idx_fb617d).append(")")
++                                    .append(" to be one of: software.amazon.jsii.tests.calculator.StructA, software.amazon.jsii.tests.calculator.StructB; received ")
++                                    .append(__val_fb617d.getClass()).toString());
++                        }
++                    }
 +                }
 +                if (__val_1ccdf0 instanceof java.util.Map) {
 +                    @SuppressWarnings("unchecked")
@@ -30776,31 +30794,13 @@ exports[`Generated code for "jsii-calc": <runtime-type-check-diff>/java/src/main
 +                        }
 +                    }
 +                }
-+                if (__val_1ccdf0 instanceof java.util.List) {
-+                    @SuppressWarnings("unchecked")
-+                    final java.util.List<java.lang.Object> __cast_7c6d77 = (java.util.List<java.lang.Object>)__val_1ccdf0;
-+                    for (int __idx_fb617d = 0; __idx_fb617d < __cast_7c6d77.size(); __idx_fb617d++) {
-+                        final java.lang.Object __val_fb617d = __cast_7c6d77.get(__idx_fb617d);
-+                        if (
-+                             !(__val_fb617d instanceof software.amazon.jsii.tests.calculator.StructA)
-+                            && !(__val_fb617d instanceof software.amazon.jsii.tests.calculator.StructB)
-+                            && !(__val_fb617d.getClass().equals(software.amazon.jsii.JsiiObject.class))
-+                        ) {
-+                            throw new IllegalArgumentException(
-+                                new java.lang.StringBuilder("Expected ")
-+                                    .append("unionProperty").append(".get(").append(__idx_1ccdf0).append(")").append(".get(").append(__idx_fb617d).append(")")
-+                                    .append(" to be one of: software.amazon.jsii.tests.calculator.StructA, software.amazon.jsii.tests.calculator.StructB; received ")
-+                                    .append(__val_fb617d.getClass()).toString());
-+                        }
-+                    }
-+                }
 +            }
 +        }
          software.amazon.jsii.JsiiEngine.getInstance().createNewObject(this, new Object[] { java.util.Objects.requireNonNull(unionProperty, "unionProperty is required") });
      }
  
      /**
-      * Returns union: List<either Map<String, either {@link software.amazon.jsii.tests.calculator.StructA} or {@link software.amazon.jsii.tests.calculator.StructB}> or List<either {@link software.amazon.jsii.tests.calculator.StructA} or {@link software.amazon.jsii.tests.calculator.StructB}>>
+      * Returns union: List<either List<either {@link software.amazon.jsii.tests.calculator.StructA} or {@link software.amazon.jsii.tests.calculator.StructB}> or Map<String, either {@link software.amazon.jsii.tests.calculator.StructA} or {@link software.amazon.jsii.tests.calculator.StructB}>>
 @@ -34,8 +92,66 @@
  
      /**
@@ -30811,14 +30811,32 @@ exports[`Generated code for "jsii-calc": <runtime-type-check-diff>/java/src/main
 +            for (int __idx_ac66f0 = 0; __idx_ac66f0 < value.size(); __idx_ac66f0++) {
 +                final java.lang.Object __val_ac66f0 = value.get(__idx_ac66f0);
 +                if (
-+                     !(__val_ac66f0 instanceof java.util.Map)
-+                    && !(__val_ac66f0 instanceof java.util.List)
++                     !(__val_ac66f0 instanceof java.util.List)
++                    && !(__val_ac66f0 instanceof java.util.Map)
 +                ) {
 +                    throw new IllegalArgumentException(
 +                        new java.lang.StringBuilder("Expected ")
 +                            .append("value").append(".get(").append(__idx_ac66f0).append(")")
-+                            .append(" to be one of: java.util.Map<java.lang.String, java.lang.Object>, java.util.List<java.lang.Object>; received ")
++                            .append(" to be one of: java.util.List<java.lang.Object>, java.util.Map<java.lang.String, java.lang.Object>; received ")
 +                            .append(__val_ac66f0.getClass()).toString());
++                }
++                if (__val_ac66f0 instanceof java.util.List) {
++                    @SuppressWarnings("unchecked")
++                    final java.util.List<java.lang.Object> __cast_7fc174 = (java.util.List<java.lang.Object>)__val_ac66f0;
++                    for (int __idx_58ec25 = 0; __idx_58ec25 < __cast_7fc174.size(); __idx_58ec25++) {
++                        final java.lang.Object __val_58ec25 = __cast_7fc174.get(__idx_58ec25);
++                        if (
++                             !(__val_58ec25 instanceof software.amazon.jsii.tests.calculator.StructA)
++                            && !(__val_58ec25 instanceof software.amazon.jsii.tests.calculator.StructB)
++                            && !(__val_58ec25.getClass().equals(software.amazon.jsii.JsiiObject.class))
++                        ) {
++                            throw new IllegalArgumentException(
++                                new java.lang.StringBuilder("Expected ")
++                                    .append("value").append(".get(").append(__idx_ac66f0).append(")").append(".get(").append(__idx_58ec25).append(")")
++                                    .append(" to be one of: software.amazon.jsii.tests.calculator.StructA, software.amazon.jsii.tests.calculator.StructB; received ")
++                                    .append(__val_58ec25.getClass()).toString());
++                        }
++                    }
 +                }
 +                if (__val_ac66f0 instanceof java.util.Map) {
 +                    @SuppressWarnings("unchecked")
@@ -30840,24 +30858,6 @@ exports[`Generated code for "jsii-calc": <runtime-type-check-diff>/java/src/main
 +                            throw new IllegalArgumentException(
 +                                new java.lang.StringBuilder("Expected ")
 +                                    .append("value").append(".get(").append(__idx_ac66f0).append(")").append(".get(\\"").append((__item_58ec25.getKey())).append("\\")")
-+                                    .append(" to be one of: software.amazon.jsii.tests.calculator.StructA, software.amazon.jsii.tests.calculator.StructB; received ")
-+                                    .append(__val_58ec25.getClass()).toString());
-+                        }
-+                    }
-+                }
-+                if (__val_ac66f0 instanceof java.util.List) {
-+                    @SuppressWarnings("unchecked")
-+                    final java.util.List<java.lang.Object> __cast_7fc174 = (java.util.List<java.lang.Object>)__val_ac66f0;
-+                    for (int __idx_58ec25 = 0; __idx_58ec25 < __cast_7fc174.size(); __idx_58ec25++) {
-+                        final java.lang.Object __val_58ec25 = __cast_7fc174.get(__idx_58ec25);
-+                        if (
-+                             !(__val_58ec25 instanceof software.amazon.jsii.tests.calculator.StructA)
-+                            && !(__val_58ec25 instanceof software.amazon.jsii.tests.calculator.StructB)
-+                            && !(__val_58ec25.getClass().equals(software.amazon.jsii.JsiiObject.class))
-+                        ) {
-+                            throw new IllegalArgumentException(
-+                                new java.lang.StringBuilder("Expected ")
-+                                    .append("value").append(".get(").append(__idx_ac66f0).append(")").append(".get(").append(__idx_58ec25).append(")")
 +                                    .append(" to be one of: software.amazon.jsii.tests.calculator.StructA, software.amazon.jsii.tests.calculator.StructB; received ")
 +                                    .append(__val_58ec25.getClass()).toString());
 +                        }

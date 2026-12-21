@@ -39,7 +39,7 @@
   },
   "description": "An example direct dependency for jsii-calc.",
   "homepage": "https://github.com/aws/jsii",
-  "jsiiVersion": "6.0.1",
+  "jsiiVersion": "7.1.1",
   "license": "Apache-2.0",
   "metadata": {
     "jsii": {
@@ -210,5 +210,5 @@
     }
   },
   "version": "0.0.0",
-  "fingerprint": "OQw7pozGKvEAFpZzGYsGWDf1TP3ZajLf75a3XbmCQzY="
+  "fingerprint": "JN2UI1SZmfhy8GtTVVMIwCdSoF0gPI3NRBP3VfMio4k="
 }

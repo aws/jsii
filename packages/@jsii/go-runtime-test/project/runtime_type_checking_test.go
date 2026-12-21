@@ -55,7 +55,7 @@ func TestAnonymousObjectIsValid(t *testing.T) {
 
 func TestNestedUnion(t *testing.T) {
 	func() {
-		defer expectPanic(t, "parameter unionProperty[0] must be one of the allowed types: *map[string]interface{}, *[]interface{}; received 1337.42 (a float64)")
+		defer expectPanic(t, "parameter unionProperty[0] must be one of the allowed types: *[]interface{}, *map[string]interface{}; received 1337.42 (a float64)")
 		jsiicalc.NewClassWithNestedUnion(&[]interface{}{1337.42})
 	}()
 
@@ -104,12 +104,12 @@ func TestDateUnion(t *testing.T) {
 	)
 
 	func() {
-		defer expectPanic(t, "parameter param must be one of the allowed types: *string, *time.Time; received 1337.42 (a float64)")
+		defer expectPanic(t, "parameter param must be one of the allowed types: *time.Time, *string; received 1337.42 (a float64)")
 		subject.MethodWithDateUnionParam(1337.42)
 	}()
 
 	func() {
-		defer expectPanic(t, "parameter list[1] must be one of the allowed types: *string, *time.Time; received 1337.42 (a float64)")
+		defer expectPanic(t, "parameter list[1] must be one of the allowed types: *time.Time, *string; received 1337.42 (a float64)")
 		subject.MethodWithCollectionsOfDateUnionsParams(
 			&[]interface{}{&now, 1337.42},
 			&map[string]interface{}{},
@@ -117,7 +117,7 @@ func TestDateUnion(t *testing.T) {
 	}()
 
 	func() {
-		defer expectPanic(t, "parameter map_[\"bad\"] must be one of the allowed types: *string, *time.Time; received 1337.42 (a float64)")
+		defer expectPanic(t, "parameter map_[\"bad\"] must be one of the allowed types: *time.Time, *string; received 1337.42 (a float64)")
 		subject.MethodWithCollectionsOfDateUnionsParams(
 			&[]interface{}{},
 			&map[string]interface{}{"bad": 1337.42},
