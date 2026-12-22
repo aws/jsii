@@ -6,7 +6,7 @@ import * as path from 'path';
 
 import * as api from './api';
 import { TOKEN_REF } from './api';
-import { resolveBinScript } from './bin-script';
+import { binScriptCommand, resolveBinScript } from './bin-script';
 import { JsiiErrorType, JsiiFault, RuntimeError } from './errors';
 import { jsiiTypeFqn, ObjectTable, tagJsiiConstructor } from './objects';
 import * as onExit from './on-exit';
@@ -1542,21 +1542,15 @@ export class Kernel {
       // module exists, verify version
       const epkg = fs.readJsonSync(path.join(packageDir, 'package.json'));
 
-      const command = resolveBinScript(packageDir, epkg.bin, req.script);
+      const script = resolveBinScript(packageDir, epkg.bin, req.script);
 
       // Make sure the current NODE_OPTIONS are honored if we shell out to node
       const nodeOptions = [...process.execArgv];
 
-      return {
-        command,
-        args: req.args ?? [],
-        env: {
-          ...process.env,
-          NODE_OPTIONS: nodeOptions.join(' '),
-          // Make sure "this" node is ahead of $PATH just in case
-          PATH: `${path.dirname(process.execPath)}:${process.env.PATH}`,
-        },
-      };
+      return binScriptCommand(script, req.args ?? [], {
+        ...process.env,
+        NODE_OPTIONS: nodeOptions.join(' '),
+      });
     }
     throw new JsiiFault(`Package with name ${req.assembly} was not loaded.`);
   }

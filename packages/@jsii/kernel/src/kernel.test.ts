@@ -2326,11 +2326,14 @@ defineTest.skipIf(!!recordingOutput)(
       script: 'calc',
     });
 
+    const script = expect.stringMatching(
+      /node_modules[/\\]jsii-calc[/\\]bin[/\\]run$/,
+    );
     expect(result).toMatchObject<api.GetScriptCommandResponse>({
-      command: expect.stringMatching(
-        /node_modules[/\\]jsii-calc[/\\]bin[/\\]run$/,
-      ),
-      args: [],
+      // Windows cannot start the script file itself, so node starts it there.
+      ...(process.platform === 'win32'
+        ? { command: process.execPath, args: [script] }
+        : { command: script, args: [] }),
       env: {
         NODE_OPTIONS: expect.any(String),
         PATH: expect.any(String),
@@ -2348,11 +2351,14 @@ defineTest.skipIf(!!recordingOutput)(
       args: ['arg1', 'arg2'],
     });
 
+    const script = expect.stringMatching(
+      /node_modules[/\\]jsii-calc[/\\]bin[/\\]run$/,
+    );
     expect(result).toMatchObject<api.GetScriptCommandResponse>({
-      command: expect.stringMatching(
-        /node_modules[/\\]jsii-calc[/\\]bin[/\\]run$/,
-      ),
-      args: ['arg1', 'arg2'],
+      // Windows cannot start the script file itself, so node starts it there.
+      ...(process.platform === 'win32'
+        ? { command: process.execPath, args: [script, 'arg1', 'arg2'] }
+        : { command: script, args: ['arg1', 'arg2'] }),
       env: {
         NODE_OPTIONS: expect.any(String),
         PATH: expect.any(String),

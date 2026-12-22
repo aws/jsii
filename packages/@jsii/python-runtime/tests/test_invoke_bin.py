@@ -1,6 +1,7 @@
-from os import environ
+from os import environ, path
 import platform
 import subprocess
+import sys
 from datetime import datetime
 import pytest
 
@@ -42,37 +43,32 @@ def disable_jsii_runtime_package_cache():
     environ["JSII_RUNTIME_PACKAGE_CACHE"] = "disabled"
 
 
+def calc(*args: str) -> list:
+    """The command line that starts the ``calc`` script with ``args``."""
+    if platform.system() == "Windows":
+        # Windows cannot start the script itself: pip installs it without a
+        # launcher, so Python runs it.
+        return [sys.executable, path.join(".env", "Scripts", "calc"), *args]
+    return [".env/bin/calc", *args]
+
+
 class TestInvokeBinScript:
-    @pytest.mark.skipif(
-        platform.system() == "Windows",
-        reason="jsii-pacmak does not generate windows scripts",
-    )
     def test_invoke_script(
         self, silence_node_deprecation_warnings, disable_jsii_runtime_package_cache
     ) -> None:
-        script_path = f".env/bin/calc"
-        result = subprocess.run([script_path], capture_output=True)
+        result = subprocess.run(calc(), capture_output=True)
 
         assert result.returncode == 0
         assert result.stdout == b"Hello World!\n"
 
-    @pytest.mark.skipif(
-        platform.system() == "Windows",
-        reason="jsii-pacmak does not generate windows scripts",
-    )
     def test_invoke_script_with_args(
         self, silence_node_deprecation_warnings, disable_jsii_runtime_package_cache
     ) -> None:
-        script_path = f".env/bin/calc"
-        result = subprocess.run([script_path, "arg1", "arg2"], capture_output=True)
+        result = subprocess.run(calc("arg1", "arg2"), capture_output=True)
 
         assert result.returncode == 0
         assert result.stdout == b"Hello World!\n  arguments: arg1, arg2\n"
 
-    @pytest.mark.skipif(
-        platform.system() == "Windows",
-        reason="jsii-pacmak does not generate windows scripts",
-    )
     def test_invoke_script_with_args_unchanged(
         self,
         silence_node_deprecation_warnings,
@@ -81,16 +77,14 @@ class TestInvokeBinScript:
     ) -> None:
         """Arguments must reach the script unchanged, and never be interpreted by a shell."""
         marker = tmp_path / "injected"
-        script_path = f".env/bin/calc"
         result = subprocess.run(
-            [
-                script_path,
+            calc(
                 "with space",
                 "$HOME",
                 f"; touch {marker}",
                 f"$(touch {marker})",
                 f"`touch {marker}`",
-            ],
+            ),
             capture_output=True,
         )
 
@@ -101,32 +95,22 @@ class TestInvokeBinScript:
         )
         assert not marker.exists()
 
-    @pytest.mark.skipif(
-        platform.system() == "Windows",
-        reason="jsii-pacmak does not generate windows scripts",
-    )
     def test_invoke_script_with_failure(
         self, silence_node_deprecation_warnings, disable_jsii_runtime_package_cache
     ) -> None:
-        script_path = f".env/bin/calc"
-        result = subprocess.run([script_path, "arg1", "fail"], capture_output=True)
+        result = subprocess.run(calc("arg1", "fail"), capture_output=True)
 
         assert result.returncode == 3
         assert result.stdout == b"Hello World!\n  arguments: arg1, fail\n"
         assert result.stderr.startswith(b"error message to stderr\n")
 
-    @pytest.mark.skipif(
-        platform.system() == "Windows",
-        reason="jsii-pacmak does not generate windows scripts",
-    )
     def test_invoke_script_with_line_flush(
         self, silence_node_deprecation_warnings, disable_jsii_runtime_package_cache
     ) -> None:
         """Make sure lines are flushed immediately as they are generated, rather than
         buffered to the end
         """
-        script_path = f".env/bin/calc"
-        proc = subprocess.Popen([script_path, "arg1", "delay"], stdout=subprocess.PIPE)
+        proc = subprocess.Popen(calc("arg1", "delay"), stdout=subprocess.PIPE)
 
         timed_lines = []
         last_dt = None
