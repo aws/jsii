@@ -327,7 +327,10 @@ export class GoClassConstructor extends GoMethod {
     const constr = `New${this.parent.name}_Override`;
     const params = this.parameters.map((p) => p.toString());
 
-    const instanceVar = slugify(this.parent.name[0].toLowerCase(), params);
+    const instanceVar = slugify(
+      this.parent.name[0].toLowerCase(),
+      this.parameters.map((p) => p.name),
+    );
     params.unshift(`${instanceVar} ${this.parent.name}`);
 
     documenter.emit(this.type.docs, this.apiLocation);
@@ -391,10 +394,6 @@ export class ClassMethod extends GoMethod {
       ).scopedReference(this.parent.pkg);
     }
     return this.method.toString();
-  }
-
-  public get instanceArg(): string {
-    return this.parent.name.substring(0, 1).toLowerCase();
   }
 
   public get static(): boolean {
