@@ -7,5 +7,6 @@ nav:
   - Standard Compliance Suite:
       - Specification: 4-standard-compliance-suite.md
       - compliance-suite
+  - Doc comments: 7-doc-comments.md
   - Compliance Report: 6-compliance-report.md
   - 5-new-language-intake.md
