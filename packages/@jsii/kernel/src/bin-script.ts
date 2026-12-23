@@ -45,3 +45,51 @@ export function resolveBinScript(
 
   return command;
 }
+
+/**
+ * The command, arguments and environment that start a bin script with the
+ * node binary running this kernel, placed first on `PATH`.
+ *
+ * Windows cannot start a script file itself: `CreateProcess` fails with
+ * "%1 is not a valid Win32 application" and `cmd.exe` ignores the shebang,
+ * so there the script is passed to node. Windows also separates `PATH`
+ * entries with `;`, and usually spells the variable `Path`.
+ *
+ * @param script   the path of the script, from `resolveBinScript`.
+ * @param args     the arguments to pass to the script.
+ * @param env      the environment to start the script with.
+ * @param execPath the node binary to start the script with.
+ * @param platform the platform the script runs on.
+ */
+export function binScriptCommand(
+  script: string,
+  args: readonly string[],
+  env: NodeJS.ProcessEnv,
+  execPath: string = process.execPath,
+  platform: NodeJS.Platform = process.platform,
+): { command: string; args: string[]; env: Record<string, string> } {
+  const windows = platform === 'win32';
+  const paths = windows ? path.win32 : path.posix;
+  const isPath = (name: string) =>
+    windows ? name.toUpperCase() === 'PATH' : name === 'PATH';
+
+  const scriptEnv: Record<string, string> = {};
+  let searchPath: string | undefined;
+  for (const [name, value] of Object.entries(env)) {
+    if (value === undefined) continue;
+    if (isPath(name)) {
+      searchPath ??= value;
+    } else {
+      scriptEnv[name] = value;
+    }
+  }
+  // Make sure "this" node is ahead of $PATH just in case
+  const nodeDir = paths.dirname(execPath);
+  scriptEnv.PATH = searchPath
+    ? `${nodeDir}${paths.delimiter}${searchPath}`
+    : nodeDir;
+
+  return windows
+    ? { command: execPath, args: [script, ...args], env: scriptEnv }
+    : { command: script, args: [...args], env: scriptEnv };
+}
