@@ -154,12 +154,18 @@ export abstract class Package {
    * original interface reference under `original`.
    *
    * @param type The base type we want to embed
+   * @param asInterface Whether a base in the same package is embedded as its
+   * Go interface, under its own name, and not as its proxy struct
    */
-  public resolveEmbeddedType(type: GoClass | GoInterface): EmbeddedType {
+  public resolveEmbeddedType(
+    type: GoClass | GoInterface,
+    { asInterface = false }: { readonly asInterface?: boolean } = {},
+  ): EmbeddedType {
     if (!this.isExternalType(type)) {
+      const name = asInterface ? type.name : type.proxyName;
       return {
-        embed: type.proxyName,
-        fieldName: type.proxyName,
+        embed: name,
+        fieldName: name,
       };
     }
 

@@ -1,4 +1,4 @@
-import { Method, ClassType, Initializer, Docs } from 'jsii-reflect';
+import { Method, ClassType, Initializer, Docs, Property } from 'jsii-reflect';
 
 import { jsiiToPascalCase } from '../../../naming-util';
 import * as comparators from '../comparators';
@@ -32,6 +32,9 @@ export class GoClass extends GoType<ClassType> {
 
   private readonly initializer?: GoClassConstructor;
   #parameterValidators?: ParameterValidator[];
+  #proxyMethods?: readonly ClassMethod[];
+  #proxyProperties?: readonly GoProperty[];
+  #goMethodNames?: ReadonlySet<string>;
 
   public constructor(pkg: Package, type: ClassType) {
     super(pkg, type);
@@ -67,12 +70,87 @@ export class GoClass extends GoType<ClassType> {
     }
   }
 
+  /**
+   * Instance methods that are implemented on the proxy struct. The other ones
+   * are left to Go's method promotion.
+   */
+  private get proxyMethods(): readonly ClassMethod[] {
+    // Cannot compute in constructor, as it needs the resolved base types.
+    this.#proxyMethods ??= this.methods.filter((m) =>
+      this.isImplemented(m.method),
+    );
+    return this.#proxyMethods;
+  }
+
+  /**
+   * Instance properties whose accessors are implemented on the proxy struct.
+   */
+  private get proxyProperties(): readonly GoProperty[] {
+    this.#proxyProperties ??= this.properties.filter((p) =>
+      this.isImplemented(p.property),
+    );
+    return this.#proxyProperties;
+  }
+
+  /**
+   * Whether the proxy struct embeds the base class alone at depth 1, as its Go
+   * interface, and the implemented interfaces one level deeper, in the struct
+   * named by `interfacesStructName`.
+   *
+   * Go resolves a promoted method to the embedded type that provides it at the
+   * shallowest depth. With this layout the base class provides every method it
+   * has at depth 1, and nothing an implemented interface gains in a later
+   * release can compete with it.
+   *
+   * A base class from the same package is embedded under its own Go name,
+   * which hides any promoted method of the same name. A class that has a Go
+   * method with that name keeps the base class and the interfaces side by
+   * side and implements all its members.
+   */
+  private get embedsBaseFirst(): boolean {
+    if (this.extends == null) {
+      return false;
+    }
+    return (
+      this.pkg.isExternalType(this.extends) ||
+      !this.goMethodNames.has(this.extends.name)
+    );
+  }
+
+  /**
+   * Names of all the methods of the Go interface of this class.
+   */
+  private get goMethodNames(): ReadonlySet<string> {
+    this.#goMethodNames ??= new Set([
+      ...this.methods.map((m) => m.name),
+      ...this.properties.flatMap(accessorNames),
+      ...(this.extends?.goMethodNames ?? []),
+      ...this.implements.flatMap(interfaceMethodNames),
+    ]);
+    return this.#goMethodNames;
+  }
+
+  private get interfacesStructName(): string {
+    return `jsiiInterfaces_${this.name}`;
+  }
+
+  /**
+   * Whether a member is implemented on the proxy struct. A member the class
+   * inherits is promoted from the base class when the base class is embedded
+   * first, since nothing else is embedded at that depth.
+   */
+  private isImplemented(member: Method | Property): boolean {
+    return member.definingType.fqn === this.type.fqn || !this.embedsBaseFirst;
+  }
+
   public get parameterValidators(): readonly ParameterValidator[] {
     if (this.#parameterValidators === undefined) {
       this.#parameterValidators = [
-        ...this.methods.map((m) => m.validator!).filter((v) => v != null),
+        ...this.proxyMethods.map((m) => m.validator!).filter((v) => v != null),
         ...this.staticMethods.map((m) => m.validator!).filter((v) => v != null),
-        ...this.properties.map((m) => m.validator!).filter((v) => v != null),
+        ...this.proxyProperties
+          .map((m) => m.validator!)
+          .filter((v) => v != null),
         ...this.staticProperties
           .map((m) => m.validator!)
           .filter((v) => v != null),
@@ -127,7 +205,7 @@ export class GoClass extends GoType<ClassType> {
       prop.emitSetterProxy(context);
     }
 
-    for (const method of this.methods) {
+    for (const method of this.proxyMethods) {
       method.emit(context);
     }
   }
@@ -155,8 +233,23 @@ export class GoClass extends GoType<ClassType> {
       code.close('},');
     }
 
-    this.emitProxyMakerFunction(code, this.baseTypes);
+    if (this.embedsBaseFirst) {
+      this.emitProxyMakerFunctionForFields(code, [
+        this.baseClassField.fieldName,
+        ...(this.implements.length > 0 ? [this.interfacesStructName] : []),
+      ]);
+    } else {
+      this.emitProxyMakerFunction(code, this.baseTypes);
+    }
     code.close(')');
+  }
+
+  /**
+   * The field that embeds the base class as its Go interface, when
+   * `embedsBaseFirst` holds.
+   */
+  private get baseClassField(): { embed: string; fieldName: string } {
+    return this.pkg.resolveEmbeddedType(this.extends!, { asInterface: true });
   }
 
   public get members(): GoTypeMember[] {
@@ -169,6 +262,19 @@ export class GoClass extends GoType<ClassType> {
     ];
   }
 
+  /**
+   * The members that have code in the file of the class.
+   */
+  private get implementedMembers(): GoTypeMember[] {
+    return [
+      ...(this.initializer ? [this.initializer] : []),
+      ...this.proxyMethods,
+      ...this.proxyProperties,
+      ...this.staticMethods,
+      ...this.staticProperties,
+    ];
+  }
+
   public get specialDependencies(): SpecialDependencies {
     return {
       fmt: false,
@@ -176,7 +282,7 @@ export class GoClass extends GoType<ClassType> {
         this.initializer != null ||
         this.members.some((m) => m.specialDependencies.init),
       internal: this.baseTypes.some((base) => this.pkg.isExternalType(base)),
-      runtime: this.initializer != null || this.members.length > 0,
+      runtime: this.implementedMembers.length > 0,
       time:
         !!this.initializer?.specialDependencies.time ||
         this.members.some((m) => m.specialDependencies.time),
@@ -216,10 +322,10 @@ export class GoClass extends GoType<ClassType> {
   }
 
   private emitGetters(context: EmitContext) {
-    if (this.properties.length === 0) {
+    if (this.proxyProperties.length === 0) {
       return;
     }
-    for (const property of this.properties) {
+    for (const property of this.proxyProperties) {
       property.emitGetterProxy(context);
     }
     context.code.line();
@@ -228,6 +334,27 @@ export class GoClass extends GoType<ClassType> {
   private emitStruct({ code }: EmitContext): void {
     code.line(`// The jsii proxy struct for ${this.name}`);
     code.openBlock(`type ${this.proxyName} struct`);
+
+    if (this.embedsBaseFirst) {
+      code.line(this.baseClassField.embed);
+      if (this.implements.length > 0) {
+        code.line(this.interfacesStructName);
+      }
+      code.closeBlock();
+      code.line();
+      if (this.implements.length > 0) {
+        code.line(
+          `// The interfaces ${this.name} implements, embedded one level below its base class`,
+        );
+        code.openBlock(`type ${this.interfacesStructName} struct`);
+        for (const iface of this.implements) {
+          code.line(this.pkg.resolveEmbeddedType(iface).embed);
+        }
+        code.closeBlock();
+        code.line();
+      }
+      return;
+    }
 
     // Make sure this is not 0-width
     if (this.baseTypes.length === 0) {
@@ -244,7 +371,7 @@ export class GoClass extends GoType<ClassType> {
 
   // emits the implementation of the setters for the struct
   private emitSetters(context: EmitContext): void {
-    for (const property of this.properties) {
+    for (const property of this.proxyProperties) {
       property.emitSetterProxy(context);
     }
   }
@@ -444,4 +571,21 @@ export class StaticMethod extends ClassMethod {
 
 function isGoMethod(m: GoTypeMember): m is GoMethod {
   return m instanceof GoMethod;
+}
+
+/**
+ * Names of all the methods of the Go interface of `iface`.
+ */
+function interfaceMethodNames(iface: GoInterface): string[] {
+  return [
+    ...iface.methods.map((m) => m.name),
+    ...iface.properties.flatMap(accessorNames),
+    ...iface.extends.flatMap(interfaceMethodNames),
+  ];
+}
+
+function accessorNames(property: GoProperty): string[] {
+  return property.immutable
+    ? [property.name]
+    : [property.name, property.setterName];
 }
