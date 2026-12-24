@@ -10,13 +10,25 @@ namespace Amazon.JSII.Runtime.Services
     public static class ServiceContainer
     {
         private static readonly Lazy<IServiceProvider> _serviceProvider = new Lazy<IServiceProvider>(
-            () => BuildServiceProvider(),
+            () => BuildProcessWideServiceProvider(),
             LazyThreadSafetyMode.ExecutionAndPublication
         );
 
         public static IServiceProvider? ServiceProviderOverride { get; set; }
 
         internal static IServiceProvider ServiceProvider => ServiceProviderOverride ?? _serviceProvider.Value;
+
+        private static ServiceProvider BuildProcessWideServiceProvider()
+        {
+            var serviceProvider = BuildServiceProvider();
+
+            // Nothing else disposes this provider, so do it when the process exits, to remove the
+            // temporary directories of the ResourceExtractor. Services are disposed in the reverse
+            // order of their creation: the node process ends before the files it uses are deleted.
+            AppDomain.CurrentDomain.ProcessExit += (sender, eventArgs) => serviceProvider.Dispose();
+
+            return serviceProvider;
+        }
 
         public static ServiceProvider BuildServiceProvider(ILoggerFactory? loggerFactoryOverride = null)
         {
