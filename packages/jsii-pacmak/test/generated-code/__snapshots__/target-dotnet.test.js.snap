@@ -24068,25 +24068,6 @@ exports[`Generated code for "jsii-calc": <runtime-type-check-diff>/dotnet/Amazon
 +                {
 +                    switch (unionProperty[__idx_7e4c6f])
 +                    {
-+                        case object[] cast_85d4f8:
-+                            for (var __idx_94dd05 = 0 ; __idx_94dd05 < cast_85d4f8.Length ; __idx_94dd05++)
-+                            {
-+                                switch (cast_85d4f8[__idx_94dd05])
-+                                {
-+                                    case Amazon.JSII.Tests.CalculatorNamespace.IStructA cast_8facca:
-+                                        break;
-+                                    case Amazon.JSII.Tests.CalculatorNamespace.IStructB cast_8facca:
-+                                        break;
-+                                    case Amazon.JSII.Runtime.Deputy.AnonymousObject cast_8facca:
-+                                        // Not enough information to type-check...
-+                                        break;
-+                                    case null:
-+                                        throw new System.ArgumentException($"Expected argument {nameof(unionProperty)}[{__idx_7e4c6f}][{__idx_94dd05}] to be one of: {typeof(Amazon.JSII.Tests.CalculatorNamespace.IStructA).FullName}, {typeof(Amazon.JSII.Tests.CalculatorNamespace.IStructB).FullName}; received null", nameof(unionProperty));
-+                                    default:
-+                                        throw new System.ArgumentException($"Expected argument {nameof(unionProperty)}[{__idx_7e4c6f}][{__idx_94dd05}] to be one of: {typeof(Amazon.JSII.Tests.CalculatorNamespace.IStructA).FullName}, {typeof(Amazon.JSII.Tests.CalculatorNamespace.IStructB).FullName}; received {cast_85d4f8[__idx_94dd05].GetType().FullName}", nameof(unionProperty));
-+                                }
-+                            }
-+                            break;
 +                        case System.Collections.Generic.IDictionary<string, object> cast_85d4f8:
 +                            foreach (var __item_94dd05 in cast_85d4f8)
 +                            {
@@ -24103,6 +24084,25 @@ exports[`Generated code for "jsii-calc": <runtime-type-check-diff>/dotnet/Amazon
 +                                        throw new System.ArgumentException($"Expected argument {nameof(unionProperty)}[{__idx_7e4c6f}][\\"{__item_94dd05.Key}\\"] to be one of: {typeof(Amazon.JSII.Tests.CalculatorNamespace.IStructA).FullName}, {typeof(Amazon.JSII.Tests.CalculatorNamespace.IStructB).FullName}; received null", nameof(unionProperty));
 +                                    default:
 +                                        throw new System.ArgumentException($"Expected argument {nameof(unionProperty)}[{__idx_7e4c6f}][\\"{__item_94dd05.Key}\\"] to be one of: {typeof(Amazon.JSII.Tests.CalculatorNamespace.IStructA).FullName}, {typeof(Amazon.JSII.Tests.CalculatorNamespace.IStructB).FullName}; received {__item_94dd05.Value.GetType().FullName}", nameof(unionProperty));
++                                }
++                            }
++                            break;
++                        case object[] cast_85d4f8:
++                            for (var __idx_94dd05 = 0 ; __idx_94dd05 < cast_85d4f8.Length ; __idx_94dd05++)
++                            {
++                                switch (cast_85d4f8[__idx_94dd05])
++                                {
++                                    case Amazon.JSII.Tests.CalculatorNamespace.IStructA cast_8facca:
++                                        break;
++                                    case Amazon.JSII.Tests.CalculatorNamespace.IStructB cast_8facca:
++                                        break;
++                                    case Amazon.JSII.Runtime.Deputy.AnonymousObject cast_8facca:
++                                        // Not enough information to type-check...
++                                        break;
++                                    case null:
++                                        throw new System.ArgumentException($"Expected argument {nameof(unionProperty)}[{__idx_7e4c6f}][{__idx_94dd05}] to be one of: {typeof(Amazon.JSII.Tests.CalculatorNamespace.IStructA).FullName}, {typeof(Amazon.JSII.Tests.CalculatorNamespace.IStructB).FullName}; received null", nameof(unionProperty));
++                                    default:
++                                        throw new System.ArgumentException($"Expected argument {nameof(unionProperty)}[{__idx_7e4c6f}][{__idx_94dd05}] to be one of: {typeof(Amazon.JSII.Tests.CalculatorNamespace.IStructA).FullName}, {typeof(Amazon.JSII.Tests.CalculatorNamespace.IStructB).FullName}; received {cast_85d4f8[__idx_94dd05].GetType().FullName}", nameof(unionProperty));
 +                                }
 +                            }
 +                            break;
@@ -24130,25 +24130,6 @@ exports[`Generated code for "jsii-calc": <runtime-type-check-diff>/dotnet/Amazon
 +                    {
 +                        switch (value[__idx_cd4240])
 +                        {
-+                            case object[] cast_e9c63e:
-+                                for (var __idx_cce3ad = 0 ; __idx_cce3ad < cast_e9c63e.Length ; __idx_cce3ad++)
-+                                {
-+                                    switch (cast_e9c63e[__idx_cce3ad])
-+                                    {
-+                                        case Amazon.JSII.Tests.CalculatorNamespace.IStructA cast_e1169c:
-+                                            break;
-+                                        case Amazon.JSII.Tests.CalculatorNamespace.IStructB cast_e1169c:
-+                                            break;
-+                                        case Amazon.JSII.Runtime.Deputy.AnonymousObject cast_e1169c:
-+                                            // Not enough information to type-check...
-+                                            break;
-+                                        case null:
-+                                            throw new System.ArgumentException($"Expected {nameof(value)}[{__idx_cd4240}][{__idx_cce3ad}] to be one of: {typeof(Amazon.JSII.Tests.CalculatorNamespace.IStructA).FullName}, {typeof(Amazon.JSII.Tests.CalculatorNamespace.IStructB).FullName}; received null", nameof(value));
-+                                        default:
-+                                            throw new System.ArgumentException($"Expected {nameof(value)}[{__idx_cd4240}][{__idx_cce3ad}] to be one of: {typeof(Amazon.JSII.Tests.CalculatorNamespace.IStructA).FullName}, {typeof(Amazon.JSII.Tests.CalculatorNamespace.IStructB).FullName}; received {cast_e9c63e[__idx_cce3ad].GetType().FullName}", nameof(value));
-+                                    }
-+                                }
-+                                break;
 +                            case System.Collections.Generic.IDictionary<string, object> cast_e9c63e:
 +                                foreach (var __item_cce3ad in cast_e9c63e)
 +                                {
@@ -24165,6 +24146,25 @@ exports[`Generated code for "jsii-calc": <runtime-type-check-diff>/dotnet/Amazon
 +                                            throw new System.ArgumentException($"Expected {nameof(value)}[{__idx_cd4240}][\\"{__item_cce3ad.Key}\\"] to be one of: {typeof(Amazon.JSII.Tests.CalculatorNamespace.IStructA).FullName}, {typeof(Amazon.JSII.Tests.CalculatorNamespace.IStructB).FullName}; received null", nameof(value));
 +                                        default:
 +                                            throw new System.ArgumentException($"Expected {nameof(value)}[{__idx_cd4240}][\\"{__item_cce3ad.Key}\\"] to be one of: {typeof(Amazon.JSII.Tests.CalculatorNamespace.IStructA).FullName}, {typeof(Amazon.JSII.Tests.CalculatorNamespace.IStructB).FullName}; received {__item_cce3ad.Value.GetType().FullName}", nameof(value));
++                                    }
++                                }
++                                break;
++                            case object[] cast_e9c63e:
++                                for (var __idx_cce3ad = 0 ; __idx_cce3ad < cast_e9c63e.Length ; __idx_cce3ad++)
++                                {
++                                    switch (cast_e9c63e[__idx_cce3ad])
++                                    {
++                                        case Amazon.JSII.Tests.CalculatorNamespace.IStructA cast_e1169c:
++                                            break;
++                                        case Amazon.JSII.Tests.CalculatorNamespace.IStructB cast_e1169c:
++                                            break;
++                                        case Amazon.JSII.Runtime.Deputy.AnonymousObject cast_e1169c:
++                                            // Not enough information to type-check...
++                                            break;
++                                        case null:
++                                            throw new System.ArgumentException($"Expected {nameof(value)}[{__idx_cd4240}][{__idx_cce3ad}] to be one of: {typeof(Amazon.JSII.Tests.CalculatorNamespace.IStructA).FullName}, {typeof(Amazon.JSII.Tests.CalculatorNamespace.IStructB).FullName}; received null", nameof(value));
++                                        default:
++                                            throw new System.ArgumentException($"Expected {nameof(value)}[{__idx_cd4240}][{__idx_cce3ad}] to be one of: {typeof(Amazon.JSII.Tests.CalculatorNamespace.IStructA).FullName}, {typeof(Amazon.JSII.Tests.CalculatorNamespace.IStructB).FullName}; received {cast_e9c63e[__idx_cce3ad].GetType().FullName}", nameof(value));
 +                                    }
 +                                }
 +                                break;
