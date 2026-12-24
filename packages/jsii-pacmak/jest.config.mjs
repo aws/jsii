@@ -10,6 +10,7 @@ const CODE_GENERATOR_TESTS = [
   '<rootDir>/test/targets/go.test.js',
   '<rootDir>/test/targets/version-utils.test.js',
   '<rootDir>/test/targets/dotnet/dotnettyperesolver.test.js',
+  '<rootDir>/test/targets/dotnet/runtime-type-checking.test.js',
   '<rootDir>/test/targets/python/setup-py.test.js',
 ];
 
