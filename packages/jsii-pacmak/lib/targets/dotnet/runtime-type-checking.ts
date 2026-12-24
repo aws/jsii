@@ -66,6 +66,15 @@ export class ParameterValidator {
   }
 }
 
+/**
+ * Sort key for switch cases: `object[]` and its nestings go last, deeper ones
+ * before shallower ones. Every other type keeps its position.
+ */
+function objectArrayRank(dotNetType: string): number {
+  const match = /^object((?:\[\])+)$/.exec(dotNetType);
+  return match ? Number.MAX_SAFE_INTEGER - match[1].length : 0;
+}
+
 abstract class Validation {
   public static forTypeReference(
     argument: string,
@@ -172,7 +181,19 @@ abstract class Validation {
         code.openBlock(`switch (${expression})`);
         for (const type of types) {
           validTypes.push(resolver.toDotNetTypeName(type.spec!));
+        }
 
+        // C# arrays of reference types are covariant, so `case object[]` also
+        // matches a `string[]`, and `case object[][]` a `string[][]`. Emit the
+        // `object` arrays after all other cases, the most deeply nested first,
+        // or the more specific cases are unreachable (error CS8120).
+        const casesInOrder = [...types].sort(
+          (left, right) =>
+            objectArrayRank(resolver.toDotNetType(left.spec!)) -
+            objectArrayRank(resolver.toDotNetType(right.spec!)),
+        );
+
+        for (const type of casesInOrder) {
           /**
            * Filter to remove classes and interfaces from a set of type references that
            * are implied by another entry in the set. Practically this is meant to remove
