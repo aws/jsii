@@ -6144,26 +6144,26 @@ func (j *jsiiProxy_ClassWithJavaReservedWords) Int() *string {
 }
 
 
-func NewClassWithJavaReservedWords(int *string) ClassWithJavaReservedWords {
+func NewClassWithJavaReservedWords(int_ *string) ClassWithJavaReservedWords {
 	_init_.Initialize()
 
 	j := jsiiProxy_ClassWithJavaReservedWords{}
 
 	_jsii_.Create(
 		"jsii-calc.ClassWithJavaReservedWords",
-		[]interface{}{int},
+		[]interface{}{int_},
 		&j,
 	)
 
 	return &j
 }
 
-func NewClassWithJavaReservedWords_Override(c ClassWithJavaReservedWords, int *string) {
+func NewClassWithJavaReservedWords_Override(c ClassWithJavaReservedWords, int_ *string) {
 	_init_.Initialize()
 
 	_jsii_.Create(
 		"jsii-calc.ClassWithJavaReservedWords",
-		[]interface{}{int},
+		[]interface{}{int_},
 		c,
 	)
 }
@@ -30244,17 +30244,17 @@ exports[`Generated code for "jsii-calc": <runtime-type-check-diff>/go/jsiicalc/C
 @@ -27,10 +27,13 @@
  
  
- func NewClassWithJavaReservedWords(int *string) ClassWithJavaReservedWords {
+ func NewClassWithJavaReservedWords(int_ *string) ClassWithJavaReservedWords {
  	_init_.Initialize()
  
-+	if err := validateNewClassWithJavaReservedWordsParameters(int); err != nil {
++	if err := validateNewClassWithJavaReservedWordsParameters(int_); err != nil {
 +		panic(err)
 +	}
  	j := jsiiProxy_ClassWithJavaReservedWords{}
  
  	_jsii_.Create(
  		"jsii-calc.ClassWithJavaReservedWords",
- 		[]interface{}{int},
+ 		[]interface{}{int_},
 @@ -49,10 +52,13 @@
  		c,
  	)
@@ -30291,9 +30291,9 @@ exports[`Generated code for "jsii-calc": <runtime-type-check-diff>/go/jsiicalc/C
 +	return nil
 +}
 +
-+func validateNewClassWithJavaReservedWordsParameters(int *string) error {
-+	if int == nil {
-+		return fmt.Errorf("parameter int is required, but nil was provided")
++func validateNewClassWithJavaReservedWordsParameters(int_ *string) error {
++	if int_ == nil {
++		return fmt.Errorf("parameter int_ is required, but nil was provided")
 +	}
 +
 +	return nil
@@ -30315,7 +30315,7 @@ exports[`Generated code for "jsii-calc": <runtime-type-check-diff>/go/jsiicalc/C
 +	return nil
 +}
 +
-+func validateNewClassWithJavaReservedWordsParameters(int *string) error {
++func validateNewClassWithJavaReservedWordsParameters(int_ *string) error {
 +	return nil
 +}
 +

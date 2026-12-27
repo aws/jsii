@@ -88,6 +88,16 @@ const RESERVED_WORDS: { [word: string]: string } = {
   _: '_arg',
 };
 
+// A parameter is in scope in the whole function body, so it must not shadow the predeclared types (all of
+// them, to be safe), the builtins the body calls, or the `fmt` and `time` packages it imports
+const SHADOWED_WORDS = `
+  any bool byte comparable complex64 complex128 error float32 float64 int int8 int16 int32 int64 rune
+  string uint uint8 uint16 uint32 uint64 uintptr nil append panic fmt time
+`;
+for (const word of SHADOWED_WORDS.trim().split(/\s+/)) {
+  RESERVED_WORDS[word] = `${word}_`;
+}
+
 /*
  * Sanitize reserved words
  */

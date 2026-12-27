@@ -110,3 +110,56 @@ test('qualifies types from a submodule that shares the package name', async () =
     await fs.rm(outDir, { recursive: true });
   }
 });
+
+test('renames parameters that would shadow identifiers used in the body', async () => {
+  const { assembly: spec } = compileJsiiForTest(
+    `export class Thing {
+      public static parse(string: string): string { return string; }
+      public at(time: Date): Date { return time; }
+      public join(...append: string[]): string { return append.join(); }
+      public format(fmt: string): string { return fmt; }
+    }`,
+  );
+
+  const outDir = await fs.mkdtemp(join(tmpdir(), 'pacmak-golang-'));
+  try {
+    const assemblyFile = join(outDir, SPEC_FILE_NAME);
+    await fs.writeFile(
+      assemblyFile,
+      JSON.stringify({
+        ...spec,
+        targets: { go: { moduleName: 'example.test' } },
+      }),
+    );
+    const tarball = join(outDir, 'mock-tarball.tgz');
+    await fs.writeFile(tarball, 'Mock Tarball');
+
+    const assembly = await new TypeSystem().load(assemblyFile);
+    const subject = new Golang({
+      arguments: {},
+      assembly,
+      packageDir: '',
+      rosetta: new RosettaTabletReader(),
+      runtimeTypeChecking: true,
+      targetName: 'golang',
+    });
+    await subject.generateCode(outDir, tarball);
+
+    const thing = await fs.readFile(
+      join(outDir, assembly.name, 'Thing.go'),
+      'utf-8',
+    );
+    // Before, `var returns *string` failed with "string (parameter) is not a type"
+    expect(thing).toContain('func Thing_Parse(string_ *string) *string');
+    expect(thing).toContain('func (t *jsiiProxy_Thing) At(time_ *time.Time)');
+    expect(thing).toContain('for _, a := range append_');
+    // Before, `fmt.Errorf` in the validator resolved against the `*string` parameter
+    const checks = await fs.readFile(
+      join(outDir, assembly.name, 'Thing__checks.go'),
+      'utf-8',
+    );
+    expect(checks).toContain('if fmt_ == nil {');
+  } finally {
+    await fs.rm(outDir, { recursive: true });
+  }
+});
