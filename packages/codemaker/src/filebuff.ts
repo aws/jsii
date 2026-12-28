@@ -21,6 +21,17 @@ export default class FileBuffer {
     const fs = require('fs-extra');
 
     const fullPath = path.join(rootDir, this.filePath);
+    const rel = path.relative(rootDir, fullPath);
+    if (
+      rel === '' ||
+      rel === '..' ||
+      rel.startsWith(`..${path.sep}`) ||
+      path.isAbsolute(rel)
+    ) {
+      throw new Error(
+        `Cannot write outside of root directory: ${this.filePath} resolves to ${fullPath}, which is outside of ${rootDir}`,
+      );
+    }
     await fs.mkdirs(path.dirname(fullPath));
     await fs.writeFile(fullPath, this.buffer);
     return fullPath;
