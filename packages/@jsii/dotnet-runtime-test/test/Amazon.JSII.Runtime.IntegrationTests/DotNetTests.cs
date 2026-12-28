@@ -44,6 +44,22 @@ namespace Amazon.JSII.Runtime.IntegrationTests
             Assert.Equal(123d, dict["Key"]);
         }
 
+        [Fact(DisplayName = Prefix + nameof(NullInsideAnyValues))]
+        public void NullInsideAnyValues()
+        {
+            AllTypes types = new AllTypes();
+            var list = new object?[] { "a", null, "b" };
+
+            types.AnyArrayProperty = list!;
+            Assert.Equal(list, types.AnyArrayProperty);
+
+            types.AnyProperty = list;
+            Assert.Equal(list, types.AnyProperty);
+
+            types.AnyMapProperty = new Dictionary<string, object> { ["list"] = list };
+            Assert.Equal(list, types.AnyMapProperty["list"]);
+        }
+
         [Fact(DisplayName = Prefix + nameof(TestReturnInterfaceFromOverride))]
         public void TestReturnInterfaceFromOverride()
         {

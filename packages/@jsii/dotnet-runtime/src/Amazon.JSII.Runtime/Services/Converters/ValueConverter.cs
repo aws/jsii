@@ -1,5 +1,6 @@
 ﻿using Amazon.JSII.JsonModel.Spec;
 using Amazon.JSII.Runtime.Deputy;
+using Newtonsoft.Json.Linq;
 using System;
 
 namespace Amazon.JSII.Runtime.Services.Converters
@@ -89,7 +90,7 @@ namespace Amazon.JSII.Runtime.Services.Converters
 
         object? ConvertAny(System.Type type, IReferenceMap referenceMap, object? value)
         {
-            if (value == null)
+            if (value == null || (value as JToken)?.Type == JTokenType.Null)
             {
                 return null;
             }

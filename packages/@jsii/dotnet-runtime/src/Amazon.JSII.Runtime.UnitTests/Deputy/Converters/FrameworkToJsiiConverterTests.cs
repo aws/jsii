@@ -673,6 +673,17 @@ namespace Amazon.JSII.Runtime.UnitTests.Deputy.Converters
                 Assert.Null(actual);
             }
 
+            [Fact(DisplayName = _Prefix + nameof(ConvertsJsonNull))]
+            public void ConvertsJsonNull()
+            {
+                var instance = new OptionalValue(new TypeReference(primitive: PrimitiveType.Any));
+
+                bool success = _converter.TryConvert(instance, _referenceMap, JValue.CreateNull(), out object? actual);
+
+                Assert.True(success);
+                Assert.Null(actual);
+            }
+
             [Theory(DisplayName = _Prefix + nameof(ConvertsPrimitive))]
             [InlineData("myString", "myString")]
             [InlineData((ushort)5, (double)5)]
