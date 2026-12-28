@@ -43,7 +43,7 @@ export function md2rst(text: string) {
       // a code block, make sure the current line ends in '::':
       if (!entering && node.next && node.next?.type === 'code_block') {
         doc.transformLastLine((lastLine) => {
-          const appended = lastLine.replace(/[\W]$/, '::');
+          const appended = lastLine.replace(/[.,:;!?]$/, '::');
           if (appended !== lastLine) {
             return appended;
           }
