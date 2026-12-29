@@ -56,6 +56,16 @@ def check_type(argname: str, value: object, expected_type: typing.Any) -> typing
     Typeguard and version detection are loaded on first invocation and cached
     for subsequent calls.
     """
+    # Most checked values are optional properties that were not set. ``None`` is
+    # always valid for a union that includes it, but typeguard still tries the
+    # other members first, building a ``TypeError`` for each one that fails.
+    if (
+        value is None
+        and getattr(expected_type, "__origin__", None) is typing.Union
+        and type(None) in expected_type.__args__
+    ):
+        return None
+
     impl = _resolved_check
     if impl is None:
         impl = _resolve_check()
