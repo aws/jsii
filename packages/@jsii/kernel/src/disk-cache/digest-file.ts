@@ -3,6 +3,7 @@ import { closeSync, openSync, readSync } from 'fs';
 
 const ALGORITHM = 'sha256';
 const BUFFER_SIZE = 16_384;
+const DIGEST_BUFFER_SIZE = 262_144;
 
 /**
  * Computes the digest used to key the cache entry for a file.
@@ -11,7 +12,21 @@ export function digestFile(
   path: string,
   ...comments: readonly string[]
 ): Buffer {
-  return readFileChunks(path, () => undefined, ...comments);
+  const hash = createHash(ALGORITHM);
+  // Nothing retains the data, so a single buffer serves every read. This runs
+  // for each package loaded from the cache, and tarballs can be tens of MB.
+  const buffer = Buffer.allocUnsafe(DIGEST_BUFFER_SIZE);
+
+  const fd = openSync(path, 'r');
+  try {
+    let bytesRead: number;
+    while ((bytesRead = readSync(fd, buffer)) > 0) {
+      hash.update(buffer.subarray(0, bytesRead));
+    }
+  } finally {
+    closeSync(fd);
+  }
+  return finish(hash, comments);
 }
 
 /**
