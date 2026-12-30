@@ -43,6 +43,15 @@ test('code to literal blocks without preceding colon', () => {
   );
 });
 
+test.each([
+  ['code', 'Call `foo()`', 'Call ``foo()`` Example::'],
+  ['emphasis', 'Hello *world*', 'Hello *world* Example::'],
+  ['strong', 'Hello **world**', 'Hello **world** Example::'],
+  ['parentheses', 'Do this (once)', 'Do this (once) Example::'],
+])('code to literal blocks after a line ending in %s', (_, line, expected) => {
+  converts([line, '', '```', 'example', '```'], [expected, '', '   example']);
+});
+
 test('code to literal blocks without preceding line adds the word Example', () => {
   converts(
     ['```', 'example', 'line 2', '```'],
