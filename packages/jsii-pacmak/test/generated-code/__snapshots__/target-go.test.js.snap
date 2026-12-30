@@ -1556,7 +1556,12 @@ type Number interface {
 
 // The jsii proxy struct for Number
 type jsiiProxy_Number struct {
-	jsiiProxy_NumericValue
+	NumericValue
+	jsiiInterfaces_Number
+}
+
+// The interfaces Number implements, embedded one level below its base class
+type jsiiInterfaces_Number struct {
 	jsiiProxy_IDoublable
 }
 
@@ -1607,32 +1612,6 @@ func NewNumber_Override(n Number, value *float64) {
 		[]interface{}{value},
 		n,
 	)
-}
-
-func (n *jsiiProxy_Number) ToString() *string {
-	var returns *string
-
-	_jsii_.Invoke(
-		n,
-		"toString",
-		nil, // no parameters
-		&returns,
-	)
-
-	return returns
-}
-
-func (n *jsiiProxy_Number) TypeName() interface{} {
-	var returns interface{}
-
-	_jsii_.Invoke(
-		n,
-		"typeName",
-		nil, // no parameters
-		&returns,
-	)
-
-	return returns
 }
 
 
@@ -1704,19 +1683,6 @@ func (n *jsiiProxy_NumericValue) ToString() *string {
 	return returns
 }
 
-func (n *jsiiProxy_NumericValue) TypeName() interface{} {
-	var returns interface{}
-
-	_jsii_.Invoke(
-		n,
-		"typeName",
-		nil, // no parameters
-		&returns,
-	)
-
-	return returns
-}
-
 
 `;
 
@@ -1745,19 +1711,8 @@ type Operation interface {
 
 // The jsii proxy struct for Operation
 type jsiiProxy_Operation struct {
-	jsiiProxy_NumericValue
+	NumericValue
 }
-
-func (j *jsiiProxy_Operation) Value() *float64 {
-	var returns *float64
-	_jsii_.Get(
-		j,
-		"value",
-		&returns,
-	)
-	return returns
-}
-
 
 // Deprecated.
 func NewOperation_Override(o Operation) {
@@ -1776,19 +1731,6 @@ func (o *jsiiProxy_Operation) ToString() *string {
 	_jsii_.Invoke(
 		o,
 		"toString",
-		nil, // no parameters
-		&returns,
-	)
-
-	return returns
-}
-
-func (o *jsiiProxy_Operation) TypeName() interface{} {
-	var returns interface{}
-
-	_jsii_.Invoke(
-		o,
-		"typeName",
 		nil, // no parameters
 		&returns,
 	)
@@ -2481,8 +2423,8 @@ func init() {
 		},
 		func() interface{} {
 			j := jsiiProxy_Number{}
-			_jsii_.InitJsiiProxy(&j.jsiiProxy_NumericValue)
-			_jsii_.InitJsiiProxy(&j.jsiiProxy_IDoublable)
+			_jsii_.InitJsiiProxy(&j.NumericValue)
+			_jsii_.InitJsiiProxy(&j.jsiiInterfaces_Number)
 			return &j
 		},
 	)
@@ -2510,7 +2452,7 @@ func init() {
 		},
 		func() interface{} {
 			j := jsiiProxy_Operation{}
-			_jsii_.InitJsiiProxy(&j.jsiiProxy_NumericValue)
+			_jsii_.InitJsiiProxy(&j.NumericValue)
 			return &j
 		},
 	)
@@ -2692,7 +2634,7 @@ exports[`Generated code for "@scope/jsii-calc-lib": <runtime-type-check-diff>/go
 exports[`Generated code for "@scope/jsii-calc-lib": <runtime-type-check-diff>/go/scopejsiicalclib/Number.go.diff 1`] = `
 --- go/scopejsiicalclib/Number.go	--no-runtime-type-checking
 +++ go/scopejsiicalclib/Number.go	--runtime-type-checking
-@@ -54,10 +54,13 @@
+@@ -59,10 +59,13 @@
  // Creates a Number object.
  // Deprecated.
  func NewNumber(value *float64) Number {
@@ -3263,18 +3205,13 @@ type AbstractClass interface {
 
 // The jsii proxy struct for AbstractClass
 type jsiiProxy_AbstractClass struct {
-	jsiiProxy_AbstractClassBase
-	jsiiProxy_IInterfaceImplementedByAbstractClass
+	AbstractClassBase
+	jsiiInterfaces_AbstractClass
 }
 
-func (j *jsiiProxy_AbstractClass) AbstractProperty() *string {
-	var returns *string
-	_jsii_.Get(
-		j,
-		"abstractProperty",
-		&returns,
-	)
-	return returns
+// The interfaces AbstractClass implements, embedded one level below its base class
+type jsiiInterfaces_AbstractClass struct {
+	jsiiProxy_IInterfaceImplementedByAbstractClass
 }
 
 func (j *jsiiProxy_AbstractClass) PropFromInterface() *string {
@@ -3560,27 +3497,7 @@ type Add interface {
 
 // The jsii proxy struct for Add
 type jsiiProxy_Add struct {
-	jsiiProxy_BinaryOperation
-}
-
-func (j *jsiiProxy_Add) Lhs() scopejsiicalclib.NumericValue {
-	var returns scopejsiicalclib.NumericValue
-	_jsii_.Get(
-		j,
-		"lhs",
-		&returns,
-	)
-	return returns
-}
-
-func (j *jsiiProxy_Add) Rhs() scopejsiicalclib.NumericValue {
-	var returns scopejsiicalclib.NumericValue
-	_jsii_.Get(
-		j,
-		"rhs",
-		&returns,
-	)
-	return returns
+	BinaryOperation
 }
 
 func (j *jsiiProxy_Add) Value() *float64 {
@@ -3620,38 +3537,12 @@ func NewAdd_Override(a Add, lhs scopejsiicalclib.NumericValue, rhs scopejsiicalc
 	)
 }
 
-func (a *jsiiProxy_Add) Hello() *string {
-	var returns *string
-
-	_jsii_.Invoke(
-		a,
-		"hello",
-		nil, // no parameters
-		&returns,
-	)
-
-	return returns
-}
-
 func (a *jsiiProxy_Add) ToString() *string {
 	var returns *string
 
 	_jsii_.Invoke(
 		a,
 		"toString",
-		nil, // no parameters
-		&returns,
-	)
-
-	return returns
-}
-
-func (a *jsiiProxy_Add) TypeName() interface{} {
-	var returns interface{}
-
-	_jsii_.Invoke(
-		a,
-		"typeName",
 		nil, // no parameters
 		&returns,
 	)
@@ -4791,6 +4682,11 @@ type BinaryOperation interface {
 // The jsii proxy struct for BinaryOperation
 type jsiiProxy_BinaryOperation struct {
 	internal.Type__scopejsiicalclibOperation
+	jsiiInterfaces_BinaryOperation
+}
+
+// The interfaces BinaryOperation implements, embedded one level below its base class
+type jsiiInterfaces_BinaryOperation struct {
 	internal.Type__scopejsiicalclibIFriendly
 }
 
@@ -4814,16 +4710,6 @@ func (j *jsiiProxy_BinaryOperation) Rhs() scopejsiicalclib.NumericValue {
 	return returns
 }
 
-func (j *jsiiProxy_BinaryOperation) Value() *float64 {
-	var returns *float64
-	_jsii_.Get(
-		j,
-		"value",
-		&returns,
-	)
-	return returns
-}
-
 
 // Creates a BinaryOperation.
 func NewBinaryOperation_Override(b BinaryOperation, lhs scopejsiicalclib.NumericValue, rhs scopejsiicalclib.NumericValue) {
@@ -4842,32 +4728,6 @@ func (b *jsiiProxy_BinaryOperation) Hello() *string {
 	_jsii_.Invoke(
 		b,
 		"hello",
-		nil, // no parameters
-		&returns,
-	)
-
-	return returns
-}
-
-func (b *jsiiProxy_BinaryOperation) ToString() *string {
-	var returns *string
-
-	_jsii_.Invoke(
-		b,
-		"toString",
-		nil, // no parameters
-		&returns,
-	)
-
-	return returns
-}
-
-func (b *jsiiProxy_BinaryOperation) TypeName() interface{} {
-	var returns interface{}
-
-	_jsii_.Invoke(
-		b,
-		"typeName",
 		nil, // no parameters
 		&returns,
 	)
@@ -5028,26 +4888,6 @@ func (j *jsiiProxy_Calculator) Curr() scopejsiicalclib.NumericValue {
 	return returns
 }
 
-func (j *jsiiProxy_Calculator) DecorationPostfixes() *[]*string {
-	var returns *[]*string
-	_jsii_.Get(
-		j,
-		"decorationPostfixes",
-		&returns,
-	)
-	return returns
-}
-
-func (j *jsiiProxy_Calculator) DecorationPrefixes() *[]*string {
-	var returns *[]*string
-	_jsii_.Get(
-		j,
-		"decorationPrefixes",
-		&returns,
-	)
-	return returns
-}
-
 func (j *jsiiProxy_Calculator) Expression() scopejsiicalclib.NumericValue {
 	var returns scopejsiicalclib.NumericValue
 	_jsii_.Get(
@@ -5088,31 +4928,11 @@ func (j *jsiiProxy_Calculator) OperationsMap() *map[string]*[]scopejsiicalclib.N
 	return returns
 }
 
-func (j *jsiiProxy_Calculator) StringStyle() composition.CompositeOperation_CompositionStringStyle {
-	var returns composition.CompositeOperation_CompositionStringStyle
-	_jsii_.Get(
-		j,
-		"stringStyle",
-		&returns,
-	)
-	return returns
-}
-
 func (j *jsiiProxy_Calculator) UnionProperty() interface{} {
 	var returns interface{}
 	_jsii_.Get(
 		j,
 		"unionProperty",
-		&returns,
-	)
-	return returns
-}
-
-func (j *jsiiProxy_Calculator) Value() *float64 {
-	var returns *float64
-	_jsii_.Get(
-		j,
-		"value",
 		&returns,
 	)
 	return returns
@@ -5153,34 +4973,10 @@ func (j *jsiiProxy_Calculator)SetCurr(val scopejsiicalclib.NumericValue) {
 	)
 }
 
-func (j *jsiiProxy_Calculator)SetDecorationPostfixes(val *[]*string) {
-	_jsii_.Set(
-		j,
-		"decorationPostfixes",
-		val,
-	)
-}
-
-func (j *jsiiProxy_Calculator)SetDecorationPrefixes(val *[]*string) {
-	_jsii_.Set(
-		j,
-		"decorationPrefixes",
-		val,
-	)
-}
-
 func (j *jsiiProxy_Calculator)SetMaxValue(val *float64) {
 	_jsii_.Set(
 		j,
 		"maxValue",
-		val,
-	)
-}
-
-func (j *jsiiProxy_Calculator)SetStringStyle(val composition.CompositeOperation_CompositionStringStyle) {
-	_jsii_.Set(
-		j,
-		"stringStyle",
 		val,
 	)
 }
@@ -5231,32 +5027,6 @@ func (c *jsiiProxy_Calculator) ReadUnionValue() *float64 {
 	_jsii_.Invoke(
 		c,
 		"readUnionValue",
-		nil, // no parameters
-		&returns,
-	)
-
-	return returns
-}
-
-func (c *jsiiProxy_Calculator) ToString() *string {
-	var returns *string
-
-	_jsii_.Invoke(
-		c,
-		"toString",
-		nil, // no parameters
-		&returns,
-	)
-
-	return returns
-}
-
-func (c *jsiiProxy_Calculator) TypeName() interface{} {
-	var returns interface{}
-
-	_jsii_.Invoke(
-		c,
-		"typeName",
 		nil, // no parameters
 		&returns,
 	)
@@ -8070,17 +7840,7 @@ type DynamicPropertyBearerChild interface {
 
 // The jsii proxy struct for DynamicPropertyBearerChild
 type jsiiProxy_DynamicPropertyBearerChild struct {
-	jsiiProxy_DynamicPropertyBearer
-}
-
-func (j *jsiiProxy_DynamicPropertyBearerChild) DynamicProperty() *string {
-	var returns *string
-	_jsii_.Get(
-		j,
-		"dynamicProperty",
-		&returns,
-	)
-	return returns
+	DynamicPropertyBearer
 }
 
 func (j *jsiiProxy_DynamicPropertyBearerChild) OriginalValue() *string {
@@ -8088,16 +7848,6 @@ func (j *jsiiProxy_DynamicPropertyBearerChild) OriginalValue() *string {
 	_jsii_.Get(
 		j,
 		"originalValue",
-		&returns,
-	)
-	return returns
-}
-
-func (j *jsiiProxy_DynamicPropertyBearerChild) ValueStore() *string {
-	var returns *string
-	_jsii_.Get(
-		j,
-		"valueStore",
 		&returns,
 	)
 	return returns
@@ -8125,22 +7875,6 @@ func NewDynamicPropertyBearerChild_Override(d DynamicPropertyBearerChild, origin
 		"jsii-calc.DynamicPropertyBearerChild",
 		[]interface{}{originalValue},
 		d,
-	)
-}
-
-func (j *jsiiProxy_DynamicPropertyBearerChild)SetDynamicProperty(val *string) {
-	_jsii_.Set(
-		j,
-		"dynamicProperty",
-		val,
-	)
-}
-
-func (j *jsiiProxy_DynamicPropertyBearerChild)SetValueStore(val *string) {
-	_jsii_.Set(
-		j,
-		"valueStore",
-		val,
 	)
 }
 
@@ -8680,9 +8414,6 @@ type ExternalStruct struct {
 exports[`Generated code for "jsii-calc": <outDir>/go/jsiicalc/FullCombo.go 1`] = `
 package jsiicalc
 
-import (
-	_jsii_ "github.com/aws/jsii-runtime-go/runtime"
-)
 
 type FullCombo interface {
 	BaseClass
@@ -8693,32 +8424,13 @@ type FullCombo interface {
 
 // The jsii proxy struct for FullCombo
 type jsiiProxy_FullCombo struct {
-	jsiiProxy_BaseClass
+	BaseClass
+	jsiiInterfaces_FullCombo
+}
+
+// The interfaces FullCombo implements, embedded one level below its base class
+type jsiiInterfaces_FullCombo struct {
 	jsiiProxy_IIndirectlyImplemented
-}
-
-func (j *jsiiProxy_FullCombo) Property() *string {
-	var returns *string
-	_jsii_.Get(
-		j,
-		"property",
-		&returns,
-	)
-	return returns
-}
-
-
-func (f *jsiiProxy_FullCombo) Method() *float64 {
-	var returns *float64
-
-	_jsii_.Invoke(
-		f,
-		"method",
-		nil, // no parameters
-		&returns,
-	)
-
-	return returns
 }
 
 
@@ -11133,7 +10845,7 @@ type ImplementsInterfaceWithInternalSubclass interface {
 
 // The jsii proxy struct for ImplementsInterfaceWithInternalSubclass
 type jsiiProxy_ImplementsInterfaceWithInternalSubclass struct {
-	jsiiProxy_ImplementsInterfaceWithInternal
+	ImplementsInterfaceWithInternal
 }
 
 func NewImplementsInterfaceWithInternalSubclass() ImplementsInterfaceWithInternalSubclass {
@@ -11157,14 +10869,6 @@ func NewImplementsInterfaceWithInternalSubclass_Override(i ImplementsInterfaceWi
 		"jsii-calc.ImplementsInterfaceWithInternalSubclass",
 		nil, // no parameters
 		i,
-	)
-}
-
-func (i *jsiiProxy_ImplementsInterfaceWithInternalSubclass) Visible() {
-	_jsii_.InvokeVoid(
-		i,
-		"visible",
-		nil, // no parameters
 	)
 }
 
@@ -11270,7 +10974,12 @@ type InbetweenClass interface {
 
 // The jsii proxy struct for InbetweenClass
 type jsiiProxy_InbetweenClass struct {
-	jsiiProxy_PublicClass
+	PublicClass
+	jsiiInterfaces_InbetweenClass
+}
+
+// The interfaces InbetweenClass implements, embedded one level below its base class
+type jsiiInterfaces_InbetweenClass struct {
 	jsiiProxy_IPublicInterface2
 }
 
@@ -11309,14 +11018,6 @@ func (i *jsiiProxy_InbetweenClass) Ciao() *string {
 	)
 
 	return returns
-}
-
-func (i *jsiiProxy_InbetweenClass) Hello() {
-	_jsii_.InvokeVoid(
-		i,
-		"hello",
-		nil, // no parameters
-	)
 }
 
 
@@ -11602,17 +11303,7 @@ type JSII417Derived interface {
 
 // The jsii proxy struct for JSII417Derived
 type jsiiProxy_JSII417Derived struct {
-	jsiiProxy_JSII417PublicBaseOfBase
-}
-
-func (j *jsiiProxy_JSII417Derived) HasRoot() *bool {
-	var returns *bool
-	_jsii_.Get(
-		j,
-		"hasRoot",
-		&returns,
-	)
-	return returns
+	JSII417PublicBaseOfBase
 }
 
 func (j *jsiiProxy_JSII417Derived) Property() *string {
@@ -11677,14 +11368,6 @@ func (j *jsiiProxy_JSII417Derived) Baz() {
 	_jsii_.InvokeVoid(
 		j,
 		"baz",
-		nil, // no parameters
-	)
-}
-
-func (j *jsiiProxy_JSII417Derived) Foo() {
-	_jsii_.InvokeVoid(
-		j,
-		"foo",
 		nil, // no parameters
 	)
 }
@@ -13351,29 +13034,14 @@ type Multiply interface {
 
 // The jsii proxy struct for Multiply
 type jsiiProxy_Multiply struct {
-	jsiiProxy_BinaryOperation
+	BinaryOperation
+	jsiiInterfaces_Multiply
+}
+
+// The interfaces Multiply implements, embedded one level below its base class
+type jsiiInterfaces_Multiply struct {
 	jsiiProxy_IFriendlier
 	jsiiProxy_IRandomNumberGenerator
-}
-
-func (j *jsiiProxy_Multiply) Lhs() scopejsiicalclib.NumericValue {
-	var returns scopejsiicalclib.NumericValue
-	_jsii_.Get(
-		j,
-		"lhs",
-		&returns,
-	)
-	return returns
-}
-
-func (j *jsiiProxy_Multiply) Rhs() scopejsiicalclib.NumericValue {
-	var returns scopejsiicalclib.NumericValue
-	_jsii_.Get(
-		j,
-		"rhs",
-		&returns,
-	)
-	return returns
 }
 
 func (j *jsiiProxy_Multiply) Value() *float64 {
@@ -13439,19 +13107,6 @@ func (m *jsiiProxy_Multiply) Goodbye() *string {
 	return returns
 }
 
-func (m *jsiiProxy_Multiply) Hello() *string {
-	var returns *string
-
-	_jsii_.Invoke(
-		m,
-		"hello",
-		nil, // no parameters
-		&returns,
-	)
-
-	return returns
-}
-
 func (m *jsiiProxy_Multiply) Next() *float64 {
 	var returns *float64
 
@@ -13471,19 +13126,6 @@ func (m *jsiiProxy_Multiply) ToString() *string {
 	_jsii_.Invoke(
 		m,
 		"toString",
-		nil, // no parameters
-		&returns,
-	)
-
-	return returns
-}
-
-func (m *jsiiProxy_Multiply) TypeName() interface{} {
-	var returns interface{}
-
-	_jsii_.Invoke(
-		m,
-		"typeName",
 		nil, // no parameters
 		&returns,
 	)
@@ -13531,18 +13173,13 @@ type Negate interface {
 
 // The jsii proxy struct for Negate
 type jsiiProxy_Negate struct {
-	jsiiProxy_UnaryOperation
-	jsiiProxy_IFriendlier
+	UnaryOperation
+	jsiiInterfaces_Negate
 }
 
-func (j *jsiiProxy_Negate) Operand() scopejsiicalclib.NumericValue {
-	var returns scopejsiicalclib.NumericValue
-	_jsii_.Get(
-		j,
-		"operand",
-		&returns,
-	)
-	return returns
+// The interfaces Negate implements, embedded one level below its base class
+type jsiiInterfaces_Negate struct {
+	jsiiProxy_IFriendlier
 }
 
 func (j *jsiiProxy_Negate) Value() *float64 {
@@ -13625,19 +13262,6 @@ func (n *jsiiProxy_Negate) ToString() *string {
 	_jsii_.Invoke(
 		n,
 		"toString",
-		nil, // no parameters
-		&returns,
-	)
-
-	return returns
-}
-
-func (n *jsiiProxy_Negate) TypeName() interface{} {
-	var returns interface{}
-
-	_jsii_.Invoke(
-		n,
-		"typeName",
 		nil, // no parameters
 		&returns,
 	)
@@ -14851,26 +14475,6 @@ func (j *jsiiProxy_Power) Base() scopejsiicalclib.NumericValue {
 	return returns
 }
 
-func (j *jsiiProxy_Power) DecorationPostfixes() *[]*string {
-	var returns *[]*string
-	_jsii_.Get(
-		j,
-		"decorationPostfixes",
-		&returns,
-	)
-	return returns
-}
-
-func (j *jsiiProxy_Power) DecorationPrefixes() *[]*string {
-	var returns *[]*string
-	_jsii_.Get(
-		j,
-		"decorationPrefixes",
-		&returns,
-	)
-	return returns
-}
-
 func (j *jsiiProxy_Power) Expression() scopejsiicalclib.NumericValue {
 	var returns scopejsiicalclib.NumericValue
 	_jsii_.Get(
@@ -14886,26 +14490,6 @@ func (j *jsiiProxy_Power) Pow() scopejsiicalclib.NumericValue {
 	_jsii_.Get(
 		j,
 		"pow",
-		&returns,
-	)
-	return returns
-}
-
-func (j *jsiiProxy_Power) StringStyle() composition.CompositeOperation_CompositionStringStyle {
-	var returns composition.CompositeOperation_CompositionStringStyle
-	_jsii_.Get(
-		j,
-		"stringStyle",
-		&returns,
-	)
-	return returns
-}
-
-func (j *jsiiProxy_Power) Value() *float64 {
-	var returns *float64
-	_jsii_.Get(
-		j,
-		"value",
 		&returns,
 	)
 	return returns
@@ -14936,56 +14520,6 @@ func NewPower_Override(p Power, base scopejsiicalclib.NumericValue, pow scopejsi
 		[]interface{}{base, pow},
 		p,
 	)
-}
-
-func (j *jsiiProxy_Power)SetDecorationPostfixes(val *[]*string) {
-	_jsii_.Set(
-		j,
-		"decorationPostfixes",
-		val,
-	)
-}
-
-func (j *jsiiProxy_Power)SetDecorationPrefixes(val *[]*string) {
-	_jsii_.Set(
-		j,
-		"decorationPrefixes",
-		val,
-	)
-}
-
-func (j *jsiiProxy_Power)SetStringStyle(val composition.CompositeOperation_CompositionStringStyle) {
-	_jsii_.Set(
-		j,
-		"stringStyle",
-		val,
-	)
-}
-
-func (p *jsiiProxy_Power) ToString() *string {
-	var returns *string
-
-	_jsii_.Invoke(
-		p,
-		"toString",
-		nil, // no parameters
-		&returns,
-	)
-
-	return returns
-}
-
-func (p *jsiiProxy_Power) TypeName() interface{} {
-	var returns interface{}
-
-	_jsii_.Invoke(
-		p,
-		"typeName",
-		nil, // no parameters
-		&returns,
-	)
-
-	return returns
 }
 
 
@@ -16375,7 +15909,7 @@ type StaticHelloChild interface {
 
 // The jsii proxy struct for StaticHelloChild
 type jsiiProxy_StaticHelloChild struct {
-	jsiiProxy_StaticHelloParent
+	StaticHelloParent
 }
 
 func StaticHelloChild_Method() {
@@ -17199,26 +16733,6 @@ type jsiiProxy_Sum struct {
 	internal.Type__compositionCompositeOperation
 }
 
-func (j *jsiiProxy_Sum) DecorationPostfixes() *[]*string {
-	var returns *[]*string
-	_jsii_.Get(
-		j,
-		"decorationPostfixes",
-		&returns,
-	)
-	return returns
-}
-
-func (j *jsiiProxy_Sum) DecorationPrefixes() *[]*string {
-	var returns *[]*string
-	_jsii_.Get(
-		j,
-		"decorationPrefixes",
-		&returns,
-	)
-	return returns
-}
-
 func (j *jsiiProxy_Sum) Expression() scopejsiicalclib.NumericValue {
 	var returns scopejsiicalclib.NumericValue
 	_jsii_.Get(
@@ -17234,26 +16748,6 @@ func (j *jsiiProxy_Sum) Parts() *[]scopejsiicalclib.NumericValue {
 	_jsii_.Get(
 		j,
 		"parts",
-		&returns,
-	)
-	return returns
-}
-
-func (j *jsiiProxy_Sum) StringStyle() composition.CompositeOperation_CompositionStringStyle {
-	var returns composition.CompositeOperation_CompositionStringStyle
-	_jsii_.Get(
-		j,
-		"stringStyle",
-		&returns,
-	)
-	return returns
-}
-
-func (j *jsiiProxy_Sum) Value() *float64 {
-	var returns *float64
-	_jsii_.Get(
-		j,
-		"value",
 		&returns,
 	)
 	return returns
@@ -17284,62 +16778,12 @@ func NewSum_Override(s Sum) {
 	)
 }
 
-func (j *jsiiProxy_Sum)SetDecorationPostfixes(val *[]*string) {
-	_jsii_.Set(
-		j,
-		"decorationPostfixes",
-		val,
-	)
-}
-
-func (j *jsiiProxy_Sum)SetDecorationPrefixes(val *[]*string) {
-	_jsii_.Set(
-		j,
-		"decorationPrefixes",
-		val,
-	)
-}
-
 func (j *jsiiProxy_Sum)SetParts(val *[]scopejsiicalclib.NumericValue) {
 	_jsii_.Set(
 		j,
 		"parts",
 		val,
 	)
-}
-
-func (j *jsiiProxy_Sum)SetStringStyle(val composition.CompositeOperation_CompositionStringStyle) {
-	_jsii_.Set(
-		j,
-		"stringStyle",
-		val,
-	)
-}
-
-func (s *jsiiProxy_Sum) ToString() *string {
-	var returns *string
-
-	_jsii_.Invoke(
-		s,
-		"toString",
-		nil, // no parameters
-		&returns,
-	)
-
-	return returns
-}
-
-func (s *jsiiProxy_Sum) TypeName() interface{} {
-	var returns interface{}
-
-	_jsii_.Invoke(
-		s,
-		"typeName",
-		nil, // no parameters
-		&returns,
-	)
-
-	return returns
 }
 
 
@@ -17364,17 +16808,7 @@ type SupportsNiceJavaBuilder interface {
 
 // The jsii proxy struct for SupportsNiceJavaBuilder
 type jsiiProxy_SupportsNiceJavaBuilder struct {
-	jsiiProxy_SupportsNiceJavaBuilderWithRequiredProps
-}
-
-func (j *jsiiProxy_SupportsNiceJavaBuilder) Bar() *float64 {
-	var returns *float64
-	_jsii_.Get(
-		j,
-		"bar",
-		&returns,
-	)
-	return returns
+	SupportsNiceJavaBuilderWithRequiredProps
 }
 
 func (j *jsiiProxy_SupportsNiceJavaBuilder) Id() *float64 {
@@ -17382,16 +16816,6 @@ func (j *jsiiProxy_SupportsNiceJavaBuilder) Id() *float64 {
 	_jsii_.Get(
 		j,
 		"id",
-		&returns,
-	)
-	return returns
-}
-
-func (j *jsiiProxy_SupportsNiceJavaBuilder) PropId() *string {
-	var returns *string
-	_jsii_.Get(
-		j,
-		"propId",
 		&returns,
 	)
 	return returns
@@ -18269,16 +17693,6 @@ func (j *jsiiProxy_UnaryOperation) Operand() scopejsiicalclib.NumericValue {
 	return returns
 }
 
-func (j *jsiiProxy_UnaryOperation) Value() *float64 {
-	var returns *float64
-	_jsii_.Get(
-		j,
-		"value",
-		&returns,
-	)
-	return returns
-}
-
 
 func NewUnaryOperation_Override(u UnaryOperation, operand scopejsiicalclib.NumericValue) {
 	_init_.Initialize()
@@ -18288,32 +17702,6 @@ func NewUnaryOperation_Override(u UnaryOperation, operand scopejsiicalclib.Numer
 		[]interface{}{operand},
 		u,
 	)
-}
-
-func (u *jsiiProxy_UnaryOperation) ToString() *string {
-	var returns *string
-
-	_jsii_.Invoke(
-		u,
-		"toString",
-		nil, // no parameters
-		&returns,
-	)
-
-	return returns
-}
-
-func (u *jsiiProxy_UnaryOperation) TypeName() interface{} {
-	var returns interface{}
-
-	_jsii_.Invoke(
-		u,
-		"typeName",
-		nil, // no parameters
-		&returns,
-	)
-
-	return returns
 }
 
 
@@ -19703,19 +19091,6 @@ func (c *jsiiProxy_CompositeOperation) ToString() *string {
 	return returns
 }
 
-func (c *jsiiProxy_CompositeOperation) TypeName() interface{} {
-	var returns interface{}
-
-	_jsii_.Invoke(
-		c,
-		"typeName",
-		nil, // no parameters
-		&returns,
-	)
-
-	return returns
-}
-
 
 `;
 
@@ -19892,17 +19267,7 @@ type Derived interface {
 
 // The jsii proxy struct for Derived
 type jsiiProxy_Derived struct {
-	jsiiProxy_Middle
-}
-
-func (j *jsiiProxy_Derived) AddUnrelatedMember() *float64 {
-	var returns *float64
-	_jsii_.Get(
-		j,
-		"addUnrelatedMember",
-		&returns,
-	)
-	return returns
+	Middle
 }
 
 func (j *jsiiProxy_Derived) List() *[]Superclass {
@@ -19947,14 +19312,6 @@ func NewDerived_Override(d Derived) {
 		"jsii-calc.covariantOverrides.classOverrides.Derived",
 		nil, // no parameters
 		d,
-	)
-}
-
-func (j *jsiiProxy_Derived)SetAddUnrelatedMember(val *float64) {
-	_jsii_.Set(
-		j,
-		"addUnrelatedMember",
-		val,
 	)
 }
 
@@ -20023,7 +19380,7 @@ type Middle interface {
 
 // The jsii proxy struct for Middle
 type jsiiProxy_Middle struct {
-	jsiiProxy_Base
+	Base
 }
 
 func (j *jsiiProxy_Middle) AddUnrelatedMember() *float64 {
@@ -20031,26 +19388,6 @@ func (j *jsiiProxy_Middle) AddUnrelatedMember() *float64 {
 	_jsii_.Get(
 		j,
 		"addUnrelatedMember",
-		&returns,
-	)
-	return returns
-}
-
-func (j *jsiiProxy_Middle) List() *[]Superclass {
-	var returns *[]Superclass
-	_jsii_.Get(
-		j,
-		"list",
-		&returns,
-	)
-	return returns
-}
-
-func (j *jsiiProxy_Middle) Something() Superclass {
-	var returns Superclass
-	_jsii_.Get(
-		j,
-		"something",
 		&returns,
 	)
 	return returns
@@ -20089,19 +19426,6 @@ func (j *jsiiProxy_Middle)SetAddUnrelatedMember(val *float64) {
 	)
 }
 
-func (m *jsiiProxy_Middle) CreateSomething() Superclass {
-	var returns Superclass
-
-	_jsii_.Invoke(
-		m,
-		"createSomething",
-		nil, // no parameters
-		&returns,
-	)
-
-	return returns
-}
-
 
 `;
 
@@ -20126,7 +19450,7 @@ type SubSubclass interface {
 
 // The jsii proxy struct for SubSubclass
 type jsiiProxy_SubSubclass struct {
-	jsiiProxy_Subclass
+	Subclass
 }
 
 func (j *jsiiProxy_SubSubclass) Name() *string {
@@ -20224,7 +19548,7 @@ type Subclass interface {
 
 // The jsii proxy struct for Subclass
 type jsiiProxy_Subclass struct {
-	jsiiProxy_Superclass
+	Superclass
 }
 
 func (j *jsiiProxy_Subclass) Name() *string {
@@ -20400,7 +19724,7 @@ func init() {
 		},
 		func() interface{} {
 			j := jsiiProxy_Derived{}
-			_jsii_.InitJsiiProxy(&j.jsiiProxy_Middle)
+			_jsii_.InitJsiiProxy(&j.Middle)
 			return &j
 		},
 	)
@@ -20425,7 +19749,7 @@ func init() {
 		},
 		func() interface{} {
 			j := jsiiProxy_Middle{}
-			_jsii_.InitJsiiProxy(&j.jsiiProxy_Base)
+			_jsii_.InitJsiiProxy(&j.Base)
 			return &j
 		},
 	)
@@ -20439,7 +19763,7 @@ func init() {
 		},
 		func() interface{} {
 			j := jsiiProxy_SubSubclass{}
-			_jsii_.InitJsiiProxy(&j.jsiiProxy_Subclass)
+			_jsii_.InitJsiiProxy(&j.Subclass)
 			return &j
 		},
 	)
@@ -20452,7 +19776,7 @@ func init() {
 		},
 		func() interface{} {
 			j := jsiiProxy_Subclass{}
-			_jsii_.InitJsiiProxy(&j.jsiiProxy_Superclass)
+			_jsii_.InitJsiiProxy(&j.Superclass)
 			return &j
 		},
 	)
@@ -20551,19 +19875,8 @@ type Derived interface {
 
 // The jsii proxy struct for Derived
 type jsiiProxy_Derived struct {
-	jsiiProxy_Base
+	Base
 }
-
-func (j *jsiiProxy_Derived) Prop() *string {
-	var returns *string
-	_jsii_.Get(
-		j,
-		"prop",
-		&returns,
-	)
-	return returns
-}
-
 
 func NewDerived() Derived {
 	_init_.Initialize()
@@ -20586,14 +19899,6 @@ func NewDerived_Override(d Derived) {
 		"jsii-calc.DerivedClassHasNoProperties.Derived",
 		nil, // no parameters
 		d,
-	)
-}
-
-func (j *jsiiProxy_Derived)SetProp(val *string) {
-	_jsii_.Set(
-		j,
-		"prop",
-		val,
 	)
 }
 
@@ -20628,7 +19933,7 @@ func init() {
 		},
 		func() interface{} {
 			j := jsiiProxy_Derived{}
-			_jsii_.InitJsiiProxy(&j.jsiiProxy_Base)
+			_jsii_.InitJsiiProxy(&j.Base)
 			return &j
 		},
 	)
@@ -21388,8 +20693,8 @@ func init() {
 		},
 		func() interface{} {
 			j := jsiiProxy_AbstractClass{}
-			_jsii_.InitJsiiProxy(&j.jsiiProxy_AbstractClassBase)
-			_jsii_.InitJsiiProxy(&j.jsiiProxy_IInterfaceImplementedByAbstractClass)
+			_jsii_.InitJsiiProxy(&j.AbstractClassBase)
+			_jsii_.InitJsiiProxy(&j.jsiiInterfaces_AbstractClass)
 			return &j
 		},
 	)
@@ -21440,7 +20745,7 @@ func init() {
 		},
 		func() interface{} {
 			j := jsiiProxy_Add{}
-			_jsii_.InitJsiiProxy(&j.jsiiProxy_BinaryOperation)
+			_jsii_.InitJsiiProxy(&j.BinaryOperation)
 			return &j
 		},
 	)
@@ -21601,7 +20906,7 @@ func init() {
 		func() interface{} {
 			j := jsiiProxy_BinaryOperation{}
 			_jsii_.InitJsiiProxy(&j.Type__scopejsiicalclibOperation)
-			_jsii_.InitJsiiProxy(&j.Type__scopejsiicalclibIFriendly)
+			_jsii_.InitJsiiProxy(&j.jsiiInterfaces_BinaryOperation)
 			return &j
 		},
 	)
@@ -22046,7 +21351,7 @@ func init() {
 		},
 		func() interface{} {
 			j := jsiiProxy_DynamicPropertyBearerChild{}
-			_jsii_.InitJsiiProxy(&j.jsiiProxy_DynamicPropertyBearer)
+			_jsii_.InitJsiiProxy(&j.DynamicPropertyBearer)
 			return &j
 		},
 	)
@@ -22152,8 +21457,8 @@ func init() {
 		},
 		func() interface{} {
 			j := jsiiProxy_FullCombo{}
-			_jsii_.InitJsiiProxy(&j.jsiiProxy_BaseClass)
-			_jsii_.InitJsiiProxy(&j.jsiiProxy_IIndirectlyImplemented)
+			_jsii_.InitJsiiProxy(&j.BaseClass)
+			_jsii_.InitJsiiProxy(&j.jsiiInterfaces_FullCombo)
 			return &j
 		},
 	)
@@ -22718,7 +22023,7 @@ func init() {
 		},
 		func() interface{} {
 			j := jsiiProxy_ImplementsInterfaceWithInternalSubclass{}
-			_jsii_.InitJsiiProxy(&j.jsiiProxy_ImplementsInterfaceWithInternal)
+			_jsii_.InitJsiiProxy(&j.ImplementsInterfaceWithInternal)
 			return &j
 		},
 	)
@@ -22745,8 +22050,8 @@ func init() {
 		},
 		func() interface{} {
 			j := jsiiProxy_InbetweenClass{}
-			_jsii_.InitJsiiProxy(&j.jsiiProxy_PublicClass)
-			_jsii_.InitJsiiProxy(&j.jsiiProxy_IPublicInterface2)
+			_jsii_.InitJsiiProxy(&j.PublicClass)
+			_jsii_.InitJsiiProxy(&j.jsiiInterfaces_InbetweenClass)
 			return &j
 		},
 	)
@@ -22804,7 +22109,7 @@ func init() {
 		},
 		func() interface{} {
 			j := jsiiProxy_JSII417Derived{}
-			_jsii_.InitJsiiProxy(&j.jsiiProxy_JSII417PublicBaseOfBase)
+			_jsii_.InitJsiiProxy(&j.JSII417PublicBaseOfBase)
 			return &j
 		},
 	)
@@ -23003,9 +22308,8 @@ func init() {
 		},
 		func() interface{} {
 			j := jsiiProxy_Multiply{}
-			_jsii_.InitJsiiProxy(&j.jsiiProxy_BinaryOperation)
-			_jsii_.InitJsiiProxy(&j.jsiiProxy_IFriendlier)
-			_jsii_.InitJsiiProxy(&j.jsiiProxy_IRandomNumberGenerator)
+			_jsii_.InitJsiiProxy(&j.BinaryOperation)
+			_jsii_.InitJsiiProxy(&j.jsiiInterfaces_Multiply)
 			return &j
 		},
 	)
@@ -23023,8 +22327,8 @@ func init() {
 		},
 		func() interface{} {
 			j := jsiiProxy_Negate{}
-			_jsii_.InitJsiiProxy(&j.jsiiProxy_UnaryOperation)
-			_jsii_.InitJsiiProxy(&j.jsiiProxy_IFriendlier)
+			_jsii_.InitJsiiProxy(&j.UnaryOperation)
+			_jsii_.InitJsiiProxy(&j.jsiiInterfaces_Negate)
 			return &j
 		},
 	)
@@ -23482,7 +22786,7 @@ func init() {
 		nil, // no members
 		func() interface{} {
 			j := jsiiProxy_StaticHelloChild{}
-			_jsii_.InitJsiiProxy(&j.jsiiProxy_StaticHelloParent)
+			_jsii_.InitJsiiProxy(&j.StaticHelloParent)
 			return &j
 		},
 	)
@@ -23616,7 +22920,7 @@ func init() {
 		},
 		func() interface{} {
 			j := jsiiProxy_SupportsNiceJavaBuilder{}
-			_jsii_.InitJsiiProxy(&j.jsiiProxy_SupportsNiceJavaBuilderWithRequiredProps)
+			_jsii_.InitJsiiProxy(&j.SupportsNiceJavaBuilderWithRequiredProps)
 			return &j
 		},
 	)
@@ -24054,6 +23358,11 @@ type ExtendAndImplement interface {
 // The jsii proxy struct for ExtendAndImplement
 type jsiiProxy_ExtendAndImplement struct {
 	internal.Type__scopejsiicalclibBaseFor2647
+	jsiiInterfaces_ExtendAndImplement
+}
+
+// The interfaces ExtendAndImplement implements, embedded one level below its base class
+type jsiiInterfaces_ExtendAndImplement struct {
 	internal.Type__scopejsiicalclibIFriendly
 }
 
@@ -24080,14 +23389,6 @@ func NewExtendAndImplement_Override(e ExtendAndImplement, very scopejsiicalcbase
 		"jsii-calc.module2647.ExtendAndImplement",
 		[]interface{}{very},
 		e,
-	)
-}
-
-func (e *jsiiProxy_ExtendAndImplement) Foo(obj jcb.IBaseInterface) {
-	_jsii_.InvokeVoid(
-		e,
-		"foo",
-		[]interface{}{obj},
 	)
 }
 
@@ -24151,7 +23452,7 @@ func init() {
 		func() interface{} {
 			j := jsiiProxy_ExtendAndImplement{}
 			_jsii_.InitJsiiProxy(&j.Type__scopejsiicalclibBaseFor2647)
-			_jsii_.InitJsiiProxy(&j.Type__scopejsiicalclibIFriendly)
+			_jsii_.InitJsiiProxy(&j.jsiiInterfaces_ExtendAndImplement)
 			return &j
 		},
 	)
@@ -24638,20 +23939,14 @@ type Derived interface {
 
 // The jsii proxy struct for Derived
 type jsiiProxy_Derived struct {
-	jsiiProxy_Base
+	Base
+	jsiiInterfaces_Derived
+}
+
+// The interfaces Derived implements, embedded one level below its base class
+type jsiiInterfaces_Derived struct {
 	jsiiProxy_IFoo
 }
-
-func (j *jsiiProxy_Derived) Baz() *float64 {
-	var returns *float64
-	_jsii_.Get(
-		j,
-		"baz",
-		&returns,
-	)
-	return returns
-}
-
 
 func NewDerived() Derived {
 	_init_.Initialize()
@@ -24675,19 +23970,6 @@ func NewDerived_Override(d Derived) {
 		nil, // no parameters
 		d,
 	)
-}
-
-func (d *jsiiProxy_Derived) Bar() *string {
-	var returns *string
-
-	_jsii_.Invoke(
-		d,
-		"bar",
-		nil, // no parameters
-		&returns,
-	)
-
-	return returns
 }
 
 func (d *jsiiProxy_Derived) Zoo() *string {
@@ -24782,8 +24064,8 @@ func init() {
 		},
 		func() interface{} {
 			j := jsiiProxy_Derived{}
-			_jsii_.InitJsiiProxy(&j.jsiiProxy_Base)
-			_jsii_.InitJsiiProxy(&j.jsiiProxy_IFoo)
+			_jsii_.InitJsiiProxy(&j.Base)
+			_jsii_.InitJsiiProxy(&j.jsiiInterfaces_Derived)
 			return &j
 		},
 	)
@@ -24821,7 +24103,12 @@ type Baz interface {
 
 // The jsii proxy struct for Baz
 type jsiiProxy_Baz struct {
-	jsiiProxy_Class3
+	Class3
+	jsiiInterfaces_Baz
+}
+
+// The interfaces Baz implements, embedded one level below its base class
+type jsiiInterfaces_Baz struct {
 	jsiiProxy_IBaz
 }
 
@@ -24849,34 +24136,10 @@ func NewBaz_Override(b Baz) {
 	)
 }
 
-func (b *jsiiProxy_Baz) Bar() {
-	_jsii_.InvokeVoid(
-		b,
-		"bar",
-		nil, // no parameters
-	)
-}
-
 func (b *jsiiProxy_Baz) BazMethod() {
 	_jsii_.InvokeVoid(
 		b,
 		"bazMethod",
-		nil, // no parameters
-	)
-}
-
-func (b *jsiiProxy_Baz) Foo() {
-	_jsii_.InvokeVoid(
-		b,
-		"foo",
-		nil, // no parameters
-	)
-}
-
-func (b *jsiiProxy_Baz) IBaseInterface() {
-	_jsii_.InvokeVoid(
-		b,
-		"iBaseInterface",
 		nil, // no parameters
 	)
 }
@@ -24939,19 +24202,6 @@ func (c *jsiiProxy_Class1) Base() {
 	)
 }
 
-func (c *jsiiProxy_Class1) TypeName() interface{} {
-	var returns interface{}
-
-	_jsii_.Invoke(
-		c,
-		"typeName",
-		nil, // no parameters
-		&returns,
-	)
-
-	return returns
-}
-
 
 `;
 
@@ -25011,19 +24261,6 @@ func NewClass2_Override(c Class2) {
 		nil, // no parameters
 		c,
 	)
-}
-
-func (c *jsiiProxy_Class2) TypeName() interface{} {
-	var returns interface{}
-
-	_jsii_.Invoke(
-		c,
-		"typeName",
-		nil, // no parameters
-		&returns,
-	)
-
-	return returns
 }
 
 
@@ -25320,7 +24557,12 @@ type Resource interface {
 
 // The jsii proxy struct for Resource
 type jsiiProxy_Resource struct {
-	jsiiProxy_Construct
+	Construct
+	jsiiInterfaces_Resource
+}
+
+// The interfaces Resource implements, embedded one level below its base class
+type jsiiInterfaces_Resource struct {
 	jsiiProxy_IResource
 }
 
@@ -25331,14 +24573,6 @@ func NewResource_Override(r Resource) {
 		"jsii-calc.module2702.Resource",
 		nil, // no parameters
 		r,
-	)
-}
-
-func (r *jsiiProxy_Resource) ConstructMethod() {
-	_jsii_.InvokeVoid(
-		r,
-		"constructMethod",
-		nil, // no parameters
 	)
 }
 
@@ -25371,7 +24605,12 @@ type Vpc interface {
 
 // The jsii proxy struct for Vpc
 type jsiiProxy_Vpc struct {
-	jsiiProxy_Resource
+	Resource
+	jsiiInterfaces_Vpc
+}
+
+// The interfaces Vpc implements, embedded one level below its base class
+type jsiiInterfaces_Vpc struct {
 	jsiiProxy_IVpc
 }
 
@@ -25396,22 +24635,6 @@ func NewVpc_Override(v Vpc) {
 		"jsii-calc.module2702.Vpc",
 		nil, // no parameters
 		v,
-	)
-}
-
-func (v *jsiiProxy_Vpc) ConstructMethod() {
-	_jsii_.InvokeVoid(
-		v,
-		"constructMethod",
-		nil, // no parameters
-	)
-}
-
-func (v *jsiiProxy_Vpc) ResourceMethod() {
-	_jsii_.InvokeVoid(
-		v,
-		"resourceMethod",
-		nil, // no parameters
 	)
 }
 
@@ -25457,8 +24680,8 @@ func init() {
 		},
 		func() interface{} {
 			j := jsiiProxy_Baz{}
-			_jsii_.InitJsiiProxy(&j.jsiiProxy_Class3)
-			_jsii_.InitJsiiProxy(&j.jsiiProxy_IBaz)
+			_jsii_.InitJsiiProxy(&j.Class3)
+			_jsii_.InitJsiiProxy(&j.jsiiInterfaces_Baz)
 			return &j
 		},
 	)
@@ -25588,8 +24811,8 @@ func init() {
 		},
 		func() interface{} {
 			j := jsiiProxy_Resource{}
-			_jsii_.InitJsiiProxy(&j.jsiiProxy_Construct)
-			_jsii_.InitJsiiProxy(&j.jsiiProxy_IResource)
+			_jsii_.InitJsiiProxy(&j.Construct)
+			_jsii_.InitJsiiProxy(&j.jsiiInterfaces_Resource)
 			return &j
 		},
 	)
@@ -25603,8 +24826,8 @@ func init() {
 		},
 		func() interface{} {
 			j := jsiiProxy_Vpc{}
-			_jsii_.InitJsiiProxy(&j.jsiiProxy_Resource)
-			_jsii_.InitJsiiProxy(&j.jsiiProxy_IVpc)
+			_jsii_.InitJsiiProxy(&j.Resource)
+			_jsii_.InitJsiiProxy(&j.jsiiInterfaces_Vpc)
 			return &j
 		},
 	)
@@ -25845,7 +25068,7 @@ type SubSubclass interface {
 
 // The jsii proxy struct for SubSubclass
 type jsiiProxy_SubSubclass struct {
-	jsiiProxy_Subclass
+	Subclass
 }
 
 func NewSubSubclass() SubSubclass {
@@ -25889,7 +25112,7 @@ type Subclass interface {
 
 // The jsii proxy struct for Subclass
 type jsiiProxy_Subclass struct {
-	jsiiProxy_Superclass
+	Superclass
 }
 
 func NewSubclass() Subclass {
@@ -25985,7 +25208,7 @@ func init() {
 		nil, // no members
 		func() interface{} {
 			j := jsiiProxy_SubSubclass{}
-			_jsii_.InitJsiiProxy(&j.jsiiProxy_Subclass)
+			_jsii_.InitJsiiProxy(&j.Subclass)
 			return &j
 		},
 	)
@@ -25995,7 +25218,7 @@ func init() {
 		nil, // no members
 		func() interface{} {
 			j := jsiiProxy_Subclass{}
-			_jsii_.InitJsiiProxy(&j.jsiiProxy_Superclass)
+			_jsii_.InitJsiiProxy(&j.Superclass)
 			return &j
 		},
 	)
@@ -27311,9 +26534,6 @@ exports[`Generated code for "jsii-calc": <runtime-type-check-diff>/ 1`] = `
        ┣━ 📄 ConsumersOfThisCrazyTypeSystem.go.diff
        ┣━ 📁 covariantoverrides
        ┃  ┗━ 📁 classoverrides
-       ┃     ┣━ 🆕 Derived__checks.go
-       ┃     ┣━ 🆕 Derived__no_checks.go
-       ┃     ┣━ 📄 Derived.go.diff
        ┃     ┣━ 🆕 Middle__checks.go
        ┃     ┣━ 🆕 Middle__no_checks.go
        ┃     ┣━ 📄 Middle.go.diff
@@ -27335,10 +26555,7 @@ exports[`Generated code for "jsii-calc": <runtime-type-check-diff>/ 1`] = `
        ┣━ 📁 derivedclasshasnoproperties
        ┃  ┣━ 🆕 Base__checks.go
        ┃  ┣━ 🆕 Base__no_checks.go
-       ┃  ┣━ 📄 Base.go.diff
-       ┃  ┣━ 🆕 Derived__checks.go
-       ┃  ┣━ 🆕 Derived__no_checks.go
-       ┃  ┗━ 📄 Derived.go.diff
+       ┃  ┗━ 📄 Base.go.diff
        ┣━ 🆕 DocumentedClass__checks.go
        ┣━ 🆕 DocumentedClass__no_checks.go
        ┣━ 📄 DocumentedClass.go.diff
@@ -27606,7 +26823,7 @@ exports[`Generated code for "jsii-calc": <runtime-type-check-diff>/ 1`] = `
 exports[`Generated code for "jsii-calc": <runtime-type-check-diff>/go/jsiicalc/AbstractClass.go.diff 1`] = `
 --- go/jsiicalc/AbstractClass.go	--no-runtime-type-checking
 +++ go/jsiicalc/AbstractClass.go	--runtime-type-checking
-@@ -50,10 +50,13 @@
+@@ -45,10 +45,13 @@
  		a,
  	)
  }
@@ -27769,7 +26986,7 @@ exports[`Generated code for "jsii-calc": <runtime-type-check-diff>/go/jsiicalc/A
 exports[`Generated code for "jsii-calc": <runtime-type-check-diff>/go/jsiicalc/Add.go.diff 1`] = `
 --- go/jsiicalc/Add.go	--no-runtime-type-checking
 +++ go/jsiicalc/Add.go	--runtime-type-checking
-@@ -62,10 +62,13 @@
+@@ -42,10 +42,13 @@
  
  // Creates a BinaryOperation.
  func NewAdd(lhs scopejsiicalclib.NumericValue, rhs scopejsiicalclib.NumericValue) Add {
@@ -28979,7 +28196,7 @@ exports[`Generated code for "jsii-calc": <runtime-type-check-diff>/go/jsiicalc/B
 exports[`Generated code for "jsii-calc": <runtime-type-check-diff>/go/jsiicalc/Calculator.go.diff 1`] = `
 --- go/jsiicalc/Calculator.go	--no-runtime-type-checking
 +++ go/jsiicalc/Calculator.go	--runtime-type-checking
-@@ -179,10 +179,13 @@
+@@ -139,10 +139,13 @@
  
  // Creates a Calculator object.
  func NewCalculator(props *CalculatorProps) Calculator {
@@ -28993,7 +28210,7 @@ exports[`Generated code for "jsii-calc": <runtime-type-check-diff>/go/jsiicalc/C
  	_jsii_.Create(
  		"jsii-calc.Calculator",
  		[]interface{}{props},
-@@ -202,26 +205,35 @@
+@@ -162,10 +165,13 @@
  		c,
  	)
  }
@@ -29007,40 +28224,7 @@ exports[`Generated code for "jsii-calc": <runtime-type-check-diff>/go/jsiicalc/C
  		"curr",
  		val,
  	)
- }
- 
- func (j *jsiiProxy_Calculator)SetDecorationPostfixes(val *[]*string) {
-+	if err := j.validateSetDecorationPostfixesParameters(val); err != nil {
-+		panic(err)
-+	}
- 	_jsii_.Set(
- 		j,
- 		"decorationPostfixes",
- 		val,
- 	)
- }
- 
- func (j *jsiiProxy_Calculator)SetDecorationPrefixes(val *[]*string) {
-+	if err := j.validateSetDecorationPrefixesParameters(val); err != nil {
-+		panic(err)
-+	}
- 	_jsii_.Set(
- 		j,
- 		"decorationPrefixes",
- 		val,
- 	)
-@@ -234,34 +246,46 @@
- 		val,
- 	)
- }
- 
- func (j *jsiiProxy_Calculator)SetStringStyle(val composition.CompositeOperation_CompositionStringStyle) {
-+	if err := j.validateSetStringStyleParameters(val); err != nil {
-+		panic(err)
-+	}
- 	_jsii_.Set(
- 		j,
- 		"stringStyle",
+@@ -178,26 +184,35 @@
  		val,
  	)
  }
@@ -29076,7 +28260,7 @@ exports[`Generated code for "jsii-calc": <runtime-type-check-diff>/go/jsiicalc/C
  		"mul",
  		[]interface{}{value},
  	)
-@@ -274,10 +298,13 @@
+@@ -210,10 +225,13 @@
  		nil, // no parameters
  	)
  }
@@ -29095,7 +28279,7 @@ exports[`Generated code for "jsii-calc": <runtime-type-check-diff>/go/jsiicalc/C
 exports[`Generated code for "jsii-calc": <runtime-type-check-diff>/go/jsiicalc/Calculator__checks.go.diff 1`] = `
 --- go/jsiicalc/Calculator__checks.go	--no-runtime-type-checking
 +++ go/jsiicalc/Calculator__checks.go	--runtime-type-checking
-@@ -0,0 +1,94 @@
+@@ -0,0 +1,69 @@
 +//go:build !no_runtime_type_checking
 +
 +package jsiicalc
@@ -29105,7 +28289,6 @@ exports[`Generated code for "jsii-calc": <runtime-type-check-diff>/go/jsiicalc/C
 +
 +	_jsii_ "github.com/aws/jsii-runtime-go/runtime"
 +
-+	"github.com/aws/jsii/jsii-calc/go/jsiicalc/v3/composition"
 +	"github.com/aws/jsii/jsii-calc/go/scopejsiicalclib"
 +)
 +
@@ -29135,30 +28318,6 @@ exports[`Generated code for "jsii-calc": <runtime-type-check-diff>/go/jsiicalc/C
 +
 +func (j *jsiiProxy_Calculator) validateSetCurrParameters(val scopejsiicalclib.NumericValue) error {
 +	if val == nil {
-+		return fmt.Errorf("parameter val is required, but nil was provided")
-+	}
-+
-+	return nil
-+}
-+
-+func (j *jsiiProxy_Calculator) validateSetDecorationPostfixesParameters(val *[]*string) error {
-+	if val == nil {
-+		return fmt.Errorf("parameter val is required, but nil was provided")
-+	}
-+
-+	return nil
-+}
-+
-+func (j *jsiiProxy_Calculator) validateSetDecorationPrefixesParameters(val *[]*string) error {
-+	if val == nil {
-+		return fmt.Errorf("parameter val is required, but nil was provided")
-+	}
-+
-+	return nil
-+}
-+
-+func (j *jsiiProxy_Calculator) validateSetStringStyleParameters(val composition.CompositeOperation_CompositionStringStyle) error {
-+	if val == "" {
 +		return fmt.Errorf("parameter val is required, but nil was provided")
 +	}
 +
@@ -29195,7 +28354,7 @@ exports[`Generated code for "jsii-calc": <runtime-type-check-diff>/go/jsiicalc/C
 exports[`Generated code for "jsii-calc": <runtime-type-check-diff>/go/jsiicalc/Calculator__no_checks.go.diff 1`] = `
 --- go/jsiicalc/Calculator__no_checks.go	--no-runtime-type-checking
 +++ go/jsiicalc/Calculator__no_checks.go	--runtime-type-checking
-@@ -0,0 +1,42 @@
+@@ -0,0 +1,30 @@
 +//go:build no_runtime_type_checking
 +
 +package jsiicalc
@@ -29215,18 +28374,6 @@ exports[`Generated code for "jsii-calc": <runtime-type-check-diff>/go/jsiicalc/C
 +}
 +
 +func (j *jsiiProxy_Calculator) validateSetCurrParameters(val scopejsiicalclib.NumericValue) error {
-+	return nil
-+}
-+
-+func (j *jsiiProxy_Calculator) validateSetDecorationPostfixesParameters(val *[]*string) error {
-+	return nil
-+}
-+
-+func (j *jsiiProxy_Calculator) validateSetDecorationPrefixesParameters(val *[]*string) error {
-+	return nil
-+}
-+
-+func (j *jsiiProxy_Calculator) validateSetStringStyleParameters(val composition.CompositeOperation_CompositionStringStyle) error {
 +	return nil
 +}
 +
@@ -31831,7 +30978,7 @@ exports[`Generated code for "jsii-calc": <runtime-type-check-diff>/go/jsiicalc/D
 exports[`Generated code for "jsii-calc": <runtime-type-check-diff>/go/jsiicalc/DynamicPropertyBearerChild.go.diff 1`] = `
 --- go/jsiicalc/DynamicPropertyBearerChild.go	--no-runtime-type-checking
 +++ go/jsiicalc/DynamicPropertyBearerChild.go	--runtime-type-checking
-@@ -55,10 +55,13 @@
+@@ -35,10 +35,13 @@
  
  
  func NewDynamicPropertyBearerChild(originalValue *string) DynamicPropertyBearerChild {
@@ -31845,30 +30992,8 @@ exports[`Generated code for "jsii-calc": <runtime-type-check-diff>/go/jsiicalc/D
  	_jsii_.Create(
  		"jsii-calc.DynamicPropertyBearerChild",
  		[]interface{}{originalValue},
-@@ -77,26 +80,35 @@
+@@ -57,10 +60,13 @@
  		d,
- 	)
- }
- 
- func (j *jsiiProxy_DynamicPropertyBearerChild)SetDynamicProperty(val *string) {
-+	if err := j.validateSetDynamicPropertyParameters(val); err != nil {
-+		panic(err)
-+	}
- 	_jsii_.Set(
- 		j,
- 		"dynamicProperty",
- 		val,
- 	)
- }
- 
- func (j *jsiiProxy_DynamicPropertyBearerChild)SetValueStore(val *string) {
-+	if err := j.validateSetValueStoreParameters(val); err != nil {
-+		panic(err)
-+	}
- 	_jsii_.Set(
- 		j,
- 		"valueStore",
- 		val,
  	)
  }
  
@@ -31886,7 +31011,7 @@ exports[`Generated code for "jsii-calc": <runtime-type-check-diff>/go/jsiicalc/D
 exports[`Generated code for "jsii-calc": <runtime-type-check-diff>/go/jsiicalc/DynamicPropertyBearerChild__checks.go.diff 1`] = `
 --- go/jsiicalc/DynamicPropertyBearerChild__checks.go	--no-runtime-type-checking
 +++ go/jsiicalc/DynamicPropertyBearerChild__checks.go	--runtime-type-checking
-@@ -0,0 +1,40 @@
+@@ -0,0 +1,24 @@
 +//go:build !no_runtime_type_checking
 +
 +package jsiicalc
@@ -31898,22 +31023,6 @@ exports[`Generated code for "jsii-calc": <runtime-type-check-diff>/go/jsiicalc/D
 +func (d *jsiiProxy_DynamicPropertyBearerChild) validateOverrideValueParameters(newValue *string) error {
 +	if newValue == nil {
 +		return fmt.Errorf("parameter newValue is required, but nil was provided")
-+	}
-+
-+	return nil
-+}
-+
-+func (j *jsiiProxy_DynamicPropertyBearerChild) validateSetDynamicPropertyParameters(val *string) error {
-+	if val == nil {
-+		return fmt.Errorf("parameter val is required, but nil was provided")
-+	}
-+
-+	return nil
-+}
-+
-+func (j *jsiiProxy_DynamicPropertyBearerChild) validateSetValueStoreParameters(val *string) error {
-+	if val == nil {
-+		return fmt.Errorf("parameter val is required, but nil was provided")
 +	}
 +
 +	return nil
@@ -31932,7 +31041,7 @@ exports[`Generated code for "jsii-calc": <runtime-type-check-diff>/go/jsiicalc/D
 exports[`Generated code for "jsii-calc": <runtime-type-check-diff>/go/jsiicalc/DynamicPropertyBearerChild__no_checks.go.diff 1`] = `
 --- go/jsiicalc/DynamicPropertyBearerChild__no_checks.go	--no-runtime-type-checking
 +++ go/jsiicalc/DynamicPropertyBearerChild__no_checks.go	--runtime-type-checking
-@@ -0,0 +1,22 @@
+@@ -0,0 +1,14 @@
 +//go:build no_runtime_type_checking
 +
 +package jsiicalc
@@ -31940,14 +31049,6 @@ exports[`Generated code for "jsii-calc": <runtime-type-check-diff>/go/jsiicalc/D
 +// Building without runtime type checking enabled, so all the below just return nil
 +
 +func (d *jsiiProxy_DynamicPropertyBearerChild) validateOverrideValueParameters(newValue *string) error {
-+	return nil
-+}
-+
-+func (j *jsiiProxy_DynamicPropertyBearerChild) validateSetDynamicPropertyParameters(val *string) error {
-+	return nil
-+}
-+
-+func (j *jsiiProxy_DynamicPropertyBearerChild) validateSetValueStoreParameters(val *string) error {
 +	return nil
 +}
 +
@@ -33214,7 +32315,7 @@ exports[`Generated code for "jsii-calc": <runtime-type-check-diff>/go/jsiicalc/I
 exports[`Generated code for "jsii-calc": <runtime-type-check-diff>/go/jsiicalc/JSII417Derived.go.diff 1`] = `
 --- go/jsiicalc/JSII417Derived.go	--no-runtime-type-checking
 +++ go/jsiicalc/JSII417Derived.go	--runtime-type-checking
-@@ -41,10 +41,13 @@
+@@ -31,10 +31,13 @@
  
  
  func NewJSII417Derived(property *string) JSII417Derived {
@@ -33470,7 +32571,7 @@ exports[`Generated code for "jsii-calc": <runtime-type-check-diff>/go/jsiicalc/L
 exports[`Generated code for "jsii-calc": <runtime-type-check-diff>/go/jsiicalc/Multiply.go.diff 1`] = `
 --- go/jsiicalc/Multiply.go	--no-runtime-type-checking
 +++ go/jsiicalc/Multiply.go	--runtime-type-checking
-@@ -72,10 +72,13 @@
+@@ -57,10 +57,13 @@
  
  // Creates a BinaryOperation.
  func NewMultiply(lhs scopejsiicalclib.NumericValue, rhs scopejsiicalclib.NumericValue) Multiply {
@@ -33533,7 +32634,7 @@ exports[`Generated code for "jsii-calc": <runtime-type-check-diff>/go/jsiicalc/M
 exports[`Generated code for "jsii-calc": <runtime-type-check-diff>/go/jsiicalc/Negate.go.diff 1`] = `
 --- go/jsiicalc/Negate.go	--no-runtime-type-checking
 +++ go/jsiicalc/Negate.go	--runtime-type-checking
-@@ -54,10 +54,13 @@
+@@ -49,10 +49,13 @@
  
  
  func NewNegate(operand scopejsiicalclib.NumericValue) Negate {
@@ -34414,7 +33515,7 @@ exports[`Generated code for "jsii-calc": <runtime-type-check-diff>/go/jsiicalc/P
 exports[`Generated code for "jsii-calc": <runtime-type-check-diff>/go/jsiicalc/Power.go.diff 1`] = `
 --- go/jsiicalc/Power.go	--no-runtime-type-checking
 +++ go/jsiicalc/Power.go	--runtime-type-checking
-@@ -115,10 +115,13 @@
+@@ -75,10 +75,13 @@
  
  // Creates a Power operation.
  func NewPower(base scopejsiicalclib.NumericValue, pow scopejsiicalclib.NumericValue) Power {
@@ -34428,48 +33529,12 @@ exports[`Generated code for "jsii-calc": <runtime-type-check-diff>/go/jsiicalc/P
  	_jsii_.Create(
  		"jsii-calc.Power",
  		[]interface{}{base, pow},
-@@ -138,26 +141,35 @@
- 		p,
- 	)
- }
- 
- func (j *jsiiProxy_Power)SetDecorationPostfixes(val *[]*string) {
-+	if err := j.validateSetDecorationPostfixesParameters(val); err != nil {
-+		panic(err)
-+	}
- 	_jsii_.Set(
- 		j,
- 		"decorationPostfixes",
- 		val,
- 	)
- }
- 
- func (j *jsiiProxy_Power)SetDecorationPrefixes(val *[]*string) {
-+	if err := j.validateSetDecorationPrefixesParameters(val); err != nil {
-+		panic(err)
-+	}
- 	_jsii_.Set(
- 		j,
- 		"decorationPrefixes",
- 		val,
- 	)
- }
- 
- func (j *jsiiProxy_Power)SetStringStyle(val composition.CompositeOperation_CompositionStringStyle) {
-+	if err := j.validateSetStringStyleParameters(val); err != nil {
-+		panic(err)
-+	}
- 	_jsii_.Set(
- 		j,
- 		"stringStyle",
- 		val,
- 	)
 `;
 
 exports[`Generated code for "jsii-calc": <runtime-type-check-diff>/go/jsiicalc/Power__checks.go.diff 1`] = `
 --- go/jsiicalc/Power__checks.go	--no-runtime-type-checking
 +++ go/jsiicalc/Power__checks.go	--runtime-type-checking
-@@ -0,0 +1,47 @@
+@@ -0,0 +1,22 @@
 +//go:build !no_runtime_type_checking
 +
 +package jsiicalc
@@ -34477,33 +33542,8 @@ exports[`Generated code for "jsii-calc": <runtime-type-check-diff>/go/jsiicalc/P
 +import (
 +	"fmt"
 +
-+	"github.com/aws/jsii/jsii-calc/go/jsiicalc/v3/composition"
 +	"github.com/aws/jsii/jsii-calc/go/scopejsiicalclib"
 +)
-+
-+func (j *jsiiProxy_Power) validateSetDecorationPostfixesParameters(val *[]*string) error {
-+	if val == nil {
-+		return fmt.Errorf("parameter val is required, but nil was provided")
-+	}
-+
-+	return nil
-+}
-+
-+func (j *jsiiProxy_Power) validateSetDecorationPrefixesParameters(val *[]*string) error {
-+	if val == nil {
-+		return fmt.Errorf("parameter val is required, but nil was provided")
-+	}
-+
-+	return nil
-+}
-+
-+func (j *jsiiProxy_Power) validateSetStringStyleParameters(val composition.CompositeOperation_CompositionStringStyle) error {
-+	if val == "" {
-+		return fmt.Errorf("parameter val is required, but nil was provided")
-+	}
-+
-+	return nil
-+}
 +
 +func validateNewPowerParameters(base scopejsiicalclib.NumericValue, pow scopejsiicalclib.NumericValue) error {
 +	if base == nil {
@@ -34522,24 +33562,12 @@ exports[`Generated code for "jsii-calc": <runtime-type-check-diff>/go/jsiicalc/P
 exports[`Generated code for "jsii-calc": <runtime-type-check-diff>/go/jsiicalc/Power__no_checks.go.diff 1`] = `
 --- go/jsiicalc/Power__no_checks.go	--no-runtime-type-checking
 +++ go/jsiicalc/Power__no_checks.go	--runtime-type-checking
-@@ -0,0 +1,22 @@
+@@ -0,0 +1,10 @@
 +//go:build no_runtime_type_checking
 +
 +package jsiicalc
 +
 +// Building without runtime type checking enabled, so all the below just return nil
-+
-+func (j *jsiiProxy_Power) validateSetDecorationPostfixesParameters(val *[]*string) error {
-+	return nil
-+}
-+
-+func (j *jsiiProxy_Power) validateSetDecorationPrefixesParameters(val *[]*string) error {
-+	return nil
-+}
-+
-+func (j *jsiiProxy_Power) validateSetStringStyleParameters(val composition.CompositeOperation_CompositionStringStyle) error {
-+	return nil
-+}
 +
 +func validateNewPowerParameters(base scopejsiicalclib.NumericValue, pow scopejsiicalclib.NumericValue) error {
 +	return nil
@@ -35531,30 +34559,8 @@ exports[`Generated code for "jsii-calc": <runtime-type-check-diff>/go/jsiicalc/S
 exports[`Generated code for "jsii-calc": <runtime-type-check-diff>/go/jsiicalc/Sum.go.diff 1`] = `
 --- go/jsiicalc/Sum.go	--no-runtime-type-checking
 +++ go/jsiicalc/Sum.go	--runtime-type-checking
-@@ -125,34 +125,46 @@
+@@ -85,10 +85,13 @@
  		s,
- 	)
- }
- 
- func (j *jsiiProxy_Sum)SetDecorationPostfixes(val *[]*string) {
-+	if err := j.validateSetDecorationPostfixesParameters(val); err != nil {
-+		panic(err)
-+	}
- 	_jsii_.Set(
- 		j,
- 		"decorationPostfixes",
- 		val,
- 	)
- }
- 
- func (j *jsiiProxy_Sum)SetDecorationPrefixes(val *[]*string) {
-+	if err := j.validateSetDecorationPrefixesParameters(val); err != nil {
-+		panic(err)
-+	}
- 	_jsii_.Set(
- 		j,
- 		"decorationPrefixes",
- 		val,
  	)
  }
  
@@ -35567,23 +34573,12 @@ exports[`Generated code for "jsii-calc": <runtime-type-check-diff>/go/jsiicalc/S
  		"parts",
  		val,
  	)
- }
- 
- func (j *jsiiProxy_Sum)SetStringStyle(val composition.CompositeOperation_CompositionStringStyle) {
-+	if err := j.validateSetStringStyleParameters(val); err != nil {
-+		panic(err)
-+	}
- 	_jsii_.Set(
- 		j,
- 		"stringStyle",
- 		val,
- 	)
 `;
 
 exports[`Generated code for "jsii-calc": <runtime-type-check-diff>/go/jsiicalc/Sum__checks.go.diff 1`] = `
 --- go/jsiicalc/Sum__checks.go	--no-runtime-type-checking
 +++ go/jsiicalc/Sum__checks.go	--runtime-type-checking
-@@ -0,0 +1,43 @@
+@@ -0,0 +1,18 @@
 +//go:build !no_runtime_type_checking
 +
 +package jsiicalc
@@ -35591,36 +34586,11 @@ exports[`Generated code for "jsii-calc": <runtime-type-check-diff>/go/jsiicalc/S
 +import (
 +	"fmt"
 +
-+	"github.com/aws/jsii/jsii-calc/go/jsiicalc/v3/composition"
 +	"github.com/aws/jsii/jsii-calc/go/scopejsiicalclib"
 +)
 +
-+func (j *jsiiProxy_Sum) validateSetDecorationPostfixesParameters(val *[]*string) error {
-+	if val == nil {
-+		return fmt.Errorf("parameter val is required, but nil was provided")
-+	}
-+
-+	return nil
-+}
-+
-+func (j *jsiiProxy_Sum) validateSetDecorationPrefixesParameters(val *[]*string) error {
-+	if val == nil {
-+		return fmt.Errorf("parameter val is required, but nil was provided")
-+	}
-+
-+	return nil
-+}
-+
 +func (j *jsiiProxy_Sum) validateSetPartsParameters(val *[]scopejsiicalclib.NumericValue) error {
 +	if val == nil {
-+		return fmt.Errorf("parameter val is required, but nil was provided")
-+	}
-+
-+	return nil
-+}
-+
-+func (j *jsiiProxy_Sum) validateSetStringStyleParameters(val composition.CompositeOperation_CompositionStringStyle) error {
-+	if val == "" {
 +		return fmt.Errorf("parameter val is required, but nil was provided")
 +	}
 +
@@ -35632,26 +34602,14 @@ exports[`Generated code for "jsii-calc": <runtime-type-check-diff>/go/jsiicalc/S
 exports[`Generated code for "jsii-calc": <runtime-type-check-diff>/go/jsiicalc/Sum__no_checks.go.diff 1`] = `
 --- go/jsiicalc/Sum__no_checks.go	--no-runtime-type-checking
 +++ go/jsiicalc/Sum__no_checks.go	--runtime-type-checking
-@@ -0,0 +1,22 @@
+@@ -0,0 +1,10 @@
 +//go:build no_runtime_type_checking
 +
 +package jsiicalc
 +
 +// Building without runtime type checking enabled, so all the below just return nil
 +
-+func (j *jsiiProxy_Sum) validateSetDecorationPostfixesParameters(val *[]*string) error {
-+	return nil
-+}
-+
-+func (j *jsiiProxy_Sum) validateSetDecorationPrefixesParameters(val *[]*string) error {
-+	return nil
-+}
-+
 +func (j *jsiiProxy_Sum) validateSetPartsParameters(val *[]scopejsiicalclib.NumericValue) error {
-+	return nil
-+}
-+
-+func (j *jsiiProxy_Sum) validateSetStringStyleParameters(val composition.CompositeOperation_CompositionStringStyle) error {
 +	return nil
 +}
 +
@@ -35660,7 +34618,7 @@ exports[`Generated code for "jsii-calc": <runtime-type-check-diff>/go/jsiicalc/S
 exports[`Generated code for "jsii-calc": <runtime-type-check-diff>/go/jsiicalc/SupportsNiceJavaBuilder.go.diff 1`] = `
 --- go/jsiicalc/SupportsNiceJavaBuilder.go	--no-runtime-type-checking
 +++ go/jsiicalc/SupportsNiceJavaBuilder.go	--runtime-type-checking
-@@ -61,10 +61,13 @@
+@@ -41,10 +41,13 @@
  
  
  func NewSupportsNiceJavaBuilder(id *float64, defaultBar *float64, props *SupportsNiceJavaBuilderProps, rest ...*string) SupportsNiceJavaBuilder {
@@ -37150,67 +36108,10 @@ exports[`Generated code for "jsii-calc": <runtime-type-check-diff>/go/jsiicalc/c
 +
 `;
 
-exports[`Generated code for "jsii-calc": <runtime-type-check-diff>/go/jsiicalc/covariantoverrides/classoverrides/Derived.go.diff 1`] = `
---- go/jsiicalc/covariantoverrides/classoverrides/Derived.go	--no-runtime-type-checking
-+++ go/jsiicalc/covariantoverrides/classoverrides/Derived.go	--runtime-type-checking
-@@ -79,10 +79,13 @@
- 		d,
- 	)
- }
- 
- func (j *jsiiProxy_Derived)SetAddUnrelatedMember(val *float64) {
-+	if err := j.validateSetAddUnrelatedMemberParameters(val); err != nil {
-+		panic(err)
-+	}
- 	_jsii_.Set(
- 		j,
- 		"addUnrelatedMember",
- 		val,
- 	)
-`;
-
-exports[`Generated code for "jsii-calc": <runtime-type-check-diff>/go/jsiicalc/covariantoverrides/classoverrides/Derived__checks.go.diff 1`] = `
---- go/jsiicalc/covariantoverrides/classoverrides/Derived__checks.go	--no-runtime-type-checking
-+++ go/jsiicalc/covariantoverrides/classoverrides/Derived__checks.go	--runtime-type-checking
-@@ -0,0 +1,16 @@
-+//go:build !no_runtime_type_checking
-+
-+package classoverrides
-+
-+import (
-+	"fmt"
-+)
-+
-+func (j *jsiiProxy_Derived) validateSetAddUnrelatedMemberParameters(val *float64) error {
-+	if val == nil {
-+		return fmt.Errorf("parameter val is required, but nil was provided")
-+	}
-+
-+	return nil
-+}
-+
-`;
-
-exports[`Generated code for "jsii-calc": <runtime-type-check-diff>/go/jsiicalc/covariantoverrides/classoverrides/Derived__no_checks.go.diff 1`] = `
---- go/jsiicalc/covariantoverrides/classoverrides/Derived__no_checks.go	--no-runtime-type-checking
-+++ go/jsiicalc/covariantoverrides/classoverrides/Derived__no_checks.go	--runtime-type-checking
-@@ -0,0 +1,10 @@
-+//go:build no_runtime_type_checking
-+
-+package classoverrides
-+
-+// Building without runtime type checking enabled, so all the below just return nil
-+
-+func (j *jsiiProxy_Derived) validateSetAddUnrelatedMemberParameters(val *float64) error {
-+	return nil
-+}
-+
-`;
-
 exports[`Generated code for "jsii-calc": <runtime-type-check-diff>/go/jsiicalc/covariantoverrides/classoverrides/Middle.go.diff 1`] = `
 --- go/jsiicalc/covariantoverrides/classoverrides/Middle.go	--no-runtime-type-checking
 +++ go/jsiicalc/covariantoverrides/classoverrides/Middle.go	--runtime-type-checking
-@@ -74,10 +74,13 @@
+@@ -54,10 +54,13 @@
  		m,
  	)
  }
@@ -37510,63 +36411,6 @@ exports[`Generated code for "jsii-calc": <runtime-type-check-diff>/go/jsiicalc/d
 +// Building without runtime type checking enabled, so all the below just return nil
 +
 +func (j *jsiiProxy_Base) validateSetPropParameters(val *string) error {
-+	return nil
-+}
-+
-`;
-
-exports[`Generated code for "jsii-calc": <runtime-type-check-diff>/go/jsiicalc/derivedclasshasnoproperties/Derived.go.diff 1`] = `
---- go/jsiicalc/derivedclasshasnoproperties/Derived.go	--no-runtime-type-checking
-+++ go/jsiicalc/derivedclasshasnoproperties/Derived.go	--runtime-type-checking
-@@ -50,10 +50,13 @@
- 		d,
- 	)
- }
- 
- func (j *jsiiProxy_Derived)SetProp(val *string) {
-+	if err := j.validateSetPropParameters(val); err != nil {
-+		panic(err)
-+	}
- 	_jsii_.Set(
- 		j,
- 		"prop",
- 		val,
- 	)
-`;
-
-exports[`Generated code for "jsii-calc": <runtime-type-check-diff>/go/jsiicalc/derivedclasshasnoproperties/Derived__checks.go.diff 1`] = `
---- go/jsiicalc/derivedclasshasnoproperties/Derived__checks.go	--no-runtime-type-checking
-+++ go/jsiicalc/derivedclasshasnoproperties/Derived__checks.go	--runtime-type-checking
-@@ -0,0 +1,16 @@
-+//go:build !no_runtime_type_checking
-+
-+package derivedclasshasnoproperties
-+
-+import (
-+	"fmt"
-+)
-+
-+func (j *jsiiProxy_Derived) validateSetPropParameters(val *string) error {
-+	if val == nil {
-+		return fmt.Errorf("parameter val is required, but nil was provided")
-+	}
-+
-+	return nil
-+}
-+
-`;
-
-exports[`Generated code for "jsii-calc": <runtime-type-check-diff>/go/jsiicalc/derivedclasshasnoproperties/Derived__no_checks.go.diff 1`] = `
---- go/jsiicalc/derivedclasshasnoproperties/Derived__no_checks.go	--no-runtime-type-checking
-+++ go/jsiicalc/derivedclasshasnoproperties/Derived__no_checks.go	--runtime-type-checking
-@@ -0,0 +1,10 @@
-+//go:build no_runtime_type_checking
-+
-+package derivedclasshasnoproperties
-+
-+// Building without runtime type checking enabled, so all the below just return nil
-+
-+func (j *jsiiProxy_Derived) validateSetPropParameters(val *string) error {
 +	return nil
 +}
 +
@@ -38104,7 +36948,7 @@ exports[`Generated code for "jsii-calc": <runtime-type-check-diff>/go/jsiicalc/m
 exports[`Generated code for "jsii-calc": <runtime-type-check-diff>/go/jsiicalc/module2647/ExtendAndImplement.go.diff 1`] = `
 --- go/jsiicalc/module2647/ExtendAndImplement.go	--no-runtime-type-checking
 +++ go/jsiicalc/module2647/ExtendAndImplement.go	--runtime-type-checking
-@@ -31,10 +31,13 @@
+@@ -36,10 +36,13 @@
  
  // Deprecated.
  func NewExtendAndImplement(very scopejsiicalcbaseofbase.Very) ExtendAndImplement {
@@ -38118,26 +36962,12 @@ exports[`Generated code for "jsii-calc": <runtime-type-check-diff>/go/jsiicalc/m
  	_jsii_.Create(
  		"jsii-calc.module2647.ExtendAndImplement",
  		[]interface{}{very},
-@@ -54,10 +57,13 @@
- 		e,
- 	)
- }
- 
- func (e *jsiiProxy_ExtendAndImplement) Foo(obj jcb.IBaseInterface) {
-+	if err := e.validateFooParameters(obj); err != nil {
-+		panic(err)
-+	}
- 	_jsii_.InvokeVoid(
- 		e,
- 		"foo",
- 		[]interface{}{obj},
- 	)
 `;
 
 exports[`Generated code for "jsii-calc": <runtime-type-check-diff>/go/jsiicalc/module2647/ExtendAndImplement__checks.go.diff 1`] = `
 --- go/jsiicalc/module2647/ExtendAndImplement__checks.go	--no-runtime-type-checking
 +++ go/jsiicalc/module2647/ExtendAndImplement__checks.go	--runtime-type-checking
-@@ -0,0 +1,27 @@
+@@ -0,0 +1,18 @@
 +//go:build !no_runtime_type_checking
 +
 +package module2647
@@ -38145,17 +36975,8 @@ exports[`Generated code for "jsii-calc": <runtime-type-check-diff>/go/jsiicalc/m
 +import (
 +	"fmt"
 +
-+	"github.com/aws/jsii/jsii-calc/go/jcb"
 +	"github.com/aws/jsii/jsii-calc/go/scopejsiicalcbaseofbase/v2"
 +)
-+
-+func (e *jsiiProxy_ExtendAndImplement) validateFooParameters(obj jcb.IBaseInterface) error {
-+	if obj == nil {
-+		return fmt.Errorf("parameter obj is required, but nil was provided")
-+	}
-+
-+	return nil
-+}
 +
 +func validateNewExtendAndImplementParameters(very scopejsiicalcbaseofbase.Very) error {
 +	if very == nil {
@@ -38170,16 +36991,12 @@ exports[`Generated code for "jsii-calc": <runtime-type-check-diff>/go/jsiicalc/m
 exports[`Generated code for "jsii-calc": <runtime-type-check-diff>/go/jsiicalc/module2647/ExtendAndImplement__no_checks.go.diff 1`] = `
 --- go/jsiicalc/module2647/ExtendAndImplement__no_checks.go	--no-runtime-type-checking
 +++ go/jsiicalc/module2647/ExtendAndImplement__no_checks.go	--runtime-type-checking
-@@ -0,0 +1,14 @@
+@@ -0,0 +1,10 @@
 +//go:build no_runtime_type_checking
 +
 +package module2647
 +
 +// Building without runtime type checking enabled, so all the below just return nil
-+
-+func (e *jsiiProxy_ExtendAndImplement) validateFooParameters(obj jcb.IBaseInterface) error {
-+	return nil
-+}
 +
 +func validateNewExtendAndImplementParameters(very scopejsiicalcbaseofbase.Very) error {
 +	return nil
