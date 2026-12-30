@@ -17,6 +17,7 @@ import {
   GetProperty,
   JSII_RT_ALIAS,
   SetProperty,
+  slugify,
   StaticGetProperty,
   StaticSetProperty,
 } from '../runtime';
@@ -298,7 +299,11 @@ export abstract class GoMethod implements GoTypeMember {
   }
 
   public get instanceArg(): string {
-    return this.parent.name.substring(0, 1).toLowerCase();
+    // The receiver shares a scope with the parameters, so it cannot reuse a parameter's name
+    return slugify(
+      this.parent.name.substring(0, 1).toLowerCase(),
+      this.parameters.map((p) => p.name),
+    );
   }
 
   public get override(): string {
