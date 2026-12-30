@@ -203,19 +203,36 @@ func (c *Client) invoke(method reflect.Value, args []interface{}) (retval reflec
 		return
 	}
 
-	// Convert the arguments, if any...
-	callArgs := make([]reflect.Value, len(args))
 	methodType := method.Type()
 	numIn := methodType.NumIn()
+
+	// JavaScript code may leave out trailing optional arguments, but Go requires
+	// a value for every non-variadic parameter.
+	numFixed := numIn
+	if methodType.IsVariadic() {
+		numFixed--
+	}
+	for len(args) < numFixed {
+		args = append(args, nil)
+	}
+
+	// Convert the arguments, if any...
+	callArgs := make([]reflect.Value, len(args))
 	for i, arg := range args {
 		var argType reflect.Type
-		if i < numIn {
+		if i < numFixed {
 			argType = methodType.In(i)
 		} else if methodType.IsVariadic() {
-			argType = methodType.In(i - 1)
+			// The variadic parameter is a slice, each argument is one of its elements.
+			argType = methodType.In(numFixed).Elem()
 		} else {
 			err = fmt.Errorf("too many arguments received %d for %d", len(args), numIn)
 			return
+		}
+		if arg == nil {
+			// Undefined is nil (or an empty enum), never a pointer to a zero-value.
+			callArgs[i] = reflect.Zero(argType)
+			continue
 		}
 		if argType.Kind() == reflect.Ptr {
 			callArgs[i] = reflect.New(argType.Elem())
