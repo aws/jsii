@@ -45,6 +45,7 @@ export class Kernel {
 
   readonly #assemblies = new Map<string, Assembly>();
   readonly #objects = new ObjectTable(this.#typeInfoForFqn.bind(this));
+  readonly #waiters = new Set<() => void>();
   readonly #cbs = new Map<string, Callback>();
   readonly #waiting = new Map<string, Callback>();
   readonly #promises = new Map<string, AsyncInvocation>();
@@ -490,12 +491,24 @@ export class Kernel {
     // since we are planning to resolve this promise in a different scope
     // we need to handle rejections here [1]
     // [1]: https://stackoverflow.com/questions/40920179/should-i-refrain-from-handling-promise-rejection-asynchronously/40921505
-    promise.catch((_) => undefined);
+    const invocation: AsyncInvocation = { promise, method, settled: false };
+    const settle = () => {
+      invocation.settled = true;
+      this.#wakeWaiters();
+    };
+    void promise.then(settle, settle);
 
     const prid = this.#makeprid();
-    this.#promises.set(prid, { promise, method });
+    this.#promises.set(prid, invocation);
 
     return { promiseid: prid };
+  }
+
+  #wakeWaiters(): void {
+    for (const wake of this.#waiters) {
+      wake();
+    }
+    this.#waiters.clear();
   }
 
   public async end(req: api.EndRequest): Promise<api.EndResponse> {
@@ -506,6 +519,20 @@ export class Kernel {
     const storedPromise = this.#promises.get(promiseid);
     if (storedPromise == null) {
       throw new JsiiFault(`Cannot find promise with ID: ${promiseid}`);
+    }
+    // A callback may arrive after the client's last empty callbacks() poll.
+    // Keep the promise registered until the client has serviced the queue.
+    if (req.interruptible) {
+      while (!storedPromise.settled && !this.#cbs.size) {
+        // Each wake may be for a different promise. Recheck before waiting again.
+        // eslint-disable-next-line no-await-in-loop
+        await new Promise<void>((resolve) => {
+          this.#waiters.add(resolve);
+        });
+      }
+      if (this.#cbs.size) {
+        return { pending: true, result: undefined };
+      }
     }
     const { promise, method } = storedPromise;
 
@@ -976,7 +1003,7 @@ export class Kernel {
         writable: false,
         value: (...methodArgs: any[]) => {
           this.#debug('invoke async method override', override);
-          const args = this.#toSandboxValues(
+          const args = this.#fromSandboxValues(
             methodArgs,
             methodContext,
             methodInfo.parameters,
@@ -992,6 +1019,7 @@ export class Kernel {
               succeed,
               fail,
             });
+            this.#wakeWaiters();
           });
         },
       });
@@ -1586,6 +1614,7 @@ interface Callback {
 }
 
 interface AsyncInvocation {
+  settled: boolean;
   method: spec.Method;
   promise: Promise<any>;
 }

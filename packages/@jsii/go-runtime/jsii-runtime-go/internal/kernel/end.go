@@ -1,10 +1,12 @@
 package kernel
 
 type EndProps struct {
-	PromiseID string `json:"promiseid"`
+	Interruptible bool   `json:"interruptible,omitempty"`
+	PromiseID     string `json:"promiseid"`
 }
 
 type EndResponse struct {
+	Pending bool `json:"pending"`
 	kernelResponse
 	Result interface{} `json:"result"`
 }

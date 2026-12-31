@@ -469,6 +469,7 @@ namespace Amazon.JSII.Runtime.IntegrationTests
         {
             TwoOverrides obj = new TwoOverrides();
             Assert.Equal(684d, obj.CallMe());
+            Assert.Equal(684d, obj.CallMeDoublePromise());
         }
 
         [Fact(DisplayName = Prefix + nameof(AsyncOverrideErrorPropagates))]

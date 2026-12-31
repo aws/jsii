@@ -358,11 +358,11 @@ export class AsyncVirtualMethods {
    * after an "immediates" cycle.
    */
   public async callMeDoublePromise() {
-    return new Promise<number>((ok, ko) => {
-      setImmediate(() => {
-        this.callMe().then(ok, ko);
-      });
-    });
+    for (let turn = 0; turn < 4; turn++) {
+      // eslint-disable-next-line no-await-in-loop -- let the host enter end before calling the override
+      await new Promise<void>((resolve) => setImmediate(resolve));
+    }
+    return this.callMe();
   }
 
   public dontOverrideMe() {

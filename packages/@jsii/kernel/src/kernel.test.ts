@@ -749,6 +749,71 @@ defineTest(
   },
 );
 
+defineTest(
+  'interruptible end resumes after late callbacks',
+  async (sandbox) => {
+    const obj = sandbox.create({
+      fqn: 'jsii-calc.AsyncVirtualMethods',
+      overrides: [{ method: 'overrideMeToo' }, { method: 'overrideMe' }],
+    });
+    const req = {
+      ...sandbox.begin({ objref: obj, method: 'callMeDoublePromise' }),
+      interruptible: true,
+    };
+    expect(sandbox.callbacks().callbacks).toHaveLength(0);
+    for (const result of [666, 101]) {
+      // The first override arrives after several event loop turns.
+      // eslint-disable-next-line no-await-in-loop -- the next override depends on this result
+      expect((await sandbox.end(req)).pending).toBe(true);
+      const { callbacks } = sandbox.callbacks();
+      expect(callbacks).toHaveLength(1);
+      sandbox.complete({ cbid: callbacks[0].cbid, result });
+    }
+    expect((await sandbox.end(req)).result).toBe(775);
+  },
+);
+
+defineTest('interruptible end propagates a late rejection', async (sandbox) => {
+  const obj = sandbox.create({
+    fqn: 'jsii-calc.AsyncVirtualMethods',
+    overrides: [{ method: 'overrideMe' }],
+  });
+  const req = {
+    ...sandbox.begin({ objref: obj, method: 'callMeDoublePromise' }),
+    interruptible: true,
+  };
+  expect((await sandbox.end(req)).pending).toBe(true);
+  const [callback] = sandbox.callbacks().callbacks;
+  sandbox.complete({ cbid: callback.cbid, err: 'late failure' });
+  await expect(sandbox.end(req)).rejects.toThrow('late failure');
+  await expect(sandbox.end(req)).rejects.toThrow('Cannot find promise');
+});
+
+defineTest(
+  'interruptible end keeps concurrent results distinct',
+  async (sandbox) => {
+    const objref = sandbox.create({
+      fqn: 'jsii-calc.AsyncVirtualMethods',
+      overrides: [{ method: 'overrideMe' }],
+    });
+    const requests = [0, 1].map(() => ({
+      ...sandbox.begin({ objref, method: 'callMeDoublePromise' }),
+      interruptible: true,
+    }));
+    const waits = requests.map((req) => sandbox.end(req));
+    for (const response of await Promise.all(waits)) {
+      expect(response.pending).toBe(true);
+    }
+    await processPendingPromises();
+    const { callbacks } = sandbox.callbacks();
+    expect(callbacks).toHaveLength(2);
+    sandbox.complete({ cbid: callbacks[1].cbid, result: 20 });
+    expect((await sandbox.end(requests[1])).result).toBe(28);
+    sandbox.complete({ cbid: callbacks[0].cbid, result: 10 });
+    expect((await sandbox.end(requests[0])).result).toBe(18);
+  },
+);
+
 defineTest('async overrides: two overrides', async (sandbox) => {
   const obj = sandbox.create({
     fqn: 'jsii-calc.AsyncVirtualMethods',
@@ -814,23 +879,8 @@ defineTest('async methods: sinvoke rejects async methods', (sandbox) => {
   ).toThrow(/is an async method, use "sbegin" instead/);
 });
 
-/**
- * This test simulates a sitation where an async method is called, which invokes
- * an async override in return, but the override's promise is not called synchronously
- * but rather within the "next tick". This can happen (at the discression of the runtime
- * and we should verify that the @jsii/runtime (or any runtime for that matter) "processes"
- * promises after a "begin" invocation in order to make sure any callbacks are queued.
- *
- * This is also relevant immediate after a "complete" invocation, which fulfills an async
- * promise and may subsequently queue more callbacks before one can "end" the original
- * async request.
- *
- * Yes, this is hairy.
- *
- * host.ts#93 is where this is implemented in the runtime.
- */
 defineTest(
-  'async overrides - process promises after "begin"',
+  'nested async calls can finish while an outer override is pending',
   async (sandbox) => {
     const obj = sandbox.create({
       fqn: 'jsii-calc.AsyncVirtualMethods',
@@ -842,10 +892,10 @@ defineTest(
 
     const p1 = sandbox.begin({ objref: obj, method: 'callMeDoublePromise' });
 
-    // this is needed in order to cycle through another event loop so
-    // that promises that are lazily called will be processed (nothing ensures
-    // that the promise callback will be invokes synchronously).
-    await processPendingPromises();
+    // end yields the outer promise to the host while it runs the nested call.
+    expect((await sandbox.end({ ...p1, interruptible: true })).pending).toBe(
+      true,
+    );
 
     const callbacks1 = sandbox.callbacks();
 

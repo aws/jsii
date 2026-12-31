@@ -14,6 +14,9 @@ namespace Amazon.JSII.JsonModel.Api.Request
         [JsonProperty("api")]
         public string Api { get; } = "end";
 
+        [JsonProperty("interruptible", DefaultValueHandling = DefaultValueHandling.Ignore)]
+        public bool Interruptible { get; set; }
+
         [JsonProperty("promiseid")]
         public string PromiseId { get; }
     }

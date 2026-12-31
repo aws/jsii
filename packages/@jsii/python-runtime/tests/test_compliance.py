@@ -548,6 +548,7 @@ def test_async_override_can_call_super():
 def test_multiple_async_methods_can_be_overridden():
     obj = TwoOverrides()
     assert obj.call_me() == 684
+    assert obj.call_me_double_promise() == 684
 
 
 def test_async_override_error_propagates():

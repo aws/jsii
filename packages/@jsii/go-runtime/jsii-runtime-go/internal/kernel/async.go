@@ -29,7 +29,12 @@ func (c *Client) Await(promiseID string) (EndResponse, error) {
 			return EndResponse{}, err
 		}
 		if len(res.Callbacks) == 0 {
-			break
+			// Keep servicing overrides that arrive after the last empty poll.
+			end, err := c.End(EndProps{PromiseID: promiseID, Interruptible: true})
+			if err != nil || !end.Pending {
+				return end, err
+			}
+			continue
 		}
 		for _, cb := range res.Callbacks {
 			if err := cb.complete(); err != nil {
@@ -37,8 +42,6 @@ func (c *Client) Await(promiseID string) (EndResponse, error) {
 			}
 		}
 	}
-
-	return c.End(EndProps{PromiseID: promiseID})
 }
 
 // complete runs the callback in the host and reports the outcome to the

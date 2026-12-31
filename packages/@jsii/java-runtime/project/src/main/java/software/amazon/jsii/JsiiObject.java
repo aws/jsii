@@ -228,7 +228,7 @@ public class JsiiObject implements JsiiSerializable {
 
         engine.processAllPendingCallbacks();
 
-        return JsiiObjectMapper.treeToValue(client.endAsyncMethod(promise), nativeType);
+        return JsiiObjectMapper.treeToValue(client.endAsyncMethod(promise, engine::processAllPendingCallbacks), nativeType);
     }
 
     /**
