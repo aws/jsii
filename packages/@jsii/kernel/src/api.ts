@@ -207,10 +207,14 @@ export interface BeginResponse {
 }
 
 export interface EndRequest {
+  /** Return control to the client when another callback needs servicing. */
+  readonly interruptible?: boolean;
   readonly promiseid: string;
 }
 
 export interface EndResponse {
+  /** The promise is retained. Drain callbacks and retry end. */
+  readonly pending?: boolean;
   readonly result: any;
 }
 

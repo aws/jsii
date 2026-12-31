@@ -749,6 +749,25 @@ defineTest(
   },
 );
 
+defineTest('interruptible end resumes after late callbacks', async (sandbox) => {
+  const obj = sandbox.create({
+    fqn: 'jsii-calc.AsyncVirtualMethods',
+    overrides: [{ method: 'overrideMeToo' }, { method: 'overrideMe' }],
+  });
+  const req = {
+    ...sandbox.begin({ objref: obj, method: 'callMe' }),
+    interruptible: true,
+  };
+  for (const result of [666, 101]) {
+    // The second override is queued by a microtask after end starts waiting.
+    expect((await sandbox.end(req)).pending).toBe(true);
+    const { callbacks } = sandbox.callbacks();
+    expect(callbacks).toHaveLength(1);
+    sandbox.complete({ cbid: callbacks[0].cbid, result });
+  }
+  expect((await sandbox.end(req)).result).toBe(775);
+});
+
 defineTest('async overrides: two overrides', async (sandbox) => {
   const obj = sandbox.create({
     fqn: 'jsii-calc.AsyncVirtualMethods',

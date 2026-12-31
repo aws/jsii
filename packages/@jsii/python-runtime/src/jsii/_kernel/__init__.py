@@ -28,6 +28,7 @@ from .types import (
     CreateResponse,
     DeleteRequest,
     EndRequest,
+    EndResponse,
     EnumRef,
     GetRequest,
     GetResponse,
@@ -470,8 +471,15 @@ class Kernel(metaclass=Singleton):
         if isinstance(promise, Callback):
             promise = _callback_till_result(self, promise, BeginResponse)
 
-        callbacks = self.provider.callbacks(CallbacksRequest()).callbacks
-        while callbacks:
+        while True:
+            response = self.provider.end(
+                EndRequest(promiseid=promise.promiseid, interruptible=True)
+            )
+            if isinstance(response, Callback):
+                response = _callback_till_result(self, response, EndResponse)
+            if not response.pending:
+                return response.result
+            callbacks = self.provider.callbacks(CallbacksRequest()).callbacks
             for callback in callbacks:
                 try:
                     result = _handle_callback(self, callback)
@@ -486,10 +494,6 @@ class Kernel(metaclass=Singleton):
                     )
 
                 assert complete.cbid == callback.cbid
-
-            callbacks = self.provider.callbacks(CallbacksRequest()).callbacks
-
-        return self.provider.end(EndRequest(promiseid=promise.promiseid)).result
 
     def stats(self):
         resp = self.provider.stats(StatsRequest())
