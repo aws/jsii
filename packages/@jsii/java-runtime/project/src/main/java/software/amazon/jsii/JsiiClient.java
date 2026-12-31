@@ -224,13 +224,22 @@ public final class JsiiClient {
      * @return The method return value.
      */
     public JsonNode endAsyncMethod(final JsiiPromise promise) {
+        return endAsyncMethod(promise, null);
+    }
+
+    JsonNode endAsyncMethod(final JsiiPromise promise, final Runnable drainCallbacks) {
         ObjectNode req = makeRequest("end");
         req.put("promiseid", promise.getPromiseId());
-        JsonNode resp = this.runtime.requestResponse(req);
-        if (resp == null) {
-            return null; // result is null
+        if (drainCallbacks != null) {
+            req.put("interruptible", true);
         }
-        return resp.get("result");
+        while (true) {
+            JsonNode resp = this.runtime.requestResponse(req);
+            if (resp == null || drainCallbacks == null || !resp.path("pending").asBoolean()) {
+                return resp == null ? null : resp.get("result");
+            }
+            drainCallbacks.run();
+        }
     }
 
     /**

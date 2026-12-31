@@ -1,4 +1,5 @@
 using Amazon.JSII.JsonModel.Api;
+using Amazon.JSII.JsonModel.Api.Request;
 using Amazon.JSII.JsonModel.Api.Response;
 using Amazon.JSII.JsonModel.Spec;
 using Amazon.JSII.Runtime.Services;
@@ -308,9 +309,15 @@ namespace Amazon.JSII.Runtime.Deputy
                 {
                     var beginResponse = beginFunc(client, args);
 
-                    InvokeCallbacks();
+                    var request = new EndRequest(beginResponse.PromiseId) { Interruptible = true };
+                    EndResponse response;
+                    do
+                    {
+                        InvokeCallbacks();
+                        response = client.End(request);
+                    } while (response.Pending);
 
-                    return client.End(beginResponse.PromiseId).Result;
+                    return response.Result;
                 }
 
                 var invokeResponse = invokeFunc(client, args);

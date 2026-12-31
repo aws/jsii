@@ -1063,6 +1063,7 @@ func (suite *ComplianceSuite) TestMultipleAsyncMethodsCanBeOverridden() {
 
 	obj := twoOverrides.New()
 	require.Equal(t, 684.0, *obj.CallMe())
+	require.Equal(t, 684.0, *obj.CallMeDoublePromise())
 }
 
 func (suite *ComplianceSuite) TestSetterOverrideCanCallSuper() {

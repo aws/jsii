@@ -147,11 +147,13 @@ class BeginResponse:
 @attr.s(auto_attribs=True, frozen=True, slots=True)
 class EndRequest:
     promiseid: str
+    interruptible: bool = False
 
 
 @attr.s(auto_attribs=True, frozen=True, slots=True)
 class EndResponse:
     result: Optional[Any] = None
+    pending: bool = False
 
 
 @attr.s(auto_attribs=True, frozen=True, slots=True)
@@ -217,6 +219,7 @@ KernelRequest = Union[
 
 KernelResponse = Union[
     BeginResponse,
+    EndResponse,
     LoadResponse,
     CreateResponse,
     DeleteResponse,

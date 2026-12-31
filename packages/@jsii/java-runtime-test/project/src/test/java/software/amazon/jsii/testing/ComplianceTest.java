@@ -400,6 +400,7 @@ public class ComplianceTest {
     public void multipleAsyncMethodsCanBeOverridden() {
         TwoOverrides obj = new TwoOverrides();
         assertEquals(684, obj.callMe());
+        assertEquals(684, obj.callMeDoublePromise());
     }
 
     @Test

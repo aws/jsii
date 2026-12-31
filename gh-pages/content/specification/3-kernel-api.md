@@ -540,19 +540,33 @@ interface EndRequest {
   /** The promiseid that was returned from the corresponding `begin` or `sbegin` call. */
   promiseid: string;
 
+  /** Yield to the host if an asynchronous callback needs servicing. */
+  interruptible?: boolean;
+
   // The discriminator
   api: 'end';
 }
 ```
 
-This will result in the promise being awaited and then resolved:
+By default the kernel waits for the promise to settle. A host that supports asynchronous overrides should set
+`interruptible: true`. An empty `callbacks` response only describes the queue at the time of the request. A timer
+or I/O completion may enqueue another callback while the host is waiting for `end`.
 
 ```ts
 interface EndResponse {
+  /** When true, the promise is retained and result is absent. */
+  pending?: boolean;
+
   /** The resolved value of the promise, absent if the promise resolves to no value */
   result?: any;
 }
 ```
+
+On `pending: true`, the host must drain `callbacks`, report each outcome with `complete`, and repeat `end` with
+the same `promiseid` and `interruptible: true`. The queue is shared across invocations. The host must service all
+returned callbacks, including those for other promises. A final response consumes the promise, even when it
+has no result. A rejection is returned as an error. Synchronous callbacks can also interrupt the exchange and
+use the usual synchronous callback protocol.
 
 There is no static form of `end`. The `promiseid` alone identifies the promise, independent of whether it was made by an
 instance (`begin`) or a static (`sbegin`) method, so the same `end` call collects the result of both.

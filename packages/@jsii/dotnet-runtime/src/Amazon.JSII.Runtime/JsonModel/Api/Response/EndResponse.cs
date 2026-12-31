@@ -10,6 +10,9 @@ namespace Amazon.JSII.JsonModel.Api.Response
             Result = result;
         }
 
+        [JsonProperty("pending", DefaultValueHandling = DefaultValueHandling.Ignore)]
+        public bool Pending { get; private set; }
+
         [JsonProperty("result", NullValueHandling = NullValueHandling.Ignore)]
         public object? Result { get; }
     }
