@@ -559,6 +559,17 @@ namespace Amazon.JSII.Runtime.UnitTests.Deputy.Converters
                 Assert.Null(actual);
             }
 
+            [Fact(DisplayName = _Prefix + nameof(ConvertsJsonNull))]
+            public void ConvertsJsonNull()
+            {
+                var instance = new OptionalValue(new TypeReference(primitive: PrimitiveType.Any));
+
+                bool success = _converter.TryConvert(instance, typeof(object), _referenceMap, JValue.CreateNull(), out object? actual);
+
+                Assert.True(success);
+                Assert.Null(actual);
+            }
+
             [Theory(DisplayName = _Prefix + nameof(ConvertsPrimitive))]
             [InlineData("myString", "myString")]
             [InlineData((ushort)5, (double)5)]
@@ -644,6 +655,18 @@ namespace Amazon.JSII.Runtime.UnitTests.Deputy.Converters
                 Assert.Collection((object[])actual!,
                     element => Assert.Equal("myValue", element)
                 );
+            }
+
+            [Fact(DisplayName = _Prefix + nameof(ConvertsArrayWithNull))]
+            public void ConvertsArrayWithNull()
+            {
+                var instance = new OptionalValue(new TypeReference(primitive: PrimitiveType.Any));
+
+                JArray value = JArray.Parse("['a', null, ['b', null]]");
+                bool success = _converter.TryConvert(instance, typeof(object), _referenceMap, value, out object? actual);
+
+                Assert.True(success);
+                Assert.Equal(new object?[] { "a", null, new object?[] { "b", null } }, actual);
             }
         }
     }
